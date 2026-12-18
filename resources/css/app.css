@@ -1,0 +1,130 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+
+@source '../js';
+
+@source not '../../src';
+@source not '../../storage';
+@source not '../../target';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Slate world observed in Laravel Cloud (light), with a dark slate counterpart. */
+:root {
+    color-scheme: light;
+    --canvas: #f9f9fb;
+    --panel: #fcfcfd;
+    --card: #ffffff;
+    --zone: rgb(0 0 51 / 0.03);
+    --zone-line: rgb(0 0 51 / 0.07);
+    --line: #e6e7e9;
+    --line-strong: #d9d9e0;
+    --ink: #1c2024;
+    --ink-2: #60646c;
+    --ink-3: #6b6e77;
+    --card-shadow: 0 1px 2px rgb(16 24 40 / 0.05), 0 1px 3px rgb(16 24 40 / 0.03);
+    --card-shadow-raised: 0 2px 4px rgb(16 24 40 / 0.06), 0 8px 16px -4px rgb(16 24 40 / 0.08);
+    --primary: #005cec;
+    --primary-ink: #ffffff;
+    --solid: #1c2024;
+    --solid-ink: #ffffff;
+    --success: #208368;
+    --warning: #ab6400;
+    --danger: #ce2c31;
+    --danger-soft: #feebec;
+    --focus: #005cec;
+    --selection: rgb(0 92 236 / 0.18);
+}
+
+.dark {
+    color-scheme: dark;
+    --canvas: #111113;
+    --panel: #151618;
+    --card: #1c1d20;
+    --zone: rgb(255 255 255 / 0.03);
+    --zone-line: rgb(255 255 255 / 0.07);
+    --line: #2e3135;
+    --line-strong: #363a3f;
+    --ink: #edeef0;
+    --ink-2: #b0b4ba;
+    --ink-3: #8b8e98;
+    --card-shadow: 0 1px 2px rgb(0 0 0 / 0.3);
+    --card-shadow-raised: 0 4px 12px -2px rgb(0 0 0 / 0.5);
+    --primary: #3b8bff;
+    --primary-ink: #ffffff;
+    --solid: #edeef0;
+    --solid-ink: #111113;
+    --success: #3dd68c;
+    --warning: #ffca16;
+    --danger: #ff9592;
+    --danger-soft: #3b1219;
+    --focus: #70b8ff;
+    --selection: rgb(112 184 255 / 0.25);
+}
+
+@theme inline {
+    --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, monospace;
+    --text-xs: 12px;
+    --text-xs--line-height: 16px;
+    --text-sm: 13px;
+    --text-sm--line-height: 18px;
+    --text-base: 14px;
+    --text-base--line-height: 20px;
+    --text-lg: 16px;
+    --text-lg--line-height: 24px;
+    --text-xl: 20px;
+    --text-xl--line-height: 28px;
+    --color-canvas: var(--canvas);
+    --color-panel: var(--panel);
+    --color-card: var(--card);
+    --color-zone: var(--zone);
+    --color-zone-line: var(--zone-line);
+    --color-line: var(--line);
+    --color-line-strong: var(--line-strong);
+    --color-ink: var(--ink);
+    --color-ink-2: var(--ink-2);
+    --color-ink-3: var(--ink-3);
+    --color-primary: var(--primary);
+    --color-primary-ink: var(--primary-ink);
+    --color-solid: var(--solid);
+    --color-solid-ink: var(--solid-ink);
+    --color-success: var(--success);
+    --color-warning: var(--warning);
+    --color-danger: var(--danger);
+    --color-danger-soft: var(--danger-soft);
+    --color-focus: var(--focus);
+    --radius-control: 6px;
+    --radius-card: 8px;
+    --radius-zone: 12px;
+    --shadow-card: var(--card-shadow);
+    --shadow-raised: var(--card-shadow-raised);
+}
+
+@layer base {
+    html {
+        @apply bg-canvas font-sans text-base text-ink antialiased;
+        font-feature-settings: 'cv11', 'ss01';
+    }
+
+    ::selection {
+        background: var(--selection);
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--focus);
+        outline-offset: 2px;
+    }
+
+    a {
+        text-underline-offset: 3px;
+    }
+
+    * {
+        scrollbar-color: var(--line-strong) transparent;
+    }
+}
+
+@utility tabular {
+    font-variant-numeric: tabular-nums;
+}

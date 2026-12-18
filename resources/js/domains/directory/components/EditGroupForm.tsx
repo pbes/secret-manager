@@ -1,0 +1,20 @@
+import { useT } from '@/shared/i18n/useT';
+import { FormPanel } from '@/shared/ui/FormPanel';
+
+import { GroupFields } from './GroupFields';
+import type { Group } from './types';
+
+export function EditGroupForm({ group, onClose }: { group: Group; onClose: () => void }) {
+    const t = useT();
+    const panel = { title: t('group.edit_title'), submitLabel: t('action.save'), onClose };
+    return (
+        <FormPanel
+            {...panel}
+            action={`/groups/${group.id}`}
+            method="put"
+            transform={(data) => ({ ...data, parent_id: group.parent_id })}
+        >
+            {(errors) => <GroupFields errors={errors} group={group} />}
+        </FormPanel>
+    );
+}

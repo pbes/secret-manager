@@ -1,0 +1,66 @@
+# Development stack: `docker compose up` → app on http://localhost:8000, Mailpit on http://localhost:8025.
+name: secret-manager
+
+services:
+    app:
+        build:
+            context: docker/dev
+            args:
+                UID: ${UID:-1000}
+                GID: ${GID:-1000}
+        depends_on:
+            postgres:
+                condition: service_healthy
+            mailpit:
+                condition: service_started
+        environment:
+            APP_ENV: local
+            APP_DEBUG: 'true'
+            DATABASE_URL: postgres://postgres:password@postgres:5432/secret_manager
+            SERVER_HOST: 0.0.0.0
+            SERVER_PORT: 8000
+            APP_URL: http://localhost:8000
+            MAIL_MAILER: smtp
+            MAIL_HOST: mailpit
+            MAIL_PORT: 1025
+            MAIL_ENCRYPTION: none
+            MAIL_FROM_ADDRESS: secrets@example.test
+            SESSION_DRIVER: database
+            SESSION_LIFETIME: 30
+            MFA_REQUIRED: ${MFA_REQUIRED:-false}
+            VITE_HOST: 0.0.0.0
+        ports:
+            - '${APP_PORT:-8000}:8000'
+            - '${VITE_PORT:-5173}:5173'
+        volumes:
+            - .:/app
+            - target:/app/target
+            - node_modules:/app/node_modules
+            - cargo:/cargo
+        stop_grace_period: 3s
+
+    postgres:
+        image: postgres:18-alpine
+        environment:
+            POSTGRES_PASSWORD: password
+            POSTGRES_DB: secret_manager
+        ports:
+            - '${FORWARD_DB_PORT:-54320}:5432'
+        volumes:
+            - pgdata:/var/lib/postgresql
+        healthcheck:
+            test: ['CMD', 'pg_isready', '-U', 'postgres']
+            interval: 3s
+            timeout: 3s
+            retries: 20
+
+    mailpit:
+        image: axllent/mailpit:latest
+        ports:
+            - '${MAILPIT_PORT:-8025}:8025'
+
+volumes:
+    pgdata:
+    target:
+    node_modules:
+    cargo:

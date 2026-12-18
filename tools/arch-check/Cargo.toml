@@ -1,0 +1,15 @@
+[package]
+name = "arch-check"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Enforces the project's architecture rules (see AGENTS.md)."
+
+[dependencies]
+proc-macro2 = { version = "1", features = ["span-locations"] }
+regex = "1"
+syn = { version = "2", features = ["full", "visit", "extra-traits"] }
+walkdir = "2"
+
+[lints]
+workspace = true

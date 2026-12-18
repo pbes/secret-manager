@@ -1,0 +1,81 @@
+use app::domains::directory::{Group, MembershipRole};
+use laravel::testing::prelude::*;
+
+use crate::support;
+
+#[laravel::test]
+async fn the_home_page_lists_visible_root_groups(app: Application) {
+    let user = support::user().await;
+    support::group(None, false).await;
+    support::group(None, true).await;
+
+    let page = app.get("/").acting_as(&user).await.assert_inertia();
+
+    page.component("directory/Home").has_count("roots", 1);
+}
+
+#[laravel::test]
+async fn non_members_get_a_404_for_hidden_groups(app: Application) {
+    let user = support::user().await;
+    let hidden = support::group(None, true).await;
+
+    app.get(format!("/groups/{}", hidden.id)).acting_as(&user).await.assert_not_found();
+}
+
+#[laravel::test]
+async fn only_admins_create_root_groups(app: Application) {
+    let user = support::user().await;
+    let admin = support::admin().await;
+
+    app.post("/groups").acting_as(&user).form([("name", "Root")]).await.assert_forbidden();
+    app.post("/groups").acting_as(&admin).form([("name", "Root")]).await.assert_redirect();
+    support::assert_logged("group.created").await;
+}
+
+#[laravel::test]
+async fn editors_create_subgroups_but_viewers_cannot(app: Application) {
+    let (editor, viewer) = (support::user().await, support::user().await);
+    let parent = support::group(None, false).await;
+    support::member(&parent, &editor, MembershipRole::Editor).await;
+    support::member(&parent, &viewer, MembershipRole::Viewer).await;
+    let parent_id = parent.id.to_string();
+
+    let form = [("name", "Child"), ("parent_id", parent_id.as_str())];
+    app.post("/groups").acting_as(&viewer).form(form).await.assert_forbidden();
+    app.post("/groups").acting_as(&editor).form(form).await.assert_redirect();
+}
+
+#[laravel::test]
+async fn sibling_names_must_be_unique(app: Application) {
+    let admin = support::admin().await;
+    app.post("/groups").acting_as(&admin).form([("name", "Shared")]).await;
+
+    app.post("/groups").acting_as(&admin).form([("name", "shared")]).await.assert_invalid(&["name"]);
+}
+
+#[laravel::test]
+async fn only_empty_groups_can_be_deleted(app: Application) {
+    let admin = support::admin().await;
+    let parent = support::group(None, false).await;
+    support::group(Some(&parent), false).await;
+
+    app.delete(format!("/groups/{}", parent.id)).acting_as(&admin).await.assert_invalid(&["group"]);
+    let fresh = Group::find(parent.id).await.unwrap().unwrap();
+    assert!(!fresh.is_deleted());
+}
+
+#[laravel::test]
+async fn a_group_cannot_move_into_its_own_subtree(app: Application) {
+    let admin = support::admin().await;
+    let parent = support::group(None, false).await;
+    let child = support::group(Some(&parent), false).await;
+    let child_id = child.id.to_string();
+
+    let response = app
+        .put(format!("/groups/{}/parent", parent.id))
+        .acting_as(&admin)
+        .form([("parent_id", child_id.as_str())])
+        .await;
+
+    response.assert_invalid(&["parent_id"]);
+}

@@ -1,0 +1,14 @@
+target
+node_modules
+public/build
+storage/logs/*
+storage/app/*
+.env
+.env.*
+!.env.example
+.git
+.github
+.claude
+.impeccable
+test-results
+playwright-report

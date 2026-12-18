@@ -1,0 +1,3 @@
+# Architecture limits (see AGENTS.md "Architecture rules"). Never relax these.
+too-many-lines-threshold = 20
+too-many-arguments-threshold = 4

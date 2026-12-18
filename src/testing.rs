@@ -1,0 +1,34 @@
+use laravel::Application;
+use laravel::foundation::ApplicationBuilder;
+
+/// Environment for tests; a fixed, test-only Ed25519 seed keeps business-log signatures reproducible.
+const TEST_ENV: [(&str, &str); 19] = [
+    ("APP_ENV", "testing"),
+    ("APP_DEBUG", "true"),
+    ("APP_NAME", "Secret Manager"),
+    ("APP_CIPHER", "AES-256-GCM"),
+    ("AUDIT_SIGNING_KEY", "dGVzdC1vbmx5LWF1ZGl0LXNpZ25pbmcta2V5LTMyYnk="),
+    ("MFA_REQUIRED", "false"),
+    ("BCRYPT_ROUNDS", "4"),
+    ("BROADCAST_CONNECTION", "discard"),
+    ("CACHE_STORE", "memory"),
+    ("FEATURE_STORE", "memory"),
+    ("INERTIA_SSR", "false"),
+    ("MAIL_MAILER", "log"),
+    ("OTEL_SDK_DISABLED", "true"),
+    ("QUEUE_CONNECTION", "sync"),
+    ("SEARCH_ENGINE", "database"),
+    ("SESSION_DRIVER", "memory"),
+    ("SMS_SENDER", "log"),
+    ("WORKFLOW_STORE", "memory"),
+    ("TRUSTED_PROXIES", ""),
+];
+
+/// Create a fresh application for tests, reading `.env.testing` or `.env` with the overrides above.
+pub fn create() -> Application {
+    configure().create()
+}
+
+pub fn configure() -> ApplicationBuilder {
+    crate::configure().for_testing(env!("CARGO_MANIFEST_DIR")).with_envs(TEST_ENV).refresh_database()
+}

@@ -1,0 +1,9 @@
+pub mod create_secret;
+pub mod delete_secret;
+pub mod expose_secret;
+pub mod expose_version;
+pub mod move_secret;
+pub mod purge_deleted_secrets;
+pub mod restore_secret;
+pub mod restore_version;
+pub mod update_secret;
