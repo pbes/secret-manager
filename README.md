@@ -3,12 +3,13 @@
 A self-hosted place for a team's passwords, API keys and other secrets. Secrets live in a tree of groups, people see only the groups they are members of, and every reveal, copy and change is written to a tamper-evident business log.
 
 - **Groups and access**: a tree of groups with viewer/editor memberships inherited downward, plus hidden groups only members know exist.
-- **Secrets**: an encrypted multi-line value, a public value, an optional slug and permalink (`/s/{slug}`), and full version history with restore.
+- **Secrets**: an encrypted multi-line value, a public value, an optional slug and permalink (`/s/{slug}`), and full version history with restore, and an optional expiry date. The creator is emailed `SECRET_EXPIRY_NOTICE_DAYS` (default 14) days before it and again on the day.
 - **Safe handling**: revealed values hide again after 30 s. Copy puts the value on the clipboard without showing it and clears the clipboard after 30 s.
 - **Accounts**: invitations by email, password reset, TOTP two-factor with several devices and recovery codes (can be made mandatory), admin and user roles, and impersonation for admins.
 - **Business log**: append-only, kept forever and chained with Ed25519 signatures. It can be verified from the UI or the CLI and exported as CSV.
 - **Trash**: deleted groups and secrets can be restored by admins until they are purged automatically.
 - **Light and dark themes**, and translations from `lang/*.json`.
+- **Product page**: a public one-pager at `/one-pager`. Its screenshots are in `public/one-pager/`.
 
 Built with [Laravel for Rust](https://laravel.com/rust/docs) 0.4, Inertia v3, React, TypeScript and Tailwind v4, on PostgreSQL.
 
@@ -115,7 +116,7 @@ The image is published to GHCR by CI: `:latest` from `master` (amd64) and `:<tag
 
 5. Put TLS in front of it. The app listens on `127.0.0.1:8000`. Either use your existing reverse proxy, or uncomment the `nginx` service in `docker-compose.prod.yml` and adapt `docker/prod/nginx.conf`. Then set `TRUSTED_PROXIES` so client IPs in the business log are correct.
 
-The `scheduler` service runs scheduled tasks every minute, including the nightly trash purge at 03:00. Health checks use `GET /up`.
+The `scheduler` service runs scheduled tasks every minute, including the nightly trash purge at 03:00 and the expiry emails at 07:00 (UTC). Health checks use `GET /up`.
 
 ### Keys: read this before going live
 
@@ -177,6 +178,7 @@ Do not change `APP_CIPHER` on an existing installation, because existing data th
 | `secret-manager audit:verify` | Verify every hash and signature in the business log (exit code 1 if broken) |
 | `secret-manager audit:keygen` | Print a new `AUDIT_SIGNING_KEY` |
 | `secret-manager secrets:reencrypt` | Re-encrypt values still using a key from `APP_PREVIOUS_KEYS` |
+| `secret-manager secrets:notify-expiry` | Email creators of secrets that expire soon or have expired (also runs daily at 07:00) |
 | `secret-manager schedule:run` | Run due scheduled tasks (the `scheduler` service does this) |
 
 Run them with `docker compose -f docker-compose.prod.yml exec app …`.

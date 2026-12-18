@@ -7,7 +7,7 @@ use crate::domains::directory::actions::create_group::{self, NewGroup};
 use crate::domains::directory::actions::delete_group;
 use crate::domains::directory::actions::update_group::{self, GroupChanges};
 use crate::domains::directory::group_page::GroupPage;
-use crate::domains::directory::{Access, AccessMap, Group};
+use crate::domains::directory::{Access, AccessMap, Crumb, Group, breadcrumbs};
 use crate::domains::identity::User;
 
 #[laravel::input]
@@ -28,6 +28,20 @@ pub async fn show(Authenticated(user): Authenticated<User>, group: Group) -> lar
     let page = GroupPage::load(&access, group).await?;
 
     Ok(inertia::render("directory/Group", page))
+}
+
+#[derive(serde::Serialize)]
+struct GroupEditPage {
+    group: Group,
+    breadcrumbs: Vec<Crumb>,
+}
+
+pub async fn edit(Authenticated(user): Authenticated<User>, group: Group) -> laravel::Result<Page> {
+    let access = AccessMap::for_user(&user).await?;
+    access.authorize(group.id, Access::Editor)?;
+    let page = GroupEditPage { breadcrumbs: breadcrumbs(&access, group.id), group };
+
+    Ok(inertia::render("directory/GroupEdit", page))
 }
 
 pub async fn store(
@@ -57,7 +71,7 @@ pub async fn update(
     update_group::execute(&user, &mut group, &changes).await?;
     inertia::flash("toast", "Group saved.")?;
 
-    Ok(Redirect::back())
+    Ok(redirect!(show, &group))
 }
 
 pub async fn destroy(Authenticated(user): Authenticated<User>, group: Group) -> laravel::Result<Redirect> {

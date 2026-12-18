@@ -7,6 +7,7 @@ export function sharedProps(overrides: Partial<SharedProps> = {}): SharedProps {
         auth: { user: null, impersonator: null },
         locales: ['en'],
         mfa_required: false,
+        expiry_notice_days: 14,
         status: null,
         errors: {},
         ...overrides,

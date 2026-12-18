@@ -9,21 +9,22 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Slate world observed in Laravel Cloud (light), with a dark slate counterpart. */
+/* Slate world observed in Laravel Cloud (light), with a dark slate counterpart; soft variant: rounder, gentler depth. */
 :root {
     color-scheme: light;
     --canvas: #f9f9fb;
     --panel: #fcfcfd;
     --card: #ffffff;
-    --zone: rgb(0 0 51 / 0.03);
-    --zone-line: rgb(0 0 51 / 0.07);
-    --line: #e6e7e9;
+    --zone: rgb(0 24 96 / 0.04);
+    --zone-line: transparent;
+    --line: #ebebef;
     --line-strong: #d9d9e0;
     --ink: #1c2024;
     --ink-2: #60646c;
     --ink-3: #6b6e77;
-    --card-shadow: 0 1px 2px rgb(16 24 40 / 0.05), 0 1px 3px rgb(16 24 40 / 0.03);
-    --card-shadow-raised: 0 2px 4px rgb(16 24 40 / 0.06), 0 8px 16px -4px rgb(16 24 40 / 0.08);
+    --card-shadow: 0 1px 2px rgb(16 24 40 / 0.04), 0 4px 12px -3px rgb(16 24 40 / 0.07);
+    --card-shadow-raised: 0 2px 6px rgb(16 24 40 / 0.05), 0 14px 28px -8px rgb(16 24 40 / 0.14);
+    --control-shadow: 0 1px 2px rgb(16 24 40 / 0.05);
     --primary: #005cec;
     --primary-ink: #ffffff;
     --solid: #1c2024;
@@ -41,15 +42,16 @@
     --canvas: #111113;
     --panel: #151618;
     --card: #1c1d20;
-    --zone: rgb(255 255 255 / 0.03);
-    --zone-line: rgb(255 255 255 / 0.07);
+    --zone: rgb(255 255 255 / 0.035);
+    --zone-line: transparent;
     --line: #2e3135;
     --line-strong: #363a3f;
     --ink: #edeef0;
     --ink-2: #b0b4ba;
     --ink-3: #8b8e98;
-    --card-shadow: 0 1px 2px rgb(0 0 0 / 0.3);
-    --card-shadow-raised: 0 4px 12px -2px rgb(0 0 0 / 0.5);
+    --card-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 12px -3px rgb(0 0 0 / 0.35);
+    --card-shadow-raised: 0 2px 6px rgb(0 0 0 / 0.35), 0 14px 28px -8px rgb(0 0 0 / 0.6);
+    --control-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
     --primary: #3b8bff;
     --primary-ink: #ffffff;
     --solid: #edeef0;
@@ -75,6 +77,8 @@
     --text-lg--line-height: 24px;
     --text-xl: 20px;
     --text-xl--line-height: 28px;
+    --text-2xl: 22px;
+    --text-2xl--line-height: 28px;
     --color-canvas: var(--canvas);
     --color-panel: var(--panel);
     --color-card: var(--card);
@@ -94,11 +98,14 @@
     --color-danger: var(--danger);
     --color-danger-soft: var(--danger-soft);
     --color-focus: var(--focus);
-    --radius-control: 6px;
-    --radius-card: 8px;
-    --radius-zone: 12px;
+    --radius-tag: 5px;
+    --radius-control: 8px;
+    --radius-tile: 8px;
+    --radius-card: 12px;
+    --radius-zone: 16px;
     --shadow-card: var(--card-shadow);
     --shadow-raised: var(--card-shadow-raised);
+    --shadow-control: var(--control-shadow);
 }
 
 @layer base {

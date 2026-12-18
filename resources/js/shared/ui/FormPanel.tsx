@@ -13,15 +13,17 @@ export interface FormPanelProps {
     method: 'post' | 'put';
     submitLabel: string;
     onClose: () => void;
+    /** Defaults to closing the panel; edit pages leave navigation to the server's redirect. */
+    onSuccess?: () => void;
     transform?: (data: Record<string, FormDataConvertible>) => Record<string, FormDataConvertible>;
     children: (errors: Errors) => ReactNode;
 }
 
 /** A working panel holding one form: fields from `children`, then Cancel + submit; closes on success. */
-export function FormPanel({ title, submitLabel, onClose, children, ...form }: FormPanelProps) {
+export function FormPanel({ title, submitLabel, onClose, onSuccess = onClose, children, ...form }: FormPanelProps) {
     return (
         <Panel title={title} onClose={onClose}>
-            <Form {...form} onSuccess={onClose}>
+            <Form {...form} onSuccess={onSuccess}>
                 {({ errors, processing }) => (
                     <>
                         {children(errors)}

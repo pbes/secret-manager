@@ -4,9 +4,14 @@ import { FormPanel } from '@/shared/ui/FormPanel';
 import { GroupFields } from './GroupFields';
 import type { Group } from './types';
 
-export function EditGroupForm({ group, onClose }: { group: Group; onClose: () => void }) {
+export function EditGroupForm({ group, onCancel }: { group: Group; onCancel: () => void }) {
     const t = useT();
-    const panel = { title: t('group.edit_title'), submitLabel: t('action.save'), onClose };
+    const panel = {
+        title: t('group.edit_title'),
+        submitLabel: t('action.save'),
+        onClose: onCancel,
+        onSuccess: () => undefined,
+    };
     return (
         <FormPanel
             {...panel}

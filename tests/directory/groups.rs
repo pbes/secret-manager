@@ -79,3 +79,27 @@ async fn a_group_cannot_move_into_its_own_subtree(app: Application) {
 
     response.assert_invalid(&["parent_id"]);
 }
+
+#[laravel::test]
+async fn editors_get_the_edit_page_but_viewers_do_not(app: Application) {
+    let (editor, viewer) = (support::user().await, support::user().await);
+    let group = support::group(None, false).await;
+    support::member(&group, &editor, MembershipRole::Editor).await;
+    support::member(&group, &viewer, MembershipRole::Viewer).await;
+    let url = format!("/groups/{}/edit", group.id);
+
+    app.get(&url).acting_as(&editor).await.assert_inertia().component("directory/GroupEdit");
+    app.get(&url).acting_as(&viewer).await.assert_forbidden();
+}
+
+#[laravel::test]
+async fn saving_a_group_returns_to_its_page(app: Application) {
+    let admin = support::admin().await;
+    let group = support::group(None, false).await;
+
+    app.put(format!("/groups/{}", group.id))
+        .acting_as(&admin)
+        .form([("name", "Renamed")])
+        .await
+        .assert_redirect_to(format!("/groups/{}", group.id));
+}

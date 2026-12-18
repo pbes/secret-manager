@@ -2,7 +2,7 @@ use laravel::inertia::{self, Props, props};
 use laravel::prelude::*;
 use serde::Serialize;
 
-use crate::config::Security;
+use crate::config::{Expiry, Security};
 use crate::domains::identity::User;
 use crate::shared::i18n;
 use crate::shared::request_context::IMPERSONATOR_KEY;
@@ -38,6 +38,7 @@ impl inertia::Middleware for HandleInertiaRequests {
             auth => props! { user, impersonator },
             locales => i18n::available_locales(),
             mfa_required => laravel::config().section::<Security>().mfa_required,
+            expiry_notice_days => laravel::config().section::<Expiry>().notice_days,
             status => session.and_then(|session| session.get::<String>("status")),
         })
     }

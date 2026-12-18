@@ -1,33 +1,26 @@
-import { useState } from 'react';
-
+import { groupBreadcrumbs } from '@/domains/directory';
 import {
+    SecretDangerZone,
     SecretDetails,
     type SecretPageProps,
-    type SecretPanelName,
-    SecretPanels,
     SecretToolbar,
     VersionHistory,
 } from '@/domains/secrets';
-import { groupBreadcrumbs } from '@/domains/directory';
 import { useT } from '@/shared/i18n/useT';
 import { AppLayout } from '@/shared/layout/AppLayout';
 import { PageHeader } from '@/shared/ui/PageHeader';
 
 export default function Show(page: SecretPageProps) {
-    const [panel, setPanel] = useState<SecretPanelName | null>(null);
-    const { secret } = page;
     const t = useT();
+    const { secret } = page;
     const crumbs = [...groupBreadcrumbs(t('nav.directory'), page.breadcrumbs), { label: secret.name }];
+    const actions = page.can.edit && <SecretToolbar secretId={secret.id} />;
     return (
         <AppLayout title={secret.name} breadcrumbs={crumbs}>
-            <PageHeader
-                title={secret.name}
-                description={secret.description}
-                actions={page.can.edit && <SecretToolbar secretId={secret.id} onOpen={setPanel} />}
-            />
-            <SecretPanels key={secret.updated_at} page={page} panel={panel} onClose={() => setPanel(null)} />
+            <PageHeader title={secret.name} description={secret.description} actions={actions} />
             <SecretDetails page={page} />
             {page.can.edit && <VersionHistory secretId={secret.id} versions={page.versions} />}
+            {page.can.edit && <SecretDangerZone page={page} />}
         </AppLayout>
     );
 }

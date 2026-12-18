@@ -1,7 +1,7 @@
 use laravel::crypt::Encrypted;
 use laravel::model::{BelongsTo, Faker, IntoCreate, create, factory, model};
 use laravel::str::Uuid;
-use laravel::time::Timestamp;
+use laravel::time::{Timestamp, civil};
 
 use crate::domains::directory::Group;
 
@@ -16,6 +16,12 @@ pub struct Secret {
     pub description: Option<String>,
     pub public_value: Option<String>,
     pub slug: Option<String>,
+    /// From this day on the secret counts as expired.
+    pub expires_on: Option<civil::Date>,
+    #[serde(skip)]
+    pub expiry_warned_at: Option<Timestamp>,
+    #[serde(skip)]
+    pub expired_notified_at: Option<Timestamp>,
     pub deleted_at: Option<Timestamp>,
     pub created_at: Timestamp,
     pub updated_at: Timestamp,

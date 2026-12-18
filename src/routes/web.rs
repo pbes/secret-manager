@@ -4,6 +4,7 @@ use laravel::prelude::*;
 use crate::domains::{administration, audit, directory, identity, secrets};
 
 pub fn routes(route: &mut Router) {
+    route.inertia("/one-pager", "marketing/OnePager");
     route.middleware(RedirectIfAuthenticated).group(identity::guest_routes);
     route.middleware((Authenticate, identity::enforce_session_lifetime)).group(signed_in);
     route.fallback(async || laravel::abort(404));

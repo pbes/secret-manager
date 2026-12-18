@@ -1,3 +1,4 @@
+export { EditGroupForm } from './components/EditGroupForm';
 export { AccessBadge } from './components/AccessBadge';
 export { CardGrid } from './components/CardGrid';
 export { GroupCanvas } from './components/GroupCanvas';
@@ -5,7 +6,8 @@ export { GroupCard } from './components/GroupCard';
 export { GroupHeader } from './components/GroupHeader';
 export { GroupPanels } from './components/GroupPanels';
 export type { GroupPanelName } from './components/GroupToolbar';
+export { GroupDangerZone } from './components/GroupDangerZone';
 export { type GroupCrumb, groupBreadcrumbs } from './components/groupBreadcrumbs';
 export { NewGroupForm } from './components/NewGroupForm';
 export { RootGroups } from './components/RootGroups';
-export type { Access, Crumb, GroupCardData, GroupPageProps } from './components/types';
+export type { Access, Crumb, GroupCardData, GroupEditProps, GroupPageProps } from './components/types';

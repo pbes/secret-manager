@@ -1,5 +1,6 @@
 use laravel::db;
 use laravel::model::{create, update};
+use laravel::time::{Timestamp, civil};
 
 use crate::domains::audit::{Event, record_event};
 use crate::domains::identity::User;
@@ -11,6 +12,7 @@ pub struct SecretChanges {
     pub description: Option<String>,
     pub public_value: Option<String>,
     pub slug: Option<String>,
+    pub expires_on: Option<civil::Date>,
     /// A new secret value; `None` keeps the current one.
     pub value: Option<String>,
 }
@@ -34,15 +36,26 @@ pub async fn execute(actor: &User, secret: &mut Secret, changes: &SecretChanges)
 }
 
 async fn save_metadata(secret: &mut Secret, changes: &SecretChanges) -> laravel::Result<()> {
+    let new_expiry = secret.expires_on != changes.expires_on;
     let updated = update!(secret {
         name: changes.name.trim(),
         description: changes.description.as_deref(),
         public_value: changes.public_value.as_deref(),
         slug: changes.slug.as_deref().map(str::to_lowercase),
+        expires_on: changes.expires_on,
     })
     .await;
+    unique_as_invalid(updated, "name", "This name or slug is already taken.")?;
+    if new_expiry {
+        rearm_expiry_notices(secret).await?;
+    }
 
-    unique_as_invalid(updated, "name", "This name or slug is already taken.")
+    Ok(())
+}
+
+/// A new expiry date earns its own warning and notice.
+async fn rearm_expiry_notices(secret: &mut Secret) -> laravel::Result<()> {
+    update!(secret { expiry_warned_at: None::<Timestamp>, expired_notified_at: None::<Timestamp> }).await
 }
 
 fn metadata(secret: &Secret) -> serde_json::Value {
@@ -51,6 +64,7 @@ fn metadata(secret: &Secret) -> serde_json::Value {
         "description": secret.description,
         "public_value": secret.public_value,
         "slug": secret.slug,
+        "expires_on": secret.expires_on,
     })
 }
 

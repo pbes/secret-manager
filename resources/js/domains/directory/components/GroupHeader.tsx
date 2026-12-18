@@ -12,6 +12,6 @@ export function GroupHeader({ page, onOpen }: { page: GroupPageProps; onOpen: (p
             <AccessBadge access={page.grant?.access ?? null} hidden={page.group.hidden} />
         </span>
     );
-    const actions = <GroupToolbar can={page.can} onOpen={onOpen} />;
+    const actions = <GroupToolbar can={page.can} groupId={page.group.id} onOpen={onOpen} />;
     return <PageHeader title={title} description={<GroupDescription page={page} />} actions={actions} />;
 }

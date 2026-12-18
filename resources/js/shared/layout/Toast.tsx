@@ -15,7 +15,7 @@ export function Toast({ message, onDismiss }: { message: string; onDismiss: () =
                 type="button"
                 aria-label={t('action.dismiss')}
                 onClick={onDismiss}
-                className="rounded p-1 text-ink-3 hover:text-ink"
+                className="rounded-control p-1 text-ink-3 hover:text-ink"
             >
                 <X aria-hidden className="size-3.5" />
             </button>

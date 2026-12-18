@@ -8,6 +8,7 @@ pub fn routes(route: &mut Router) {
     route.get("/search", search::index);
     route.get("/s/{key}", permalinks::show);
     route.post("/groups/{group}/secrets", secrets::store);
+    route.get("/secrets/{secret}/edit", secrets::edit);
     route.put("/secrets/{secret}", secrets::update);
     route.delete("/secrets/{secret}", secrets::destroy);
     route.put("/secrets/{secret}/group", secret_moves::update);

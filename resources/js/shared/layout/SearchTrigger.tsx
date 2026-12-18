@@ -12,7 +12,7 @@ export function SearchTrigger({ onOpen }: { onOpen: () => void }) {
         <button type="button" onClick={onOpen} aria-label={t('search.label')} className={TRIGGER}>
             <Search aria-hidden className="size-4" />
             <span className="hidden flex-1 text-left md:inline">{t('search.trigger')}</span>
-            <kbd className="hidden rounded-[4px] border border-line px-1.5 font-sans text-xs text-ink-3 md:inline">
+            <kbd className="hidden rounded-tag border border-line px-1.5 font-sans text-xs text-ink-3 md:inline">
                 Ctrl K
             </kbd>
         </button>

@@ -1,31 +1,19 @@
 import { useT } from '@/shared/i18n/useT';
-import { FormPanel } from '@/shared/ui/FormPanel';
+import { InlineForm } from '@/shared/ui/InlineForm';
 import { SelectField } from '@/shared/ui/SelectField';
 
 import type { GroupOption } from './groupOption';
 import type { Secret } from './types';
 
-export interface MoveSecretFormProps {
-    secret: Secret;
-    targets: GroupOption[];
-    onClose: () => void;
-}
-
-export function MoveSecretForm({ secret, targets, onClose }: MoveSecretFormProps) {
+/** The danger-zone move: pick another group you can edit and move the secret there. */
+export function MoveSecretForm({ secret, targets }: { secret: Secret; targets: GroupOption[] }) {
     const t = useT();
     const options = targets.map((target) => ({ value: target.id, label: target.label }));
-    const panel = { title: t('secret.move_title'), submitLabel: t('secret.move'), onClose };
+    const field = { label: t('secret.target_group'), hideLabel: true, name: 'group_id', options };
+    const form = { action: `/secrets/${secret.id}/group`, method: 'put', submitLabel: t('secret.move') } as const;
     return (
-        <FormPanel {...panel} action={`/secrets/${secret.id}/group`} method="put">
-            {(errors) => (
-                <SelectField
-                    label={t('secret.target_group')}
-                    name="group_id"
-                    options={options}
-                    defaultValue={secret.group_id}
-                    error={errors.group_id}
-                />
-            )}
-        </FormPanel>
+        <InlineForm {...form} submitVariant="danger">
+            {(errors) => <SelectField {...field} defaultValue={secret.group_id} error={errors.group_id} />}
+        </InlineForm>
     );
 }

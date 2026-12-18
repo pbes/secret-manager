@@ -55,3 +55,8 @@ export interface GroupPageProps {
 }
 
 export const canReveal = (access: Access | null | undefined): boolean => access === 'viewer' || access === 'editor';
+
+export interface GroupEditProps {
+    group: Group;
+    breadcrumbs: Crumb[];
+}

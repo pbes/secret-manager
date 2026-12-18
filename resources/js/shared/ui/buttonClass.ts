@@ -5,9 +5,9 @@ export type ButtonVariant = 'primary' | 'solid' | 'secondary' | 'ghost' | 'dange
 const VARIANTS: Record<ButtonVariant, string> = {
     primary: 'bg-primary text-primary-ink hover:brightness-110',
     solid: 'bg-solid text-solid-ink hover:opacity-90',
-    secondary: 'border border-line bg-card text-ink hover:bg-zone',
+    secondary: 'border border-line bg-card text-ink shadow-control hover:bg-zone',
     ghost: 'text-ink-2 hover:bg-zone hover:text-ink',
-    danger: 'border border-line bg-card text-danger hover:bg-danger-soft',
+    danger: 'border border-line bg-card text-danger shadow-control hover:bg-danger-soft',
     link: 'text-primary hover:underline',
 };
 

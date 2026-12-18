@@ -4,9 +4,14 @@ import { FormPanel } from '@/shared/ui/FormPanel';
 import { SecretFields } from './SecretFields';
 import type { Secret } from './types';
 
-export function EditSecretForm({ secret, onClose }: { secret: Secret; onClose: () => void }) {
+export function EditSecretForm({ secret, onCancel }: { secret: Secret; onCancel: () => void }) {
     const t = useT();
-    const panel = { title: t('secret.edit_title'), submitLabel: t('action.save'), onClose };
+    const panel = {
+        title: t('secret.edit_title'),
+        submitLabel: t('action.save'),
+        onClose: onCancel,
+        onSuccess: () => undefined,
+    };
     return (
         <FormPanel {...panel} action={`/secrets/${secret.id}`} method="put">
             {(errors) => <SecretFields errors={errors} secret={secret} />}

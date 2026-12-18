@@ -24,7 +24,7 @@ export function GroupMoreMenu({
         <PopoverMenu label={t('group.more_actions')} trigger={trigger} triggerClassName={TRIGGER}>
             <div className="flex w-48 flex-col">
                 {actions.map((action) => (
-                    <GroupMenuItem key={action.panel} action={action} onOpen={onOpen} />
+                    <GroupMenuItem key={action.labelKey} action={action} onOpen={onOpen} />
                 ))}
             </div>
         </PopoverMenu>

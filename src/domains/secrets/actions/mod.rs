@@ -3,6 +3,7 @@ pub mod delete_secret;
 pub mod expose_secret;
 pub mod expose_version;
 pub mod move_secret;
+pub mod notify_secret_expiry;
 pub mod purge_deleted_secrets;
 pub mod restore_secret;
 pub mod restore_version;

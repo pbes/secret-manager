@@ -66,6 +66,7 @@ async fn demo_secret(
         description: None,
         public_value: public_value.map(str::to_owned),
         slug: None,
+        expires_on: None,
         value: value.to_owned(),
     };
     create_secret::execute(admin, &input).await?;

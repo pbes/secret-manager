@@ -35,6 +35,7 @@ pub async fn secret(group: &Group, name: &str, value: &str) -> Secret {
         description: None,
         public_value: Some(format!("{name} public")),
         slug: None,
+        expires_on: None,
         value: value.to_owned(),
     };
     create_secret::execute(&author, &input).await.unwrap()

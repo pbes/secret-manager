@@ -1,6 +1,7 @@
 use laravel::db;
 use laravel::model::create;
 use laravel::str::Uuid;
+use laravel::time::civil;
 
 use crate::domains::audit::{Event, record_event};
 use crate::domains::identity::User;
@@ -13,6 +14,7 @@ pub struct NewSecret {
     pub description: Option<String>,
     pub public_value: Option<String>,
     pub slug: Option<String>,
+    pub expires_on: Option<civil::Date>,
     pub value: String,
 }
 
@@ -25,6 +27,7 @@ pub async fn execute(actor: &User, input: &NewSecret) -> laravel::Result<Secret>
             description: input.description.as_deref(),
             public_value: input.public_value.as_deref(),
             slug: input.slug.as_deref().map(str::to_lowercase),
+            expires_on: input.expires_on,
         })
         .await;
         let secret = unique_as_invalid(created, "name", "This name or slug is already taken.")?;

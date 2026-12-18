@@ -6,6 +6,7 @@ pub fn routes(route: &mut Router) {
     route.get("/", home::index);
     route.post("/groups", groups::store);
     route.get("/groups/{group}", groups::show);
+    route.get("/groups/{group}/edit", groups::edit);
     route.put("/groups/{group}", groups::update);
     route.delete("/groups/{group}", groups::destroy);
     route.put("/groups/{group}/parent", group_moves::update);

@@ -20,11 +20,11 @@ export function MoveGroupForm({ group, targets, canMoveToRoot }: MoveGroupFormPr
         name: 'parent_id',
         options,
         defaultValue: group.parent_id ?? '',
-        className: 'flex-1',
+        hideLabel: true,
     };
     const form = { action: `/groups/${group.id}/parent`, method: 'put', submitLabel: t('group.move') } as const;
     return (
-        <InlineForm {...form} transform={(data) => ({ parent_id: data.parent_id || null })}>
+        <InlineForm {...form} submitVariant="danger" transform={(data) => ({ parent_id: data.parent_id || null })}>
             {(errors) => <SelectField {...field} error={errors.parent_id} />}
         </InlineForm>
     );

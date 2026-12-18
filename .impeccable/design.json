@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-18T19:39:35+00:00",
+  "generatedAt": "2026-12-18T19:52:29+00:00",
   "title": "Design System: Secret Manager",
   "extensions": {
     "colorMeta": {
@@ -52,16 +52,16 @@
       "line": {
         "role": "neutral",
         "displayName": "Hairline",
-        "canonical": "oklch(92.8% 0.003 265)",
+        "canonical": "oklch(94.1% 0.005 286)",
         "tonalRamp": [
-          "#0b0b0b",
-          "#242425",
-          "#3f4041",
-          "#5d5e5f",
-          "#7c7d7f",
-          "#9e9ea0",
-          "#c3c4c5",
-          "#eeeeef"
+          "#0b0b0c",
+          "#242426",
+          "#3f3f42",
+          "#5d5d61",
+          "#7d7d81",
+          "#9e9ea2",
+          "#c4c4c7",
+          "#eeeef1"
         ]
       },
       "line-strong": {
@@ -517,7 +517,7 @@
       "zone-line": {
         "role": "neutral",
         "displayName": "Zone Edge",
-        "canonical": "translucent overlay (see frontmatter)",
+        "canonical": "transparent (zones are borderless)",
         "tonalRamp": [
           "#0a0b0c",
           "#222426",
@@ -562,7 +562,7 @@
       "zone-line-dark": {
         "role": "neutral",
         "displayName": "Zone Edge (dark)",
-        "canonical": "translucent overlay (see frontmatter)",
+        "canonical": "transparent (zones are borderless)",
         "tonalRamp": [
           "#0b0b0b",
           "#242425",
@@ -593,11 +593,11 @@
     "typographyMeta": {
       "headline": {
         "displayName": "Headline",
-        "purpose": "Page title, one per page."
+        "purpose": "Page title, one per page; 22 px with -0.01em tracking."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Panel and section headings, empty-state titles."
+        "purpose": "Panel and section headings, empty-state titles, the search palette input."
       },
       "body": {
         "displayName": "Body",
@@ -613,28 +613,44 @@
       },
       "mono": {
         "displayName": "Mono",
-        "purpose": "Revealed secret values and permalinks."
+        "purpose": "Revealed secret values, permalinks and business-log action codes."
       }
     },
     "shadows": [
       {
         "name": "card",
-        "value": "0 1px 2px rgb(16 24 40 / 0.05), 0 1px 3px rgb(16 24 40 / 0.03)",
-        "dark": "0 1px 2px rgb(0 0 0 / 0.3)",
-        "purpose": "Every card at rest, always with its hairline."
+        "value": "0 1px 2px rgb(16 24 40 / 0.04), 0 4px 12px -3px rgb(16 24 40 / 0.07)",
+        "dark": "0 1px 2px rgb(0 0 0 / 0.3), 0 4px 12px -3px rgb(0 0 0 / 0.35)",
+        "purpose": "Every card at rest, always with its hairline; the empty-state icon tile."
       },
       {
         "name": "raised",
-        "value": "0 2px 4px rgb(16 24 40 / 0.06), 0 8px 16px -4px rgb(16 24 40 / 0.08)",
-        "dark": "0 4px 12px -2px rgb(0 0 0 / 0.5)",
-        "purpose": "Inline panels, popover menus, toasts, group card hover."
+        "value": "0 2px 6px rgb(16 24 40 / 0.05), 0 14px 28px -8px rgb(16 24 40 / 0.14)",
+        "dark": "0 2px 6px rgb(0 0 0 / 0.35), 0 14px 28px -8px rgb(0 0 0 / 0.6)",
+        "purpose": "Inline panels, popover menus, toasts, the login card, group card hover."
+      },
+      {
+        "name": "control",
+        "value": "0 1px 2px rgb(16 24 40 / 0.05)",
+        "dark": "0 1px 2px rgb(0 0 0 / 0.25)",
+        "purpose": "Secondary and danger buttons."
+      },
+      {
+        "name": "overlay",
+        "value": "0 24px 64px -16px rgb(0 0 0 / 0.35)",
+        "purpose": "The Ctrl+K search palette only, over a 30 % black backdrop."
       }
     ],
     "motion": [
       {
         "name": "state-transition",
         "value": "150ms cubic-bezier(0.4, 0, 0.2, 1)",
-        "purpose": "Hover fills, tab colour, card border and shadow on hover. No entrance animation."
+        "purpose": "Hover fills on buttons, menu rows and tabs. No entrance animation."
+      },
+      {
+        "name": "card-lift",
+        "value": "200ms cubic-bezier(0, 0, 0.2, 1); translateY(-1px)",
+        "purpose": "Group card hover: rises 1 px, border to line-strong, raised shadow. No movement under prefers-reduced-motion."
       },
       {
         "name": "reveal-timeout",
@@ -686,7 +702,7 @@
       "refersTo": "button-primary",
       "description": "The one blue act on a secret value: Copy, with the overlapping-squares icon and a fixed footprint.",
       "html": "<button class=\"ds-btn-primary\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/></svg>Copy</button>",
-      "css": ".ds-btn-primary{font-family:'Inter Variable',ui-sans-serif,system-ui,sans-serif;font-feature-settings:'cv11','ss01';display:inline-flex;align-items:center;justify-content:center;gap:7px;height:28px;padding:0 10.5px;border-radius:6px;font-size:14px;line-height:20px;font-weight:500;white-space:nowrap;cursor:pointer;transition:all .15s;border:1px solid transparent;height:24.5px;padding:0 8.75px;font-size:13px;min-width:115.5px;background:var(--primary,#005cec);color:var(--primary-ink,#fff)}.ds-btn-primary:hover{filter:brightness(1.1)}.ds-btn-primary:focus-visible{outline:2px solid var(--focus,#005cec);outline-offset:2px;}"
+      "css": ".ds-btn-primary{font-family:'Inter Variable',ui-sans-serif,system-ui,sans-serif;font-feature-settings:'cv11','ss01';display:inline-flex;align-items:center;justify-content:center;gap:7px;height:28px;padding:0 10.5px;border-radius:8px;font-size:14px;line-height:20px;font-weight:500;white-space:nowrap;cursor:pointer;transition:all .15s;border:1px solid transparent;height:24.5px;padding:0 8.75px;font-size:13px;min-width:115.5px;background:var(--primary,#005cec);color:var(--primary-ink,#fff)}.ds-btn-primary:hover{filter:brightness(1.1)}.ds-btn-primary:focus-visible{outline:2px solid var(--focus,#005cec);outline-offset:2px;}"
     },
     {
       "name": "Solid Button",
@@ -694,7 +710,7 @@
       "refersTo": "button-solid",
       "description": "The page main act: create, invite, submit. Black in light, near-white in dark.",
       "html": "<button class=\"ds-btn-solid\">New secret</button>",
-      "css": ".ds-btn-solid{font-family:'Inter Variable',ui-sans-serif,system-ui,sans-serif;font-feature-settings:'cv11','ss01';display:inline-flex;align-items:center;justify-content:center;gap:7px;height:28px;padding:0 10.5px;border-radius:6px;font-size:14px;line-height:20px;font-weight:500;white-space:nowrap;cursor:pointer;transition:all .15s;border:1px solid transparent;background:var(--solid,#1c2024);color:var(--solid-ink,#fff)}.ds-btn-solid:hover{opacity:.9}.ds-btn-solid:focus-visible{outline:2px solid var(--focus,#005cec);outline-offset:2px;}"
+      "css": ".ds-btn-solid{font-family:'Inter Variable',ui-sans-serif,system-ui,sans-serif;font-feature-settings:'cv11','ss01';display:inline-flex;align-items:center;justify-content:center;gap:7px;height:28px;padding:0 10.5px;border-radius:8px;font-size:14px;line-height:20px;font-weight:500;white-space:nowrap;cursor:pointer;transition:all .15s;border:1px solid transparent;background:var(--solid,#1c2024);color:var(--solid-ink,#fff)}.ds-btn-solid:hover{opacity:.9}.ds-btn-solid:focus-visible{outline:2px solid var(--focus,#005cec);outline-offset:2px;}"
     },
     {
       "name": "Secondary Button",
@@ -702,7 +718,7 @@
       "refersTo": "button-secondary",
       "description": "Default toolbar action: white with a hairline, zone-tint hover.",
       "html": "<button class=\"ds-btn-secondary\">Members</button>",
-      "css": ".ds-btn-secondary{font-family:'Inter Variable',ui-sans-serif,system-ui,sans-serif;font-feature-settings:'cv11','ss01';display:inline-flex;align-items:center;justify-content:center;gap:7px;height:28px;padding:0 10.5px;border-radius:6px;font-size:14px;line-height:20px;font-weight:500;white-space:nowrap;cursor:pointer;transition:all .15s;border:1px solid transparent;background:var(--card,#fff);color:var(--ink,#1c2024);border-color:var(--line,#e6e7e9)}.ds-btn-secondary:hover{background:var(--zone,rgb(0 0 51/.03))}.ds-btn-secondary:focus-visible{outline:2px solid var(--focus,#005cec);outline-offset:2px;}"
+      "css": ".ds-btn-secondary{font-family:'Inter Variable',ui-sans-serif,system-ui,sans-serif;font-feature-settings:'cv11','ss01';display:inline-flex;align-items:center;justify-content:center;gap:7px;height:28px;padding:0 10.5px;border-radius:8px;font-size:14px;line-height:20px;font-weight:500;white-space:nowrap;cursor:pointer;transition:all .15s;border:1px solid transparent;background:var(--card,#fff);color:var(--ink,#1c2024);border-color:var(--line,#ebebef);box-shadow:var(--control-shadow,0 1px 2px rgb(16 24 40/.05))}.ds-btn-secondary:hover{background:var(--zone,rgb(0 24 96/.04))}.ds-btn-secondary:focus-visible{outline:2px solid var(--focus,#005cec);outline-offset:2px;}"
     },
     {
       "name": "Ghost Button (Reveal)",
@@ -710,7 +726,7 @@
       "refersTo": "button-ghost",
       "description": "Reveal and Hide inside the value well.",
       "html": "<button class=\"ds-btn-ghost\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg>Reveal</button>",
-      "css": ".ds-btn-ghost{font-family:'Inter Variable',ui-sans-serif,system-ui,sans-serif;font-feature-settings:'cv11','ss01';display:inline-flex;align-items:center;justify-content:center;gap:7px;height:28px;padding:0 10.5px;border-radius:6px;font-size:14px;line-height:20px;font-weight:500;white-space:nowrap;cursor:pointer;transition:all .15s;border:1px solid transparent;height:24.5px;padding:0 8.75px;font-size:13px;background:transparent;color:var(--ink-2,#60646c)}.ds-btn-ghost:hover{background:var(--zone,rgb(0 0 51/.03));color:var(--ink,#1c2024)}.ds-btn-ghost:focus-visible{outline:2px solid var(--focus,#005cec);outline-offset:2px;}"
+      "css": ".ds-btn-ghost{font-family:'Inter Variable',ui-sans-serif,system-ui,sans-serif;font-feature-settings:'cv11','ss01';display:inline-flex;align-items:center;justify-content:center;gap:7px;height:28px;padding:0 10.5px;border-radius:8px;font-size:14px;line-height:20px;font-weight:500;white-space:nowrap;cursor:pointer;transition:all .15s;border:1px solid transparent;height:24.5px;padding:0 8.75px;font-size:13px;background:transparent;color:var(--ink-2,#60646c)}.ds-btn-ghost:hover{background:var(--zone,rgb(0 24 96/.04));color:var(--ink,#1c2024)}.ds-btn-ghost:focus-visible{outline:2px solid var(--focus,#005cec);outline-offset:2px;}"
     },
     {
       "name": "Danger Button",
@@ -718,15 +734,15 @@
       "refersTo": "button-danger",
       "description": "Destructive action: danger text on white, danger-soft hover.",
       "html": "<button class=\"ds-btn-danger\">Delete</button>",
-      "css": ".ds-btn-danger{font-family:'Inter Variable',ui-sans-serif,system-ui,sans-serif;font-feature-settings:'cv11','ss01';display:inline-flex;align-items:center;justify-content:center;gap:7px;height:28px;padding:0 10.5px;border-radius:6px;font-size:14px;line-height:20px;font-weight:500;white-space:nowrap;cursor:pointer;transition:all .15s;border:1px solid transparent;background:var(--card,#fff);color:var(--danger,#ce2c31);border-color:var(--line,#e6e7e9)}.ds-btn-danger:hover{background:var(--danger-soft,#feebec)}.ds-btn-danger:focus-visible{outline:2px solid var(--focus,#005cec);outline-offset:2px;}"
+      "css": ".ds-btn-danger{font-family:'Inter Variable',ui-sans-serif,system-ui,sans-serif;font-feature-settings:'cv11','ss01';display:inline-flex;align-items:center;justify-content:center;gap:7px;height:28px;padding:0 10.5px;border-radius:8px;font-size:14px;line-height:20px;font-weight:500;white-space:nowrap;cursor:pointer;transition:all .15s;border:1px solid transparent;background:var(--card,#fff);color:var(--danger,#ce2c31);border-color:var(--line,#ebebef);box-shadow:var(--control-shadow,0 1px 2px rgb(16 24 40/.05))}.ds-btn-danger:hover{background:var(--danger-soft,#feebec)}.ds-btn-danger:focus-visible{outline:2px solid var(--focus,#005cec);outline-offset:2px;}"
     },
     {
       "name": "Text Input",
       "kind": "input",
       "refersTo": "input",
-      "description": "28 px field, hairline, 6 px radius, focus outline.",
+      "description": "28 px field, hairline, 8 px radius, focus outline.",
       "html": "<input class=\"ds-input\" placeholder=\"Name\">",
-      "css": "font-family:'Inter Variable',ui-sans-serif,system-ui,sans-serif;font-feature-settings:'cv11','ss01';.ds-input{font-family:'Inter Variable',ui-sans-serif,system-ui,sans-serif;font-feature-settings:'cv11','ss01';height:28px;width:240px;padding:0 8.75px;border:1px solid var(--line,#e6e7e9);border-radius:6px;background:var(--card,#fff);color:var(--ink,#1c2024);font-size:14px}.ds-input::placeholder{color:var(--ink-3,#6b6e77)}.ds-input:focus{outline:2px solid var(--focus,#005cec)}"
+      "css": ".ds-input{font-family:'Inter Variable',ui-sans-serif,system-ui,sans-serif;font-feature-settings:'cv11','ss01';height:28px;width:240px;padding:0 8.75px;border:1px solid var(--line,#ebebef);border-radius:8px;background:var(--card,#fff);color:var(--ink,#1c2024);font-size:14px}.ds-input::placeholder{color:var(--ink-3,#6b6e77)}.ds-input:focus{outline:2px solid var(--focus,#005cec)}"
     },
     {
       "name": "Underline Tabs",
@@ -734,23 +750,31 @@
       "refersTo": "tab",
       "description": "Header tab row; active tab carries a 2 px ink underline.",
       "html": "<nav class=\"ds-tabs\"><a class=\"ds-tab ds-tab-active\" href=\"#\">Directory</a><a class=\"ds-tab\" href=\"#\">Users</a><a class=\"ds-tab\" href=\"#\">Trash</a></nav>",
-      "css": ".ds-tabs{display:flex;gap:17.5px;padding:0 21px;background:var(--panel,#fcfcfd);border-bottom:1px solid var(--line,#e6e7e9);font-family:'Inter Variable',ui-sans-serif,system-ui,sans-serif;font-feature-settings:'cv11','ss01';}.ds-tab{padding:8.75px 0;font-size:14px;color:var(--ink-2,#60646c);text-decoration:none;border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .15s}.ds-tab:hover{color:var(--ink,#1c2024)}.ds-tab-active{color:var(--ink,#1c2024);font-weight:500;border-bottom-color:var(--ink,#1c2024)}.ds-tab:focus-visible{outline:2px solid var(--focus,#005cec);outline-offset:2px;}"
+      "css": ".ds-tabs{display:flex;gap:17.5px;padding:0 21px;background:var(--panel,#fcfcfd);border-bottom:1px solid var(--line,#ebebef);font-family:'Inter Variable',ui-sans-serif,system-ui,sans-serif;font-feature-settings:'cv11','ss01';}.ds-tab{padding:8.75px 0;font-size:14px;color:var(--ink-2,#60646c);text-decoration:none;border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .15s}.ds-tab:hover{color:var(--ink,#1c2024)}.ds-tab-active{color:var(--ink,#1c2024);font-weight:500;border-bottom-color:var(--ink,#1c2024)}.ds-tab:focus-visible{outline:2px solid var(--focus,#005cec);outline-offset:2px;}"
     },
     {
       "name": "Role Badges",
       "kind": "chip",
       "refersTo": "badge",
-      "description": "Viewer (neutral) and editor (primary) role chips.",
+      "description": "Viewer (neutral) and editor (primary) role chips, as full pills.",
       "html": "<span class=\"ds-badge\">Viewer</span> <span class=\"ds-badge ds-badge-primary\">Editor</span>",
-      "css": ".ds-badge{font-family:'Inter Variable',ui-sans-serif,system-ui,sans-serif;font-feature-settings:'cv11','ss01';display:inline-flex;align-items:center;height:17.5px;padding:0 5.25px;border-radius:4px;font-size:12px;line-height:16px;font-weight:500;background:var(--zone,rgb(0 0 51/.03));color:var(--ink-2,#60646c)}.ds-badge-primary{background:rgb(0 92 236/.1);color:var(--primary,#005cec)}"
+      "css": ".ds-badge{font-family:'Inter Variable',ui-sans-serif,system-ui,sans-serif;font-feature-settings:'cv11','ss01';display:inline-flex;align-items:center;height:17.5px;padding:0 7px;border-radius:9999px;font-size:12px;line-height:16px;font-weight:500;background:var(--zone,rgb(0 24 96/.04));color:var(--ink-2,#60646c)}.ds-badge-primary{background:rgb(0 92 236/.1);color:var(--primary,#005cec)}"
+    },
+    {
+      "name": "Group Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "A whole-link group card: letter avatar, name, description, counts and role pill; lifts 1 px on hover.",
+      "html": "<a class=\"ds-gcard\" href=\"#\"><span class=\"ds-gcard-head\"><span class=\"ds-avatar\">P</span><span><span class=\"ds-gcard-name\">Payments</span><span class=\"ds-gcard-sub\">Stripe and bank credentials</span></span></span><span class=\"ds-gcard-foot\"><span>4 secrets · 2 groups</span><span class=\"ds-pill\">Viewer</span></span></a>",
+      "css": ".ds-gcard{font-family:'Inter Variable',ui-sans-serif,system-ui,sans-serif;font-feature-settings:'cv11','ss01';display:flex;flex-direction:column;gap:10.5px;width:280px;padding:12.25px;border-radius:12px;border:1px solid var(--line,#ebebef);background:var(--card,#fff);box-shadow:var(--card-shadow,0 1px 2px rgb(16 24 40/.04),0 4px 12px -3px rgb(16 24 40/.07));text-decoration:none;color:var(--ink,#1c2024);transition:border-color .2s cubic-bezier(0,0,.2,1),box-shadow .2s cubic-bezier(0,0,.2,1),translate .2s cubic-bezier(0,0,.2,1)}.ds-gcard:hover{translate:0 -1px;border-color:var(--line-strong,#d9d9e0);box-shadow:var(--card-shadow-raised,0 2px 6px rgb(16 24 40/.05),0 14px 28px -8px rgb(16 24 40/.14))}.ds-gcard:focus-visible{outline:2px solid var(--focus,#005cec);outline-offset:2px}@media (prefers-reduced-motion:reduce){.ds-gcard:hover{translate:none}}.ds-gcard-head{display:flex;align-items:flex-start;gap:8.75px}.ds-avatar{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:24.5px;height:24.5px;border-radius:8px;background:#e6f4fe;color:#0d74ce;font-size:13px;font-weight:500}.ds-gcard-name{display:block;font-size:14px;font-weight:500}.ds-gcard-sub{display:block;font-size:13px;color:var(--ink-3,#6b6e77)}.ds-gcard-foot{display:flex;align-items:center;justify-content:space-between;gap:7px;font-size:13px;color:var(--ink-2,#60646c);font-variant-numeric:tabular-nums}.ds-pill{display:inline-flex;align-items:center;height:17.5px;padding:0 7px;border-radius:9999px;font-size:12px;font-weight:500;background:var(--zone,rgb(0 24 96/.04));color:var(--ink-2,#60646c)}"
     },
     {
       "name": "Zone with Secret Card",
       "kind": "card",
       "refersTo": "zone",
-      "description": "A child group as a translucent zone holding a white secret card with its masked value well.",
-      "html": "<section class=\"ds-zone\"><header class=\"ds-zone-head\"><b>Production</b><span class=\"ds-badge ds-badge-primary\">Editor</span></header><div class=\"ds-card\"><div class=\"ds-card-name\">Database</div><div class=\"ds-card-sub\">postgres://db.internal:5432/app</div><div class=\"ds-well\"><span class=\"ds-mask\"><i></i><i></i><i></i><i></i><i></i><i></i></span><button class=\"ds-btn-ghost\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg>Reveal</button><button class=\"ds-btn-primary\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/></svg>Copy</button></div></div></section>",
-      "css": ".ds-zone{font-family:'Inter Variable',ui-sans-serif,system-ui,sans-serif;font-feature-settings:'cv11','ss01';padding:7px;border-radius:12px;border:1px solid var(--zone-line,rgb(0 0 51/.07));background:var(--zone,rgb(0 0 51/.03));max-width:480px}.ds-zone-head{display:flex;align-items:center;gap:7px;padding:0 5.25px 7px;font-size:13px;color:var(--ink-2,#60646c)}.ds-zone-head b{font-weight:500;color:var(--ink,#1c2024)}.ds-card{display:flex;flex-direction:column;gap:3.5px;padding:10.5px;border-radius:8px;border:1px solid var(--line,#e6e7e9);background:var(--card,#fff);box-shadow:0 1px 2px rgb(16 24 40/.05),0 1px 3px rgb(16 24 40/.03);transition:border-color .15s,box-shadow .15s}.ds-card:hover{border-color:var(--line-strong,#d9d9e0)}.ds-card-name{font-size:14px;font-weight:500;color:var(--ink,#1c2024)}.ds-card-sub{font-size:13px;color:var(--ink-3,#6b6e77);margin-bottom:7px}.ds-well{display:flex;align-items:center;gap:7px;padding:3.5px 3.5px 3.5px 7px;border:1px solid var(--line,#e6e7e9);border-radius:6px;background:var(--panel,#fcfcfd)}.ds-mask{flex:1;display:flex;gap:3px;padding:0 3.5px}.ds-mask i{width:5px;height:5px;border-radius:9999px;background:rgb(107 110 119/.6)}.ds-btn-ghost{font-family:'Inter Variable',ui-sans-serif,system-ui,sans-serif;font-feature-settings:'cv11','ss01';display:inline-flex;align-items:center;justify-content:center;gap:7px;height:28px;padding:0 10.5px;border-radius:6px;font-size:14px;line-height:20px;font-weight:500;white-space:nowrap;cursor:pointer;transition:all .15s;border:1px solid transparent;height:24.5px;padding:0 8.75px;font-size:13px;background:transparent;color:var(--ink-2,#60646c)}.ds-btn-ghost:hover{background:var(--zone,rgb(0 0 51/.03));color:var(--ink,#1c2024)}.ds-btn-primary{font-family:'Inter Variable',ui-sans-serif,system-ui,sans-serif;font-feature-settings:'cv11','ss01';display:inline-flex;align-items:center;justify-content:center;gap:7px;height:28px;padding:0 10.5px;border-radius:6px;font-size:14px;line-height:20px;font-weight:500;white-space:nowrap;cursor:pointer;transition:all .15s;border:1px solid transparent;height:24.5px;padding:0 8.75px;font-size:13px;min-width:115.5px;background:var(--primary,#005cec);color:#fff}.ds-btn-primary:hover{filter:brightness(1.1)}.ds-badge{display:inline-flex;align-items:center;height:17.5px;padding:0 5.25px;border-radius:4px;font-size:12px;font-weight:500;background:rgb(0 92 236/.1);color:var(--primary,#005cec)}"
+      "description": "A child group as a borderless tinted zone holding a white secret card with its key tile and masked value well.",
+      "html": "<section class=\"ds-zone\"><header class=\"ds-zone-head\"><b>Production</b><span class=\"ds-badge ds-badge-primary\">Editor</span></header><div class=\"ds-card\"><div class=\"ds-card-title\"><span class=\"ds-tile\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z\"/><circle cx=\"16.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/></svg></span><div><div class=\"ds-card-name\">Database</div><div class=\"ds-card-sub\">postgres://db.internal:5432/app</div></div></div><div class=\"ds-well\"><span class=\"ds-mask\"><i></i><i></i><i></i><i></i><i></i><i></i></span><button class=\"ds-btn-ghost\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg>Reveal</button><button class=\"ds-btn-primary\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/></svg>Copy</button></div></div></section>",
+      "css": ".ds-zone{font-family:'Inter Variable',ui-sans-serif,system-ui,sans-serif;font-feature-settings:'cv11','ss01';padding:8.75px;border-radius:16px;border:1px solid var(--zone-line,transparent);background:var(--zone,rgb(0 24 96/.04));max-width:480px}.ds-zone-head{display:flex;align-items:center;gap:7px;padding:0 5.25px 7px;font-size:13px;color:var(--ink-2,#60646c)}.ds-zone-head b{font-weight:500;color:var(--ink,#1c2024)}.ds-card{display:flex;flex-direction:column;gap:10.5px;padding:12.25px;border-radius:12px;border:1px solid var(--line,#ebebef);background:var(--card,#fff);box-shadow:var(--card-shadow,0 1px 2px rgb(16 24 40/.04),0 4px 12px -3px rgb(16 24 40/.07))}.ds-card-title{display:flex;align-items:flex-start;gap:8.75px}.ds-tile{display:flex;align-items:center;justify-content:center;flex-shrink:0;width:24.5px;height:24.5px;border:1px solid var(--line,#ebebef);border-radius:8px;color:var(--ink-2,#60646c)}.ds-card-name{font-size:14px;font-weight:500;color:var(--ink,#1c2024)}.ds-card-sub{font-size:13px;color:var(--ink-3,#6b6e77);}.ds-well{display:flex;align-items:center;gap:7px;padding:3.5px 3.5px 3.5px 7px;border:1px solid var(--line,#ebebef);border-radius:8px;background:var(--panel,#fcfcfd)}.ds-mask{flex:1;display:flex;gap:3px;padding:0 3.5px}.ds-mask i{width:5px;height:5px;border-radius:9999px;background:rgb(107 110 119/.6)}.ds-btn-ghost{font-family:'Inter Variable',ui-sans-serif,system-ui,sans-serif;font-feature-settings:'cv11','ss01';display:inline-flex;align-items:center;justify-content:center;gap:7px;height:28px;padding:0 10.5px;border-radius:8px;font-size:14px;line-height:20px;font-weight:500;white-space:nowrap;cursor:pointer;transition:all .15s;border:1px solid transparent;height:24.5px;padding:0 8.75px;font-size:13px;background:transparent;color:var(--ink-2,#60646c)}.ds-btn-ghost:hover{background:var(--zone,rgb(0 24 96/.04));color:var(--ink,#1c2024)}.ds-btn-primary{font-family:'Inter Variable',ui-sans-serif,system-ui,sans-serif;font-feature-settings:'cv11','ss01';display:inline-flex;align-items:center;justify-content:center;gap:7px;height:28px;padding:0 10.5px;border-radius:8px;font-size:14px;line-height:20px;font-weight:500;white-space:nowrap;cursor:pointer;transition:all .15s;border:1px solid transparent;height:24.5px;padding:0 8.75px;font-size:13px;min-width:115.5px;background:var(--primary,#005cec);color:#fff}.ds-btn-primary:hover{filter:brightness(1.1)}.ds-badge{display:inline-flex;align-items:center;height:17.5px;padding:0 7px;border-radius:9999px;font-size:12px;font-weight:500;background:rgb(0 92 236/.1);color:var(--primary,#005cec)}"
     },
     {
       "name": "Popover Menu",
@@ -758,17 +782,18 @@
       "refersTo": "popover-menu",
       "description": "Top-layer menu; rows fill fully with zone tint on hover; closes on Escape and outside click.",
       "html": "<div class=\"ds-menu\"><button class=\"ds-menu-item\">Edit group</button><button class=\"ds-menu-item\">Move group</button><button class=\"ds-menu-item\">Members</button></div>",
-      "css": ".ds-menu{font-family:'Inter Variable',ui-sans-serif,system-ui,sans-serif;font-feature-settings:'cv11','ss01';display:flex;flex-direction:column;width:168px;padding:5.25px;border-radius:8px;border:1px solid var(--line,#e6e7e9);background:var(--card,#fff);box-shadow:0 2px 4px rgb(16 24 40/.06),0 8px 16px -4px rgb(16 24 40/.08)}.ds-menu-item{font-family:'Inter Variable',ui-sans-serif,system-ui,sans-serif;font-feature-settings:'cv11','ss01';text-align:left;padding:5.25px 7px;border:0;border-radius:6px;background:transparent;font-size:14px;color:var(--ink,#1c2024);cursor:pointer}.ds-menu-item:hover{background:var(--zone,rgb(0 0 51/.03))}.ds-menu-item:focus-visible{outline:2px solid var(--focus,#005cec);outline-offset:2px;}"
+      "css": ".ds-menu{font-family:'Inter Variable',ui-sans-serif,system-ui,sans-serif;font-feature-settings:'cv11','ss01';display:flex;flex-direction:column;width:168px;padding:5.25px;border-radius:12px;border:1px solid var(--line,#ebebef);background:var(--card,#fff);box-shadow:var(--card-shadow-raised,0 2px 6px rgb(16 24 40/.05),0 14px 28px -8px rgb(16 24 40/.14))}.ds-menu-item{font-family:'Inter Variable',ui-sans-serif,system-ui,sans-serif;font-feature-settings:'cv11','ss01';text-align:left;padding:5.25px 7px;border:0;border-radius:8px;background:transparent;font-size:14px;color:var(--ink,#1c2024);cursor:pointer}.ds-menu-item:hover{background:var(--zone,rgb(0 24 96/.04))}.ds-menu-item:focus-visible{outline:2px solid var(--focus,#005cec);outline-offset:2px;}"
     }
   ],
   "narrative": {
     "northStar": "The Walkable Slate",
-    "overview": "The group tree is a canvas you walk, not a file browser. A flat slate canvas sits under a pale header band; child groups appear on it as translucent grey zones, and each zone holds white cards, one per secret or subgroup. Structure and permission read at a glance: the nesting is visible as zone-holds-card, and a small role badge on every zone and card says what the visitor may do. The look is taken from Laravel Cloud's slate world as observed (Inter, thin cool-grey borders, soft card shadows, one saturated blue), with no Laravel branding.\n\nDensity is operational. The type ramp tops out at 20 px, controls are 28 px tall, and the gutter between cards is 7 px, so a full group of credentials fits in one desktop viewport. Colour is almost absent: neutrals carry the whole interface, and the single blue appears on the one action that matters per value (Copy), on links, on focus, and on the editor badge. Exposure is designed to be deliberate. A secret value is a fixed six-dot mask until the visitor asks, and asking swaps the mask for the value in the same spot, with a visible countdown to when it hides again.\n\nThe user rejected a dotted or gridded background: the canvas is flat.",
+    "overview": "The group tree is a canvas you walk, not a file browser. A flat slate canvas sits under a pale header band; child groups appear on it as softly tinted, borderless zones, and each zone holds white cards, one per secret or subgroup. Structure and permission read at a glance: the nesting is visible as zone-holds-card, and a small pill-shaped role badge on every zone and card says what the visitor may do. The look is taken from Laravel Cloud's slate world as observed (Inter, thin cool-grey borders, soft card shadows, one saturated blue), with no Laravel branding.\n\nDensity is operational. The type ramp tops out at 22 px for the page title, controls are 28 px tall, and the gutter between cards is 7 px, so a full group of credentials fits in one desktop viewport. Colour is almost absent: neutrals carry the whole interface, and the single blue appears on the one action that matters per value (Copy), on links, on focus, and on the editor badge. Exposure is designed to be deliberate. A secret value is a fixed six-dot mask until the visitor asks, and asking swaps the mask for the value in the same spot, with a visible countdown to when it hides again.\n\nThe finish is \"Soft\", the user's choice on 2026-12-18 from three small refinement options, taken a little further at their request: rounder corners in nested steps, pill badges, zones that are a cool tint with no edge, lighter hairlines, and a gentle two-layer shadow on cards, with a deeper one for anything that floats or is hovered. The user rejected a dotted or gridded background: the canvas is flat.",
     "keyCharacteristics": [
-      "Flat slate canvas, pale header band, translucent zones, white cards.",
+      "Flat slate canvas, pale header band, borderless tinted zones, white cards.",
       "Inter at 14 px body on a 14 px root; weights 400 and 500 only.",
       "One accent (blue) reserved for Copy, links, focus and the editor role.",
-      "Hairline borders everywhere; soft shadows only on cards and raised layers.",
+      "Hairline borders on cards and controls; soft two-layer shadows on cards and raised layers.",
+      "Rounded in nested steps (5 / 8 / 12 / 16 px), badges as pills.",
       "Inline working panels above the canvas instead of modals.",
       "Full light and dark parity from the dark slate scale."
     ],
@@ -800,7 +825,12 @@
       },
       {
         "name": "The Border Plus Shadow Rule",
-        "body": "A card always carries both its hairline and its soft shadow; neither alone. Zones have no shadow, only the tint and a translucent edge.",
+        "body": "A card always carries both its hairline and its soft shadow; neither alone. Zones carry neither: no shadow and no edge, only the tint.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Lift On Hover Rule",
+        "body": "Only a group card, the one card that is a whole link, responds to hover with depth: it rises 1 px, its border strengthens and it takes the raised shadow over 200 ms ease-out. Under reduced motion it does not move; the border and shadow still change.",
         "section": "elevation"
       },
       {
@@ -811,8 +841,10 @@
     ],
     "dos": [
       "**Do** keep the canvas flat slate (#f9f9fb light, #111113 dark).",
-      "**Do** nest shapes by radius: badge 4 px inside control 6 px inside card 8 px inside zone 12 px.",
-      "**Do** give every card both its hairline and the card shadow; give floating layers the raised shadow.",
+      "**Do** nest shapes by radius: tag 5 px inside control 8 px inside card 12 px inside zone 16 px, with role badges as full pills.",
+      "**Do** give every card both its hairline and the card shadow; give floating layers the raised shadow and bordered buttons the control shadow.",
+      "**Do** let zones be tint only, with no border and no shadow.",
+      "**Do** keep hover lift to the group card (1 px, 200 ms ease-out) and drop the movement under reduced motion.",
       "**Do** show a secret value in place of its mask, start every value masked, show the hide countdown, and hide on Escape.",
       "**Do** use the overlapping-squares copy icon (⧉) on every copy button, secret or public.",
       "**Do** give buttons whose label changes (Copy / Copied 29 s) a fixed footprint.",
@@ -827,7 +859,7 @@
       "**Don't** add a row, drawer or modal to show a revealed value.",
       "**Don't** put breadcrumbs in the header.",
       "**Don't** use a second blue filled button on a screen; creation and submits are Solid black.",
-      "**Don't** use weights other than 400 and 500, or type larger than 20 px inside the app.",
+      "**Don't** use weights other than 400 and 500, or type larger than the 22 px page title inside the app.",
       "**Don't** open a modal for create, edit or members; use the inline raised panel.",
       "**Don't** set muted small text lighter than Ink 3 (#6b6e77 light)."
     ]

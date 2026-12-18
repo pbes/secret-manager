@@ -12,7 +12,7 @@ export function ThemeButton({ value, icon: Icon, active }: { value: ThemeChoice;
             aria-pressed={active}
             aria-label={t(`theme.${value}`)}
             onClick={() => applyTheme(value)}
-            className={cn('rounded-[4px] p-1 text-ink-3', active && 'bg-zone text-ink')}
+            className={cn('rounded-tag p-1 text-ink-3', active && 'bg-zone text-ink')}
         >
             <Icon aria-hidden className="size-3.5" />
         </button>

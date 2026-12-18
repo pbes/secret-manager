@@ -13,6 +13,8 @@ export interface SharedProps {
     auth: { user: AuthUser | null; impersonator: { name: string } | null };
     locales: string[];
     mfa_required: boolean;
+    /** Owners are warned this many days before a secret expires. */
+    expiry_notice_days: number;
     status: string | null;
     errors: Record<string, string>;
 }
