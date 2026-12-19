@@ -45,7 +45,7 @@ docker compose exec app cargo run -- user:create-admin --email you@example.com -
 | `make check` | Every gate inside Docker: rustfmt, clippy (pedantic, `-D warnings`), architecture rules, backend tests against Postgres, oxfmt/oxlint, TypeScript, frontend tests |
 | `make check-local` | The same gates with local toolchains (needs Rust, Node and the compose Postgres) |
 | `make fix` | Apply rustfmt and oxfmt and fix lint issues where possible |
-| `make e2e` | Playwright end-to-end tests against a running, seeded app |
+| `make e2e` | Playwright end-to-end tests in `e2e/` against a migrated, seeded database. Reuses an app already on port 8000, otherwise starts `target/debug/secret-manager` (run `cargo build` and `npm run build` first) |
 | `make coverage` | Print Rust and frontend line coverage. Informational only, never fails. Needs `cargo-llvm-cov` (`cargo install cargo-llvm-cov` and `rustup component add llvm-tools-preview`) |
 | `cargo run -- <command>` | App CLI, for example `route:list`, `migrate`, `audit:verify` |
 
