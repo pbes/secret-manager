@@ -3,6 +3,7 @@ use app::domains::secrets::{Secret, SecretVersion};
 use laravel::testing::prelude::*;
 
 use crate::support;
+use app::domains::audit::action;
 
 #[laravel::test]
 async fn editors_create_secrets_reachable_by_slug(app: Application) {
@@ -18,7 +19,7 @@ async fn editors_create_secrets_reachable_by_slug(app: Application) {
         .assert_redirect_to("/s/stripe-live");
 
     app.get("/s/stripe-live").acting_as(&user).await.assert_ok();
-    support::assert_logged("secret.created").await;
+    support::assert_logged(action::SECRET_CREATED).await;
 }
 
 #[laravel::test]

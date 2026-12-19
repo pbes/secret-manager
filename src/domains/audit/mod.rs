@@ -9,7 +9,7 @@ mod routes;
 mod signing;
 
 pub use actions::{record_event, verify_chain};
-pub use event::{Event, Target};
+pub use event::{Event, Target, action, target_kind};
 pub use handlers::{business_log_exports, business_logs, chain_verifications};
 pub use models::BusinessLog;
 pub use routes::admin_routes;

@@ -4,6 +4,7 @@ use serde::Serialize;
 
 use crate::config::{Expiry, Security};
 use crate::domains::identity::User;
+use crate::shared::flash::FLASH_STATUS;
 use crate::shared::i18n;
 use crate::shared::request_context::IMPERSONATOR_KEY;
 
@@ -39,7 +40,7 @@ impl inertia::Middleware for HandleInertiaRequests {
             locales => i18n::available_locales(),
             mfa_required => laravel::config().section::<Security>().mfa_required,
             expiry_notice_days => laravel::config().section::<Expiry>().notice_days,
-            status => session.and_then(|session| session.get::<String>("status")),
+            status => session.and_then(|session| session.get::<String>(FLASH_STATUS)),
         })
     }
 

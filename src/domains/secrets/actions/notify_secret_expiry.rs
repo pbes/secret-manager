@@ -4,7 +4,7 @@ use laravel::prelude::*;
 use laravel::time::civil;
 
 use crate::config::Expiry;
-use crate::domains::audit::{Event, record_event};
+use crate::domains::audit::{Event, action, record_event, target_kind};
 use crate::domains::identity::User;
 use crate::domains::secrets::handlers::permalinks;
 use crate::domains::secrets::{Secret, SecretVersion};
@@ -28,8 +28,8 @@ enum Stage {
 impl Stage {
     fn action(self) -> &'static str {
         match self {
-            Self::Expiring => "secret.expiry_warned",
-            Self::Expired => "secret.expired",
+            Self::Expiring => action::SECRET_EXPIRY_WARNED,
+            Self::Expired => action::SECRET_EXPIRED,
         }
     }
 
@@ -81,7 +81,7 @@ async fn notify(secret: &mut Secret, stage: Stage) -> laravel::Result<()> {
     }
     mark(secret, stage).await?;
     let changes = serde_json::json!({ "expires_on": secret.expires_on, "owner": owner.map(|owner| owner.email) });
-    let event = Event::new(stage.action()).on("secret", secret.id, &secret.name).with(changes);
+    let event = Event::new(stage.action()).on(target_kind::SECRET, secret.id, &secret.name).with(changes);
 
     record_event::execute(&event).await
 }

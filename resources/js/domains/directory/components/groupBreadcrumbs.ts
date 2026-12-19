@@ -1,4 +1,5 @@
 import type { BreadcrumbItem } from '@/shared/layout/breadcrumb';
+import { routes } from '@/shared/routes';
 
 export interface GroupCrumb {
     id: string;
@@ -10,8 +11,8 @@ export interface GroupCrumb {
 export function groupBreadcrumbs(directory: string, crumbs: GroupCrumb[]): BreadcrumbItem[] {
     const groups = crumbs.map((crumb) => ({
         label: crumb.name,
-        href: `/groups/${crumb.id}`,
+        href: routes.group(crumb.id),
         locked: crumb.access === 'crumb',
     }));
-    return [{ label: directory, href: '/' }, ...groups];
+    return [{ label: directory, href: routes.home }, ...groups];
 }

@@ -2,6 +2,7 @@ import { useT } from '@/shared/i18n/useT';
 import { ConfirmDelete } from '@/shared/ui/ConfirmDelete';
 import { DangerRow } from '@/shared/ui/DangerRow';
 import { DangerZone } from '@/shared/ui/DangerZone';
+import { routes } from '@/shared/routes';
 
 import { MoveSecretForm } from './MoveSecretForm';
 import type { SecretPageProps } from './types';
@@ -9,7 +10,7 @@ import type { SecretPageProps } from './types';
 export function SecretDangerZone({ page }: { page: SecretPageProps }) {
     const t = useT();
     const { secret } = page;
-    const remove = { name: secret.name, action: `/secrets/${secret.id}`, label: t('secret.delete') };
+    const remove = { name: secret.name, action: routes.secret(secret.id), label: t('secret.delete') };
     return (
         <DangerZone>
             <DangerRow title={t('secret.move_title')} description={t('secret.move_hint')}>

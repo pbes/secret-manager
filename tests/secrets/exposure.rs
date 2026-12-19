@@ -2,6 +2,7 @@ use app::domains::directory::MembershipRole;
 use laravel::testing::prelude::*;
 
 use crate::support;
+use app::domains::audit::action;
 
 #[laravel::test]
 async fn viewers_reveal_values_and_each_reveal_is_logged(app: Application) {
@@ -13,7 +14,7 @@ async fn viewers_reveal_values_and_each_reveal_is_logged(app: Application) {
     let response = app.post(format!("/secrets/{}/reveals", secret.id)).acting_as(&user).await;
 
     response.assert_ok().assert_json(json!({ "value": "  p4ss word\n" }));
-    let entry = support::assert_logged("secret.revealed").await;
+    let entry = support::assert_logged(action::SECRET_REVEALED).await;
     assert_eq!(entry.actor_id, support::log_id(&user));
 }
 
@@ -26,8 +27,8 @@ async fn copying_is_logged_separately(app: Application) {
 
     app.post(format!("/secrets/{}/copies", secret.id)).acting_as(&user).await.assert_ok();
 
-    support::assert_logged("secret.copied").await;
-    assert!(support::last_log("secret.revealed").await.is_none());
+    support::assert_logged(action::SECRET_COPIED).await;
+    assert!(support::last_log(action::SECRET_REVEALED).await.is_none());
 }
 
 #[laravel::test]
@@ -59,5 +60,5 @@ async fn admins_reveal_anything_and_it_is_logged(app: Application) {
 
     app.post(format!("/secrets/{}/reveals", secret.id)).acting_as(&admin).await.assert_ok();
 
-    assert_eq!(support::assert_logged("secret.revealed").await.actor_id, support::log_id(&admin));
+    assert_eq!(support::assert_logged(action::SECRET_REVEALED).await.actor_id, support::log_id(&admin));
 }

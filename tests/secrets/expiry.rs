@@ -5,6 +5,7 @@ use laravel::prelude::*;
 use laravel::testing::prelude::*;
 
 use crate::support;
+use app::domains::audit::action;
 
 async fn secret_expiring_in(owner: &User, days: i64) -> Secret {
     let group = support::group(None, false).await;
@@ -31,7 +32,7 @@ async fn owners_are_warned_once_before_a_secret_expires(_app: Application) {
 
     mail.assert_sent_to::<Message>(&owner);
     mail.assert_sent_times::<Message>(1);
-    support::assert_logged("secret.expiry_warned").await;
+    support::assert_logged(action::SECRET_EXPIRY_WARNED).await;
 }
 
 #[laravel::test]
@@ -45,7 +46,7 @@ async fn owners_hear_once_when_a_secret_expires(_app: Application) {
 
     assert_eq!((report.warned, report.expired), (0, 1));
     mail.assert_sent_times::<Message>(1);
-    support::assert_logged("secret.expired").await;
+    support::assert_logged(action::SECRET_EXPIRED).await;
 }
 
 #[laravel::test]

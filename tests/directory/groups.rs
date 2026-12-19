@@ -2,6 +2,7 @@ use app::domains::directory::{Group, MembershipRole};
 use laravel::testing::prelude::*;
 
 use crate::support;
+use app::domains::audit::action;
 
 #[laravel::test]
 async fn the_home_page_lists_visible_root_groups(app: Application) {
@@ -29,7 +30,7 @@ async fn only_admins_create_root_groups(app: Application) {
 
     app.post("/groups").acting_as(&user).form([("name", "Root")]).await.assert_forbidden();
     app.post("/groups").acting_as(&admin).form([("name", "Root")]).await.assert_redirect();
-    support::assert_logged("group.created").await;
+    support::assert_logged(action::GROUP_CREATED).await;
 }
 
 #[laravel::test]

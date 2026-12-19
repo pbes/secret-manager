@@ -21,7 +21,7 @@ pub async fn update(
     access.authorize(group.id, Access::Editor)?;
     match form.parent_id {
         Some(parent) => access.authorize(parent, Access::Editor)?,
-        None => laravel::abort_unless(user.is_admin(), 403)?,
+        None => laravel::abort_unless(user.is_admin(), StatusCode::FORBIDDEN)?,
     }
     let change = GroupMove { group: &mut group, new_parent: form.parent_id, access: &access };
     move_group::execute(&user, change).await?;

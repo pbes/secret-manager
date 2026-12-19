@@ -56,7 +56,8 @@ Load the relevant skill under `.agents/skills/` when working on these areas:
 - Code lives in `src/domains/<domain>/` (identity, directory, secrets, administration, audit). Each domain exposes its public surface through `mod.rs`, and other domains import only from that facade. `src/shared/` stays domain-free.
 - Each file in `actions/` holds one `pub async fn execute`. When an action needs more than 4 inputs, it takes a named parameter struct that the caller builds in its own `let` statement before the call (`arch-check` rejects a struct literal written inside the call).
 - Functions stay at 20 lines or fewer and take at most 4 parameters (clippy enforces this). Split them into well-named helpers. Migrations are exempt.
-- Write user-visible changes to the business log via `audit::record_event`. Secret values never go into `changes`.
+- Write user-visible changes to the business log via `audit::record_event`, naming the action and target with `audit::action::*` and `audit::target_kind::*`. Secret values never go into `changes`.
+- No magic numbers or strings: give limits, durations, sizes and shared keys a named `const` in the module that owns the concept, and use `StatusCode::*` instead of numeric HTTP statuses. Literal counts inside `#[validate(..)]` are the one exception, because the macro accepts only integer literals.
 
 ### Frontend
 
@@ -64,6 +65,7 @@ Load the relevant skill under `.agents/skills/` when working on these areas:
 - One component per `.tsx`, at most 150 lines per file, and functions (JSX included) at 20 lines or fewer. Keep components small by building props objects and class constants first, and by composing `shared/ui` pieces (`FormPanel`, `InlineForm`, `FieldList`, `ActionLink`, `IconButton`, `DataTable`).
 - Fix lint findings at their cause: `arch-check` rejects lint-disable comments.
 - Every `t('…')` key needs an entry in `lang/en.json`. A vitest checks literal keys.
+- URLs come from `shared/routes.ts` and time units from `shared/time.ts`. Other meaningful numbers get a named constant, which oxlint's `no-magic-numbers` enforces (it is off in tests).
 - Inertia props keep the backend's snake_case.
 
 ### Testing gotchas (laravel-rust 0.4)

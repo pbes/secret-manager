@@ -1,13 +1,15 @@
-use crate::domains::audit::{Event, record_event};
+use laravel::http::StatusCode;
+
+use crate::domains::audit::{Event, action, record_event, target_kind};
 use crate::domains::identity::User;
 use crate::domains::secrets::{Secret, SecretVersion};
 
 /// Returns a historical value and records the access. Callers authorize (editors only).
 pub async fn execute(actor: &User, secret: &Secret, version: SecretVersion) -> laravel::Result<String> {
-    laravel::abort_unless(version.secret_id == secret.id, 404)?;
-    let event = Event::new("secret.version_revealed")
+    laravel::abort_unless(version.secret_id == secret.id, StatusCode::NOT_FOUND)?;
+    let event = Event::new(action::SECRET_VERSION_REVEALED)
         .by(actor.id, &actor.email)
-        .on("secret", secret.id, &secret.name)
+        .on(target_kind::SECRET, secret.id, &secret.name)
         .with(serde_json::json!({ "version": version.version }));
     record_event::execute(&event).await?;
 

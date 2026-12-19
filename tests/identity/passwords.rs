@@ -2,6 +2,7 @@ use laravel::mail::{self, Message};
 use laravel::testing::prelude::*;
 
 use crate::support::{self, PASSWORD};
+use app::domains::audit::action;
 
 #[laravel::test]
 async fn forgotten_passwords_are_reset_by_email(app: Application) {
@@ -38,7 +39,7 @@ async fn users_change_their_password_with_the_current_one(app: Application) {
         .await;
 
     response.assert_redirect().assert_valid(&["current_password", "password"]);
-    support::assert_logged("auth.password_changed").await;
+    support::assert_logged(action::AUTH_PASSWORD_CHANGED).await;
 }
 
 #[laravel::test]

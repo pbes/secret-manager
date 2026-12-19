@@ -1,7 +1,7 @@
 use laravel::model::update;
 use laravel::validation::invalid;
 
-use crate::domains::audit::{Event, record_event};
+use crate::domains::audit::{Event, action, record_event, target_kind};
 use crate::domains::identity::{Role, User};
 
 pub struct UserChanges {
@@ -19,9 +19,9 @@ pub async fn execute(admin: &User, user: &mut User, changes: &UserChanges) -> la
     let before = serde_json::json!({ "name": user.name, "email": user.email, "role": user.role });
     update!(user { name: &changes.name, email: changes.email.to_lowercase(), role: changes.role }).await?;
     let after = serde_json::json!({ "name": user.name, "email": user.email, "role": user.role });
-    let event = Event::new("user.updated")
+    let event = Event::new(action::USER_UPDATED)
         .by(admin.id, &admin.email)
-        .on("user", user.id, &user.email)
+        .on(target_kind::USER, user.id, &user.email)
         .with(serde_json::json!({ "from": before, "to": after }));
 
     record_event::execute(&event).await

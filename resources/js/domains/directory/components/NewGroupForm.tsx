@@ -1,5 +1,6 @@
 import { useT } from '@/shared/i18n/useT';
 import { FormPanel } from '@/shared/ui/FormPanel';
+import { routes } from '@/shared/routes';
 
 import { GroupFields } from './GroupFields';
 
@@ -12,7 +13,12 @@ export function NewGroupForm({ parentId, onClose }: { parentId: string | null; o
         onClose,
     };
     return (
-        <FormPanel {...panel} action="/groups" method="post" transform={(data) => ({ ...data, parent_id: parentId })}>
+        <FormPanel
+            {...panel}
+            action={routes.groups}
+            method="post"
+            transform={(data) => ({ ...data, parent_id: parentId })}
+        >
             {(errors) => <GroupFields errors={errors} />}
         </FormPanel>
     );

@@ -1,6 +1,7 @@
 import type { LucideIcon } from 'lucide-react';
 
 import { Card } from '@/shared/ui/Card';
+import { routes } from '@/shared/routes';
 
 import { TrashItem } from './TrashItem';
 
@@ -29,7 +30,7 @@ export function TrashList({ title, icon, entries, kind }: TrashListProps) {
                         icon={icon}
                         name={entry.name}
                         deletedAt={entry.deleted_at}
-                        restoreUrl={`/admin/trash/${kind}/${entry.id}/restoration`}
+                        restoreUrl={routes.trashRestoration(kind, entry.id)}
                     />
                 ))}
             </ul>

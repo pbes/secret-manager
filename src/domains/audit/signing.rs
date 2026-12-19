@@ -2,7 +2,7 @@
 
 use base64::Engine;
 use base64::engine::general_purpose::STANDARD;
-use ed25519_dalek::{Signature, Signer, SigningKey, Verifier};
+use ed25519_dalek::{SECRET_KEY_LENGTH, Signature, Signer, SigningKey, Verifier};
 use serde::Serialize;
 use sha2::{Digest, Sha256};
 
@@ -27,7 +27,7 @@ pub struct CanonicalRow<'a> {
 
 /// A fresh base64 signing key for `AUDIT_SIGNING_KEY`.
 pub fn generate_key() -> String {
-    let mut seed = [0_u8; 32];
+    let mut seed = [0_u8; SECRET_KEY_LENGTH];
     getrandom::fill(&mut seed).expect("the operating system provides randomness");
 
     STANDARD.encode(seed)
@@ -41,8 +41,9 @@ pub fn signing_key() -> laravel::Result<SigningKey> {
         .as_deref()
         .ok_or_else(|| laravel::Error::msg("AUDIT_SIGNING_KEY is not configured"))?;
     let bytes = STANDARD.decode(encoded.trim())?;
-    let seed: [u8; 32] =
-        bytes.try_into().map_err(|_| laravel::Error::msg("AUDIT_SIGNING_KEY must be 32 bytes, base64 encoded"))?;
+    let seed: [u8; SECRET_KEY_LENGTH] = bytes.try_into().map_err(|_| {
+        laravel::Error::msg(format!("AUDIT_SIGNING_KEY must be {SECRET_KEY_LENGTH} bytes, base64 encoded"))
+    })?;
 
     Ok(SigningKey::from_bytes(&seed))
 }

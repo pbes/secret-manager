@@ -77,7 +77,7 @@ pub async fn store(
     group: Group,
     Valid(form): Valid<NewSecretForm>,
 ) -> laravel::Result<Redirect> {
-    laravel::abort_if(group.is_deleted(), 404)?;
+    laravel::abort_if(group.is_deleted(), StatusCode::NOT_FOUND)?;
     AccessMap::for_user(&user).await?.authorize(group.id, Access::Editor)?;
     let input = form.into_input(group.id);
     let secret = create_secret::execute(&user, &input).await?;
@@ -123,7 +123,7 @@ pub async fn destroy(Authenticated(user): Authenticated<User>, secret: Secret) -
 }
 
 pub async fn authorize_edit(user: &User, secret: &Secret) -> laravel::Result<()> {
-    laravel::abort_if(secret.is_deleted(), 404)?;
+    laravel::abort_if(secret.is_deleted(), StatusCode::NOT_FOUND)?;
 
     AccessMap::for_user(user).await?.authorize(secret.group_id, Access::Editor)
 }

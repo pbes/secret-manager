@@ -4,6 +4,8 @@ use serde::Serialize;
 use crate::domains::audit::BusinessLog;
 use crate::domains::audit::signing::{self, CanonicalRow};
 
+const CHUNK_SIZE: u64 = 500;
+
 #[derive(Debug, Clone, Serialize)]
 pub struct ChainReport {
     pub checked: u64,
@@ -14,7 +16,7 @@ pub struct ChainReport {
 /// Recomputes every entry's hash and signature, in order, and reports the first break.
 pub async fn execute() -> laravel::Result<ChainReport> {
     let key = signing::signing_key()?;
-    let mut rows = BusinessLog::query().lazy_by_id(500);
+    let mut rows = BusinessLog::query().lazy_by_id(CHUNK_SIZE);
     let mut previous: Option<String> = None;
     let mut checked = 0;
 

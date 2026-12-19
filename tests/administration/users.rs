@@ -3,6 +3,7 @@ use laravel::mail::{self, Message};
 use laravel::testing::prelude::*;
 
 use crate::support;
+use app::domains::audit::action;
 
 #[laravel::test]
 async fn regular_users_cannot_open_the_admin_area(app: Application) {
@@ -22,7 +23,7 @@ async fn admins_invite_users_by_email(app: Application) {
     let invited = User::first_where(User::email.eq("new@example.com")).await.unwrap().unwrap();
     assert!(invited.password.is_none());
     mail.assert_sent_to::<Message>("new@example.com");
-    support::assert_logged("user.invited").await;
+    support::assert_logged(action::USER_INVITED).await;
 }
 
 #[laravel::test]

@@ -1,6 +1,7 @@
 use laravel::testing::prelude::*;
 
 use crate::support;
+use app::domains::audit::action;
 
 #[laravel::test]
 async fn admins_impersonate_users_and_switch_back(app: Application) {
@@ -12,8 +13,8 @@ async fn admins_impersonate_users_and_switch_back(app: Application) {
     let stop = app.delete("/impersonation").with_cookies_from(&start).await;
 
     stop.assert_redirect_to("/").assert_authenticated_as(&admin);
-    support::assert_logged("user.impersonation_started").await;
-    let stopped = support::assert_logged("user.impersonation_stopped").await;
+    support::assert_logged(action::USER_IMPERSONATION_STARTED).await;
+    let stopped = support::assert_logged(action::USER_IMPERSONATION_STOPPED).await;
     assert_eq!(stopped.actor_id, support::log_id(&admin));
     assert_eq!(stopped.impersonated_user_id, support::log_id(&user));
 }
@@ -50,7 +51,7 @@ async fn actions_while_impersonating_record_the_real_actor(app: Application) {
 
     app.put("/profile").with_cookies_from(&start).form([("name", "Renamed")]).await.assert_redirect();
 
-    let entry = support::assert_logged("profile.updated").await;
+    let entry = support::assert_logged(action::PROFILE_UPDATED).await;
     assert_eq!(entry.actor_id, support::log_id(&admin));
     assert_eq!(entry.impersonated_user_id, support::log_id(&user));
 }

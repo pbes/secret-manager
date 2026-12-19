@@ -2,6 +2,8 @@
 
 A self-hosted place for a team's passwords, API keys and other secrets. Secrets live in a tree of groups, people see only the groups they are members of, and every reveal, copy and change is written to a tamper-evident business log.
 
+New here? [WHAT-IS-THIS.md](WHAT-IS-THIS.md) is the illustrated tour.
+
 - **Groups and access**: a tree of groups with viewer/editor memberships inherited downward, plus hidden groups only members know exist.
 - **Secrets**: an encrypted multi-line value, a public value, an optional slug and permalink (`/s/{slug}`), and full version history with restore, and an optional expiry date. The creator is emailed `SECRET_EXPIRY_NOTICE_DAYS` (default 14) days before it and again on the day.
 - **Safe handling**: revealed values hide again after 30 s. Copy puts the value on the clipboard without showing it and clears the clipboard after 30 s.
@@ -9,7 +11,6 @@ A self-hosted place for a team's passwords, API keys and other secrets. Secrets 
 - **Business log**: append-only, kept forever and chained with Ed25519 signatures. It can be verified from the UI or the CLI and exported as CSV.
 - **Trash**: deleted groups and secrets can be restored by admins until they are purged automatically.
 - **Light and dark themes**, and translations from `lang/*.json`.
-- **Product page**: a public one-pager at `/one-pager`. Its screenshots are in `public/one-pager/`.
 
 Built with [Laravel for Rust](https://laravel.com/rust/docs) 0.4, Inertia v3, React, TypeScript and Tailwind v4, on PostgreSQL.
 
@@ -45,6 +46,7 @@ docker compose exec app cargo run -- user:create-admin --email you@example.com -
 | `make check-local` | The same gates with local toolchains (needs Rust, Node and the compose Postgres) |
 | `make fix` | Apply rustfmt and oxfmt and fix lint issues where possible |
 | `make e2e` | Playwright end-to-end tests against a running, seeded app |
+| `make coverage` | Print Rust and frontend line coverage. Informational only, never fails. Needs `cargo-llvm-cov` (`cargo install cargo-llvm-cov` and `rustup component add llvm-tools-preview`) |
 | `cargo run -- <command>` | App CLI, for example `route:list`, `migrate`, `audit:verify` |
 
 ### Code rules
@@ -55,6 +57,7 @@ These rules are enforced by `make check` (and by the Claude Code Stop hook in `.
 - **Actions**: each file in `actions/` holds exactly one `pub async fn execute`.
 - **Functions** have at most 20 lines and 4 parameters, in Rust (clippy) and TypeScript (oxlint, JSX included). When more inputs are needed, pass a named parameter struct built in its own statement, never one constructed inline in the call. Migrations are exempt from the length limit.
 - **Frontend**: one component per `.tsx` file, at most 150 lines per file, and no lint-disable comments.
+- **No magic values**: meaningful numbers and shared strings get a named constant (oxlint `no-magic-numbers` on the frontend). URLs come from `resources/js/shared/routes.ts`, business-log actions from `audit::action`, and HTTP statuses from `StatusCode`.
 - The architecture checker lives in `tools/arch-check` (`cargo run -p arch-check`).
 
 ### Testing the CI workflow locally
@@ -82,18 +85,29 @@ act push -j e2e --artifact-server-path /tmp/act-artifacts   # Playwright; the pa
 - **Pin the runner image** with `-P ubuntu-latest=catthehacker/ubuntu:act-latest` if you skipped the prompt.
 - **Apple Silicon:** add `--container-architecture linux/amd64`.
 - **Dry run:** `act push -n` shows the plan without running anything.
-- **The `image` job pushes to GHCR for real.** Skip it locally. To try it anyway, pass a token you are allowed to push with: `act push -j image -s GITHUB_TOKEN="$(gh auth token)"`.
+- **The `image` job pushes to Docker Hub for real.** Skip it locally. To try it anyway, pass credentials you are allowed to push with: `act push -j image --var DOCKER_HUB_USER=<user> -s DOCKER_HUB_ACCESS_TOKEN=<token>`.
 - **Tag builds:** to simulate a tag push (multi-arch image), write an event file such as `{"ref": "refs/tags/v1.0.0"}` and pass it with `-e event.json`.
 
 ---
 
 ## Production
 
-The image is published to GHCR by CI: `:latest` from `master` (amd64) and `:<tag>` for every `v*` tag (amd64 and arm64).
+CI publishes the image to Docker Hub as [`pbes/secret-manager`](https://hub.docker.com/r/pbes/secret-manager): `:latest` from `master` (amd64) and `:<tag>` for every `v*` tag (amd64 and arm64). `docker-compose.prod.yml` uses `pbes/secret-manager:latest` unless `IMAGE` is set in `.env`.
+
+### Docker Hub credentials for CI
+
+The `image` job logs in with two repository settings. Set them once under **Settings → Secrets and variables → Actions**:
+
+| Name | Tab | Value |
+| --- | --- | --- |
+| `DOCKER_HUB_USER` | **Variables** → *New repository variable* | The Docker Hub account that owns the repository (`pbes`) |
+| `DOCKER_HUB_ACCESS_TOKEN` | **Secrets** → *New repository secret* | A Docker Hub personal access token with *Read & Write* scope (Docker Hub → Account settings → Personal access tokens) |
+
+The token is a secret, so GitHub masks it in logs and never shows it again. The user name is a plain variable, so it stays readable in the logs.
 
 ### Install
 
-1. Copy `docker-compose.prod.yml` and `.env.example` to the server. Rename the latter to `.env` and set `IMAGE` to your image (for example `ghcr.io/<owner>/secret-manager:v1.0.0`).
+1. Copy `docker-compose.prod.yml` and `.env.example` to the server. Rename the latter to `.env`. To pin a release, set `IMAGE` (for example `pbes/secret-manager:v1.0.0`); otherwise `:latest` is used.
 2. Fill in the required values in `.env`: `APP_URL`, `DB_PASSWORD`, the mail settings, and the two keys:
 
    ```shell

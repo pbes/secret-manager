@@ -1,6 +1,17 @@
+/** Statuses the frontend tells apart; `PageExpired` is Laravel's CSRF/session-expiry status. */
+export const HttpStatus = {
+    Forbidden: 403,
+    NotFound: 404,
+    PageExpired: 419,
+    ServerError: 500,
+    ServiceUnavailable: 503,
+} as const;
+
+const XSRF_COOKIE = 'XSRF-TOKEN=';
+
 function xsrfToken(): string {
-    const cookie = document.cookie.split('; ').find((entry) => entry.startsWith('XSRF-TOKEN='));
-    return cookie ? decodeURIComponent(cookie.slice('XSRF-TOKEN='.length)) : '';
+    const cookie = document.cookie.split('; ').find((entry) => entry.startsWith(XSRF_COOKIE));
+    return cookie ? decodeURIComponent(cookie.slice(XSRF_COOKIE.length)) : '';
 }
 
 /** POSTs JSON with the session's CSRF token and returns the parsed response, or throws with the status. */

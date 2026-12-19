@@ -4,6 +4,7 @@ use laravel::prelude::*;
 
 use crate::domains::identity::User;
 use crate::domains::identity::actions::send_password_reset;
+use crate::shared::flash::FLASH_STATUS;
 
 #[laravel::input]
 #[validate(anyone)]
@@ -19,7 +20,7 @@ pub async fn create() -> Page {
 
 pub async fn store(passwords: Passwords<User>, Valid(form): Valid<ForgotPassword>) -> laravel::Result<Redirect> {
     send_password_reset::execute(&passwords, &form.email).await?;
-    inertia::flash("status", "If that email has an account, we've sent it a reset link.")?;
+    inertia::flash(FLASH_STATUS, "If that email has an account, we've sent it a reset link.")?;
 
     Ok(Redirect::back())
 }

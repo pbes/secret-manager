@@ -1,3 +1,5 @@
+import { routes } from '../routes';
+
 export interface Tab {
     href: string;
     key: string;
@@ -5,19 +7,23 @@ export interface Tab {
     matches: (url: string) => boolean;
 }
 
+const DIRECTORY_PAGES = /^\/(groups|s|secrets)\//;
+
+const adminTab = (href: string, key: string): Tab => ({
+    href,
+    key,
+    adminOnly: true,
+    matches: (url) => url.startsWith(href),
+});
+
 export const TABS: Tab[] = [
     {
-        href: '/',
+        href: routes.home,
         key: 'nav.directory',
         adminOnly: false,
-        matches: (url) => url === '/' || /^\/(groups|s|secrets)\//.test(url),
+        matches: (url) => url === routes.home || DIRECTORY_PAGES.test(url),
     },
-    { href: '/admin/users', key: 'nav.users', adminOnly: true, matches: (url) => url.startsWith('/admin/users') },
-    { href: '/admin/trash', key: 'nav.trash', adminOnly: true, matches: (url) => url.startsWith('/admin/trash') },
-    {
-        href: '/admin/business-log',
-        key: 'nav.business_log',
-        adminOnly: true,
-        matches: (url) => url.startsWith('/admin/business-log'),
-    },
+    adminTab(routes.users, 'nav.users'),
+    adminTab(routes.trash, 'nav.trash'),
+    adminTab(routes.businessLog, 'nav.business_log'),
 ];

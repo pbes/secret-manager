@@ -51,7 +51,7 @@ pub async fn store(
     let access = AccessMap::for_user(&user).await?;
     match form.parent_id {
         Some(parent) => access.authorize(parent, Access::Editor)?,
-        None => laravel::abort_unless(user.is_admin(), 403)?,
+        None => laravel::abort_unless(user.is_admin(), StatusCode::FORBIDDEN)?,
     }
     let input =
         NewGroup { parent_id: form.parent_id, name: form.name, description: form.description, hidden: form.hidden };

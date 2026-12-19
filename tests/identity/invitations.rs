@@ -1,3 +1,4 @@
+use app::domains::audit::action;
 use app::domains::identity::{Invitation, User};
 use laravel::model::create;
 use laravel::testing::prelude::*;
@@ -24,7 +25,7 @@ async fn an_invited_user_sets_a_password_and_is_signed_in(app: Application) {
         .await;
 
     response.assert_redirect_to("/").assert_authenticated_as(&user);
-    crate::support::assert_logged("user.invitation_accepted").await;
+    crate::support::assert_logged(action::USER_INVITATION_ACCEPTED).await;
 }
 
 #[laravel::test]
