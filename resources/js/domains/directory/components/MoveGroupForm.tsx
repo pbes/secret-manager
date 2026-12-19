@@ -2,6 +2,7 @@ import type { GroupOption } from '@/domains/secrets';
 import { useT } from '@/shared/i18n/useT';
 import { InlineForm } from '@/shared/ui/InlineForm';
 import { SelectField } from '@/shared/ui/SelectField';
+import { routes } from '@/shared/routes';
 
 import { moveOptions } from './moveOptions';
 import type { Group } from './types';
@@ -22,7 +23,7 @@ export function MoveGroupForm({ group, targets, canMoveToRoot }: MoveGroupFormPr
         defaultValue: group.parent_id ?? '',
         hideLabel: true,
     };
-    const form = { action: `/groups/${group.id}/parent`, method: 'put', submitLabel: t('group.move') } as const;
+    const form = { action: routes.groupParent(group.id), method: 'put', submitLabel: t('group.move') } as const;
     return (
         <InlineForm {...form} submitVariant="danger" transform={(data) => ({ parent_id: data.parent_id || null })}>
             {(errors) => <SelectField {...field} error={errors.parent_id} />}

@@ -2,6 +2,7 @@ use app::domains::directory::{Membership, MembershipRole};
 use laravel::testing::prelude::*;
 
 use crate::support;
+use app::domains::audit::action;
 
 #[laravel::test]
 async fn admins_add_members_to_a_group(app: Application) {
@@ -18,7 +19,7 @@ async fn admins_add_members_to_a_group(app: Application) {
     response.assert_redirect();
     let membership = Membership::first_where(Membership::user_id.eq(user.id)).await.unwrap().unwrap();
     assert_eq!(membership.role, MembershipRole::Editor);
-    support::assert_logged("membership.added").await;
+    support::assert_logged(action::MEMBERSHIP_ADDED).await;
 }
 
 #[laravel::test]

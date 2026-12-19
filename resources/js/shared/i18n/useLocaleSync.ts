@@ -4,11 +4,12 @@ import { useEffect } from 'react';
 import type { AuthUser } from '../types';
 import { readLocaleChoice, storeLocaleChoice } from './localeStore';
 import { resolveLocaleSync } from './resolveLocaleSync';
+import { routes } from '../routes';
 
 /** Sends the browser's choice to the profile. */
 export function saveLocaleToProfile(locale: string, chosenAt: string): void {
     router.put(
-        '/profile/language',
+        routes.profileLanguage,
         { language: locale, chosen_at: chosenAt },
         { preserveScroll: true, preserveState: true },
     );

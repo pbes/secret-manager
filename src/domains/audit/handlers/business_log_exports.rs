@@ -2,7 +2,7 @@ use laravel::http::Download;
 use laravel::prelude::*;
 
 use super::filters::LogFilters;
-use crate::domains::audit::{BusinessLog, Event, record_event};
+use crate::domains::audit::{BusinessLog, Event, action, record_event};
 use crate::domains::identity::User;
 
 const HEADER: &str =
@@ -14,7 +14,7 @@ pub async fn show(
 ) -> laravel::Result<Download> {
     let logs = filters.apply(BusinessLog::query()).order_by(BusinessLog::id).get().await?;
     let csv = logs.iter().fold(HEADER.to_owned(), |csv, log| csv + &row(log));
-    let event = Event::new("audit.exported")
+    let event = Event::new(action::AUDIT_EXPORTED)
         .by(user.id, &user.email)
         .with(serde_json::json!({ "rows": logs.len(), "filters": filters }));
     record_event::execute(&event).await?;

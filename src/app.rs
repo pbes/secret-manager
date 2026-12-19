@@ -11,8 +11,9 @@ use laravel::rate_limit::TooManyAttempts;
 use laravel::validation::PasswordRule;
 
 use crate::config::{Security, Smtp};
-use crate::domains::identity::Users;
+use crate::domains::identity::{PASSWORD_MIN_LENGTH, Users};
 use crate::http::middleware::HandleInertiaRequests;
+use crate::shared::flash::FLASH_STATUS;
 use crate::shared::request_context::capture_request_context;
 use crate::shared::smtp::SmtpTransport;
 use crate::{migrations, routes};
@@ -27,7 +28,7 @@ pub fn configure() -> ApplicationBuilder {
             config.mail.add_mailer("smtp", laravel::config::mail::MailerConfig::custom("smtp"));
         })
         .with_services(|app| {
-            app.instance(PasswordRule::min(12));
+            app.instance(PasswordRule::min(PASSWORD_MIN_LENGTH));
             app.mail().extend("smtp", async |app, _| SmtpTransport::new(app.config().section::<Smtp>()));
         })
         .with_auth(|auth, _| {
@@ -56,7 +57,12 @@ fn errors(errors: &mut Errors, _: &Config) {
     errors.dont_flash(UNTRIMMED_FIELDS);
     errors.render(|_: &TokenMismatch, request, _| {
         request.header("x-inertia")?;
-        Some(Redirect::back().status(303).with("status", "The page expired. Please try again.").into_response())
+        Some(
+            Redirect::back()
+                .status(StatusCode::SEE_OTHER)
+                .with(FLASH_STATUS, "The page expired. Please try again.")
+                .into_response(),
+        )
     });
     errors.render(|error: &TooManyAttempts, request, status| {
         let seconds = error.retry_after().as_secs().max(1);

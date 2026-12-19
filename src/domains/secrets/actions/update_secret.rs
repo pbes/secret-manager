@@ -2,7 +2,7 @@ use laravel::db;
 use laravel::model::{create, update};
 use laravel::time::{Timestamp, civil};
 
-use crate::domains::audit::{Event, record_event};
+use crate::domains::audit::{Event, action, record_event, target_kind};
 use crate::domains::identity::User;
 use crate::domains::secrets::{Secret, SecretVersion};
 use crate::shared::validation::unique_as_invalid;
@@ -27,8 +27,10 @@ pub async fn execute(actor: &User, secret: &mut Secret, changes: &SecretChanges)
             None => None,
         };
         let details = serde_json::json!({ "from": before, "to": metadata(secret), "new_version": new_version });
-        let event =
-            Event::new("secret.updated").by(actor.id, &actor.email).on("secret", secret.id, &secret.name).with(details);
+        let event = Event::new(action::SECRET_UPDATED)
+            .by(actor.id, &actor.email)
+            .on(target_kind::SECRET, secret.id, &secret.name)
+            .with(details);
 
         record_event::execute(&event).await
     })

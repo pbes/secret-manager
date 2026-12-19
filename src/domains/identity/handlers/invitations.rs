@@ -31,7 +31,7 @@ pub async fn update(
     Params(token): Params<String>,
     Valid(form): Valid<AcceptInvitation>,
 ) -> laravel::Result<Redirect> {
-    let invitation = usable_invitation(&token).await?.or_abort(410)?;
+    let invitation = usable_invitation(&token).await?.or_abort(StatusCode::GONE)?;
     let user = accept_invitation::execute(invitation, &form.password).await?;
     complete_login::execute(&auth, &session, &user).await?;
 

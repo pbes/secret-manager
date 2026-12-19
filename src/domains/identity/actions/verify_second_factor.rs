@@ -2,9 +2,11 @@ use laravel::model::update;
 use laravel::rate_limit::{self, Limit};
 use laravel::validation::invalid;
 
-use crate::domains::audit::{Event, record_event};
+use crate::domains::audit::{Event, action, record_event, target_kind};
 use crate::domains::identity::{MfaDevice, RecoveryCode, User, totp};
 use crate::shared::tokens;
+
+const MAX_CODE_ATTEMPTS_PER_MINUTE: u32 = 5;
 
 pub struct SecondFactor {
     pub code: Option<String>,
@@ -14,7 +16,7 @@ pub struct SecondFactor {
 /// Accepts a fresh TOTP code from any of the user's devices, or an unused recovery code.
 pub async fn execute(user: &User, answer: &SecondFactor) -> laravel::Result<()> {
     let key = format!("mfa:{}", user.id);
-    if rate_limit::attempt(&key, Limit::per_minute(5)).await?.is_err() {
+    if rate_limit::attempt(&key, Limit::per_minute(MAX_CODE_ATTEMPTS_PER_MINUTE)).await?.is_err() {
         invalid!(code => "Too many attempts. Please wait a minute and try again.");
     }
     let accepted = match (&answer.code, &answer.recovery_code) {
@@ -23,7 +25,7 @@ pub async fn execute(user: &User, answer: &SecondFactor) -> laravel::Result<()> 
         (None, None) => false,
     };
     if !accepted {
-        let event = Event::new("auth.mfa_failed").on("user", user.id, &user.email);
+        let event = Event::new(action::AUTH_MFA_FAILED).on(target_kind::USER, user.id, &user.email);
         record_event::execute(&event).await?;
         invalid!(code => "The code is invalid or was already used.");
     }
@@ -54,7 +56,8 @@ async fn accept_recovery_code(user: &User, recovery: &str) -> laravel::Result<bo
         return Ok(false);
     };
     update!(code { used_at: laravel::now() }).await?;
-    let event = Event::new("mfa.recovery_code_used").by(user.id, &user.email).on("user", user.id, &user.email);
+    let event =
+        Event::new(action::MFA_RECOVERY_CODE_USED).by(user.id, &user.email).on(target_kind::USER, user.id, &user.email);
     record_event::execute(&event).await?;
 
     Ok(true)

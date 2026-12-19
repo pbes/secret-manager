@@ -1,5 +1,6 @@
 import { useT } from '@/shared/i18n/useT';
 import { FormPanel } from '@/shared/ui/FormPanel';
+import { routes } from '@/shared/routes';
 
 import { GroupFields } from './GroupFields';
 import type { Group } from './types';
@@ -15,7 +16,7 @@ export function EditGroupForm({ group, onCancel }: { group: Group; onCancel: () 
     return (
         <FormPanel
             {...panel}
-            action={`/groups/${group.id}`}
+            action={routes.group(group.id)}
             method="put"
             transform={(data) => ({ ...data, parent_id: group.parent_id })}
         >

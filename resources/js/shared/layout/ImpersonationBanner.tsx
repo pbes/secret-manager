@@ -3,6 +3,7 @@ import { VenetianMask } from 'lucide-react';
 
 import { useT } from '../i18n/useT';
 import { useSharedProps } from '../usePageProps';
+import { routes } from '../routes';
 
 /** Persistent while an admin acts as someone else; one click switches back. */
 export function ImpersonationBanner() {
@@ -18,7 +19,7 @@ export function ImpersonationBanner() {
         >
             <VenetianMask aria-hidden className="size-4" />
             <span>{t('impersonation.banner', { admin: auth.impersonator.name, user: auth.user.name })}</span>
-            <Link href="/impersonation" method="delete" as="button" className="underline">
+            <Link href={routes.impersonation} method="delete" as="button" className="underline">
                 {t('impersonation.stop')}
             </Link>
         </div>

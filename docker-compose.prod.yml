@@ -4,7 +4,7 @@
 name: secret-manager
 
 x-app: &app
-    image: ${IMAGE:-ghcr.io/OWNER/secret-manager:latest}
+    image: ${IMAGE:-pbes/secret-manager:latest}
     env_file: .env
     environment:
         DATABASE_URL: postgres://${DB_USERNAME:-secret_manager}:${DB_PASSWORD:?set DB_PASSWORD in .env}@postgres:5432/${DB_DATABASE:-secret_manager}

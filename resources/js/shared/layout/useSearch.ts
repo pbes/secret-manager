@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 
 import { getJson } from '../http';
+import { routes } from '../routes';
 
 export interface GroupHit {
     id: string;
@@ -21,6 +22,8 @@ export interface SearchResults {
     secrets: SecretHit[];
 }
 
+const DEBOUNCE_MS = 150;
+
 const EMPTY: SearchResults = { groups: [], secrets: [] };
 
 /** Debounced, permission-filtered search over groups and secrets. */
@@ -30,10 +33,10 @@ export function useSearch(term: string): SearchResults {
         const controller = new AbortController();
         const timer = window.setTimeout(() => {
             if (!term.trim()) return setResults(EMPTY);
-            getJson<SearchResults>(`/search?q=${encodeURIComponent(term)}`, controller.signal)
+            getJson<SearchResults>(routes.search(term), controller.signal)
                 .then(setResults)
                 .catch(() => undefined);
-        }, 150);
+        }, DEBOUNCE_MS);
         return () => {
             window.clearTimeout(timer);
             controller.abort();
@@ -53,13 +56,13 @@ export interface SearchEntry {
 export function searchEntries(results: SearchResults): SearchEntry[] {
     return [
         ...results.secrets.map((hit) => ({
-            href: `/s/${hit.key}`,
+            href: routes.permalink(hit.key),
             title: hit.name,
             subtitle: hit.group_path,
             kind: 'secret' as const,
         })),
         ...results.groups.map((hit) => ({
-            href: `/groups/${hit.id}`,
+            href: routes.group(hit.id),
             title: hit.name,
             subtitle: hit.path,
             kind: 'group' as const,

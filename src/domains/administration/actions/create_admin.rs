@@ -1,7 +1,7 @@
 use laravel::hash::{self, Password};
 use laravel::model::create;
 
-use crate::domains::audit::{Event, record_event};
+use crate::domains::audit::{Event, action, record_event, target_kind};
 use crate::domains::identity::{Role, User};
 
 pub struct NewAdmin {
@@ -16,7 +16,7 @@ pub async fn execute(input: &NewAdmin) -> laravel::Result<User> {
     let admin =
         create!(User { name: &input.name, email: input.email.to_lowercase(), password: password, role: Role::Admin })
             .await?;
-    let event = Event::new("user.admin_created_from_cli").on("user", admin.id, &admin.email);
+    let event = Event::new(action::USER_ADMIN_CREATED_FROM_CLI).on(target_kind::USER, admin.id, &admin.email);
     record_event::execute(&event).await?;
 
     Ok(admin)

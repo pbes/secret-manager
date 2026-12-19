@@ -1,7 +1,7 @@
 use laravel::db;
 use laravel::time::Timestamp;
 
-use crate::domains::audit::{Event, record_event};
+use crate::domains::audit::{Event, action, record_event};
 
 /// Permanently removes groups trashed before `cutoff` that no longer contain anything.
 pub async fn execute(cutoff: Timestamp) -> laravel::Result<u64> {
@@ -19,7 +19,7 @@ pub async fn execute(cutoff: Timestamp) -> laravel::Result<u64> {
         }
         purged += removed;
     }
-    let event = Event::new("group.purged").with(serde_json::json!({ "count": purged, "cutoff": cutoff }));
+    let event = Event::new(action::GROUP_PURGED).with(serde_json::json!({ "count": purged, "cutoff": cutoff }));
     record_event::execute(&event).await?;
 
     Ok(purged)

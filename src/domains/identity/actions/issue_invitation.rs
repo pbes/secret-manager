@@ -9,11 +9,13 @@ use crate::shared::i18n::translate;
 use crate::shared::mail::Notice;
 use crate::shared::tokens;
 
+const INVITATION_TOKEN_BYTES: usize = 32;
+
 /// Replaces any open invitation for `user` and emails a fresh set-password link.
 pub async fn execute(user: &User) -> laravel::Result<()> {
     let open = Invitation::user_id.eq(user.id) & Invitation::accepted_at.is_null();
     Invitation::query().filter(open).delete().await?;
-    let token = tokens::random_hex(32);
+    let token = tokens::random_hex(INVITATION_TOKEN_BYTES);
     let hours = laravel::config().section::<Security>().invitation_ttl_hours;
     create!(Invitation {
         user_id: user.id,

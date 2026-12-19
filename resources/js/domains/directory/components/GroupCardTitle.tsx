@@ -1,6 +1,7 @@
 import { Link } from '@inertiajs/react';
 
 import { Avatar } from '@/shared/ui/Avatar';
+import { routes } from '@/shared/routes';
 
 import type { GroupCardData } from './types';
 
@@ -11,7 +12,7 @@ export function GroupCardTitle({ group }: { group: GroupCardData }) {
             <Avatar name={group.name} />
             <div className="flex min-w-0 flex-1 flex-col">
                 <Link
-                    href={`/groups/${group.id}`}
+                    href={routes.group(group.id)}
                     className="truncate font-medium text-ink after:absolute after:inset-0 hover:underline"
                 >
                     {group.name}

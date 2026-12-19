@@ -1,5 +1,6 @@
 import { useT } from '@/shared/i18n/useT';
 import { FormPanel } from '@/shared/ui/FormPanel';
+import { routes } from '@/shared/routes';
 
 import { SecretFields } from './SecretFields';
 import type { Secret } from './types';
@@ -13,7 +14,7 @@ export function EditSecretForm({ secret, onCancel }: { secret: Secret; onCancel:
         onSuccess: () => undefined,
     };
     return (
-        <FormPanel {...panel} action={`/secrets/${secret.id}`} method="put">
+        <FormPanel {...panel} action={routes.secret(secret.id)} method="put">
             {(errors) => <SecretFields errors={errors} secret={secret} />}
         </FormPanel>
     );

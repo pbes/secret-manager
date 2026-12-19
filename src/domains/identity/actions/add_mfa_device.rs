@@ -1,6 +1,6 @@
 use laravel::model::create;
 
-use crate::domains::audit::{Event, record_event};
+use crate::domains::audit::{Event, action, record_event, target_kind};
 use crate::domains::identity::{MfaDevice, User};
 
 use super::regenerate_recovery_codes;
@@ -21,7 +21,11 @@ pub async fn execute(user: &User, device: &NewMfaDevice) -> laravel::Result<Opti
         last_used_step: device.verified_step,
     })
     .await?;
-    let event = Event::new("mfa.device_added").by(user.id, &user.email).on("mfa_device", stored.id, &stored.name);
+    let event = Event::new(action::MFA_DEVICE_ADDED).by(user.id, &user.email).on(
+        target_kind::MFA_DEVICE,
+        stored.id,
+        &stored.name,
+    );
     record_event::execute(&event).await?;
 
     if is_first {

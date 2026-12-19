@@ -4,6 +4,7 @@ import { useT } from '@/shared/i18n/useT';
 import { ActionLink } from '@/shared/ui/ActionLink';
 import { Button } from '@/shared/ui/Button';
 import { Card } from '@/shared/ui/Card';
+import { routes } from '@/shared/routes';
 
 import { FilterFields } from './FilterFields';
 import type { LogFilterValues } from './types';
@@ -15,13 +16,13 @@ export function LogFilters({ filters, actions }: { filters: LogFilterValues; act
     const t = useT();
     return (
         <Card className="p-4">
-            <Form action="/admin/business-log" method="get" transform={withoutBlanks} className={GRID}>
+            <Form action={routes.businessLog} method="get" transform={withoutBlanks} className={GRID}>
                 <FilterFields filters={filters} actions={actions} />
                 <div className="flex gap-2">
                     <Button type="submit" variant="solid">
                         {t('audit.apply')}
                     </Button>
-                    <ActionLink href="/admin/business-log" label={t('audit.reset')} variant="ghost" />
+                    <ActionLink href={routes.businessLog} label={t('audit.reset')} variant="ghost" />
                 </div>
             </Form>
         </Card>

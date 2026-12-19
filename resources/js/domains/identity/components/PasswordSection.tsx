@@ -4,13 +4,14 @@ import { useT } from '@/shared/i18n/useT';
 import { FieldList } from '@/shared/ui/FieldList';
 import { Section } from '@/shared/ui/Section';
 import { SubmitButton } from '@/shared/ui/SubmitButton';
+import { routes } from '@/shared/routes';
 
 import { CURRENT_PASSWORD_FIELDS } from './fields';
 
 export function PasswordSection() {
     const t = useT();
     return (
-        <Form action="/profile/password" method="put" resetOnSuccess resetOnError>
+        <Form action={routes.profilePassword} method="put" resetOnSuccess resetOnError>
             {({ errors, processing }) => (
                 <Section
                     title={t('password.title')}

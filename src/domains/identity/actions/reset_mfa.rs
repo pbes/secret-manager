@@ -1,6 +1,6 @@
 use laravel::mail;
 
-use crate::domains::audit::{Event, record_event};
+use crate::domains::audit::{Event, action, record_event, target_kind};
 use crate::domains::identity::{MfaDevice, RecoveryCode, User};
 use crate::shared::i18n::translate;
 use crate::shared::mail::Notice;
@@ -9,7 +9,8 @@ use crate::shared::mail::Notice;
 pub async fn execute(admin: &User, user: &User) -> laravel::Result<()> {
     MfaDevice::query().filter(MfaDevice::user_id.eq(user.id)).delete().await?;
     RecoveryCode::query().filter(RecoveryCode::user_id.eq(user.id)).delete().await?;
-    let event = Event::new("user.mfa_reset").by(admin.id, &admin.email).on("user", user.id, &user.email);
+    let event =
+        Event::new(action::USER_MFA_RESET).by(admin.id, &admin.email).on(target_kind::USER, user.id, &user.email);
     record_event::execute(&event).await?;
 
     mail::to(user).send(notice(user).into_message()).await?;

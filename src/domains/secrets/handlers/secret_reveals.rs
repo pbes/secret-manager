@@ -12,7 +12,7 @@ pub async fn store(Authenticated(user): Authenticated<User>, secret: Secret) -> 
 }
 
 pub async fn expose(user: &User, secret: &Secret, exposure: Exposure) -> laravel::Result<Json<Value>> {
-    laravel::abort_if(secret.is_deleted(), 404)?;
+    laravel::abort_if(secret.is_deleted(), StatusCode::NOT_FOUND)?;
     AccessMap::for_user(user).await?.authorize(secret.group_id, Access::Viewer)?;
     let value = expose_secret::execute(user, secret, exposure).await?;
 

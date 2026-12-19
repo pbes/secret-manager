@@ -1,6 +1,7 @@
 use laravel::testing::prelude::*;
 
 use crate::support;
+use app::domains::audit::action;
 
 #[laravel::test]
 async fn admins_browse_and_export_the_business_log(app: Application) {
@@ -11,7 +12,7 @@ async fn admins_browse_and_export_the_business_log(app: Application) {
     let export = app.get("/admin/business-log/export?action=auth.logout").acting_as(&admin).await;
 
     export.assert_ok().assert_see("auth.logout");
-    support::assert_logged("audit.exported").await;
+    support::assert_logged(action::AUDIT_EXPORTED).await;
 }
 
 #[laravel::test]
@@ -31,5 +32,5 @@ async fn admins_verify_the_chain_from_the_ui(app: Application) {
         .await
         .assert_inertia()
         .has_flash("chainReport");
-    support::assert_logged("audit.chain_verified").await;
+    support::assert_logged(action::AUDIT_CHAIN_VERIFIED).await;
 }

@@ -3,6 +3,8 @@
 //! A role applies to the whole subtree; the strongest role on a node or its ancestors wins.
 //! Hidden groups are visible to members only; their hidden ancestors appear as name-only crumbs.
 
+use laravel::http::StatusCode;
+
 use std::collections::HashMap;
 
 use laravel::str::Uuid;
@@ -90,9 +92,9 @@ impl AccessMap {
     /// 404 when the group is invisible (or crumb-only for anything beyond a crumb), 403 when visible but not enough.
     pub fn authorize(&self, id: Uuid, needed: Access) -> laravel::Result<()> {
         match self.access(id) {
-            None => Err(laravel::abort(404)),
-            Some(Access::Crumb) if needed > Access::Crumb => Err(laravel::abort(404)),
-            Some(access) if access < needed => Err(laravel::abort(403)),
+            None => Err(laravel::abort(StatusCode::NOT_FOUND)),
+            Some(Access::Crumb) if needed > Access::Crumb => Err(laravel::abort(StatusCode::NOT_FOUND)),
+            Some(access) if access < needed => Err(laravel::abort(StatusCode::FORBIDDEN)),
             Some(_) => Ok(()),
         }
     }

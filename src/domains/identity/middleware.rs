@@ -6,7 +6,10 @@ use super::User;
 use super::actions::complete_login::STARTED_AT_KEY;
 use super::handlers::{mfa_devices, sessions};
 use crate::config::Security;
+use crate::shared::flash::FLASH_STATUS;
 use crate::shared::request_context::IMPERSONATOR_KEY;
+
+const SECONDS_PER_HOUR: i64 = 3600;
 
 /// With `MFA_REQUIRED`, users without an authenticator can only enrol one.
 #[middleware]
@@ -37,10 +40,10 @@ pub async fn enforce_session_lifetime(
         session.put(STARTED_AT_KEY, now);
         return Ok(next.run(request).await);
     };
-    let max_seconds = laravel::config().section::<Security>().session_absolute_hours * 3600;
+    let max_seconds = laravel::config().section::<Security>().session_absolute_hours * SECONDS_PER_HOUR;
     if auth.check().await? && now - started_at > max_seconds {
         auth.logout_current_device().await?;
-        laravel::inertia::flash("status", "Your session expired. Please sign in again.")?;
+        laravel::inertia::flash(FLASH_STATUS, "Your session expired. Please sign in again.")?;
         return Ok(redirect!(sessions::create).into_response());
     }
 
@@ -50,7 +53,7 @@ pub async fn enforce_session_lifetime(
 /// Admins impersonating someone can't change that user's credentials.
 #[middleware]
 pub async fn forbid_while_impersonating(session: Session, request: Request, next: Next) -> laravel::Result<Response> {
-    laravel::abort_if(session.has(IMPERSONATOR_KEY), 403)?;
+    laravel::abort_if(session.has(IMPERSONATOR_KEY), StatusCode::FORBIDDEN)?;
 
     Ok(next.run(request).await)
 }
@@ -61,7 +64,7 @@ pub async fn require_admin(
     request: Request,
     next: Next,
 ) -> laravel::Result<Response> {
-    laravel::abort_unless(user.is_admin(), 403)?;
+    laravel::abort_unless(user.is_admin(), StatusCode::FORBIDDEN)?;
 
     Ok(next.run(request).await)
 }

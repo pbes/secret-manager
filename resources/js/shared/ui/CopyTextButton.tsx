@@ -3,6 +3,8 @@ import { useState } from 'react';
 
 import { useT } from '../i18n/useT';
 
+const CONFIRMATION_MS = 1500;
+
 const LOOK =
     'flex size-7 shrink-0 items-center justify-center rounded-control text-ink-3 hover:bg-zone hover:text-ink focus-visible:text-ink';
 
@@ -13,7 +15,7 @@ export function CopyTextButton({ text, label }: { text: string; label: string })
     const copy = async () => {
         await navigator.clipboard.writeText(text);
         setCopied(true);
-        window.setTimeout(() => setCopied(false), 1500);
+        window.setTimeout(() => setCopied(false), CONFIRMATION_MS);
     };
     const Icon = copied ? Check : Copy;
     return (

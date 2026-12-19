@@ -33,7 +33,7 @@ pub async fn store(
     session: Session,
     Valid(form): Valid<NewDeviceForm>,
 ) -> laravel::Result<Redirect> {
-    let secret = session.get::<String>(ENROLLMENT_KEY).or_abort(409)?;
+    let secret = session.get::<String>(ENROLLMENT_KEY).or_abort(StatusCode::CONFLICT)?;
     let Some(verified_step) = totp::matching_step(&secret, &form.code) else {
         invalid!(code => "That code doesn't match. Check your authenticator's clock and try again.");
     };

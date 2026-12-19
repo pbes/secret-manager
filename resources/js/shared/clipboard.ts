@@ -1,3 +1,5 @@
+import { MS_PER_SECOND } from './time';
+
 export const SECRET_TTL_SECONDS = 30;
 
 /**
@@ -15,7 +17,7 @@ export async function copyFromPromise(value: Promise<string>): Promise<void> {
 
 /** Clears the clipboard later, unless the user has copied something else meanwhile. */
 export function scheduleClipboardClear(value: Promise<string>, seconds = SECRET_TTL_SECONDS): number {
-    return window.setTimeout(() => void clearIfUnchanged(value), seconds * 1000);
+    return window.setTimeout(() => void clearIfUnchanged(value), seconds * MS_PER_SECOND);
 }
 
 async function clearIfUnchanged(value: Promise<string>): Promise<void> {

@@ -131,7 +131,8 @@ On-prem, self-hosted (Docker Compose) web app for a company to store, organise a
 ## 10. CI (GitHub Actions)
 
 - On every push / PR: `make check` + Playwright e2e + `cargo audit` / `npm audit`.
-- Docker image to GHCR: `:latest` on pushes to `master`; `:<tag>` on version tags. amd64 always; arm64 on tags only.
+- Code coverage (Rust and frontend) is logged to the job output, never enforced.
+- Docker image to Docker Hub (`pbes/secret-manager`): `:latest` on pushes to `master`; `:<tag>` on version tags. amd64 always; arm64 on tags only. Credentials: repository variable `DOCKER_HUB_USER` and repository secret `DOCKER_HUB_ACCESS_TOKEN`.
 
 ## 11. UI / design — inspired by Laravel Cloud (own name and logo, no Laravel branding)
 

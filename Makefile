@@ -1,6 +1,6 @@
 # `make check` runs every gate inside the dev container (Postgres from compose.yaml).
 # `make check-local` runs the same gates with the toolchains on this machine.
-.PHONY: check check-local check-rust check-frontend fix up down e2e
+.PHONY: check check-local check-rust check-frontend coverage fix up down e2e
 
 COMPOSE ?= docker compose
 
@@ -19,6 +19,11 @@ check-frontend:
 	npx vp check
 	npx tsc --noEmit
 	npx vp test run
+
+# Logs line coverage to stdout and never fails: there are no thresholds, and the leading `-` keeps going on test failures.
+coverage:
+	-cargo llvm-cov --summary-only --quiet --no-fail-fast --ignore-filename-regex '^.*/(tests|tools)/'
+	-npx vp test run --coverage
 
 fix:
 	cargo fmt

@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
 
+import { routes } from '@/shared/routes';
+
 import { ExpiryValue } from './ExpiryValue';
 import { GroupLink } from './GroupLink';
 import { MembersOnly } from './MembersOnly';
@@ -17,6 +19,6 @@ export function secretDetailRows(page: SecretPageProps): { label: string; conten
         { label: 'secret.public_value', content: <PublicValue value={secret.public_value} /> },
         { label: 'secret.group', content: <GroupLink groupId={secret.group_id} path={page.group_path} /> },
         { label: 'secret.expires_on', content: <ExpiryValue secret={secret} /> },
-        { label: 'secret.permalink', content: <PermalinkValue path={`/s/${secretKey(secret)}`} /> },
+        { label: 'secret.permalink', content: <PermalinkValue path={routes.permalink(secretKey(secret))} /> },
     ];
 }

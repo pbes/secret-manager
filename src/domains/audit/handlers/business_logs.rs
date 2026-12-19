@@ -4,9 +4,15 @@ use laravel::prelude::*;
 use super::filters::LogFilters;
 use crate::domains::audit::BusinessLog;
 
+const PAGE_SIZE: u64 = 50;
+
 pub async fn index(Query(filters): Query<LogFilters>) -> laravel::Result<Page> {
-    let logs =
-        filters.apply(BusinessLog::query()).order_by(BusinessLog::id.desc()).paginate(50).await?.with_query_string();
+    let logs = filters
+        .apply(BusinessLog::query())
+        .order_by(BusinessLog::id.desc())
+        .paginate(PAGE_SIZE)
+        .await?
+        .with_query_string();
     let actions = known_actions().await?;
 
     Ok(inertia::render("audit/Index", props! { logs, filters, actions }))

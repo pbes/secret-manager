@@ -3,6 +3,7 @@ use laravel::model::create;
 use laravel::testing::prelude::*;
 
 use crate::support::{self, PASSWORD};
+use app::domains::audit::action;
 
 #[laravel::test]
 async fn users_with_an_authenticator_must_pass_the_challenge(app: Application) {
@@ -29,7 +30,7 @@ async fn a_code_cannot_be_used_twice(app: Application) {
     let replay = app.post("/two-factor-challenge").with_cookies_from(&second).form([("code", code.as_str())]).await;
 
     replay.assert_invalid(&["code"]).assert_guest();
-    support::assert_logged("auth.mfa_failed").await;
+    support::assert_logged(action::AUTH_MFA_FAILED).await;
 }
 
 #[laravel::test]
@@ -53,5 +54,5 @@ async fn a_recovery_code_works_exactly_once(app: Application) {
         app.post("/two-factor-challenge").with_cookies_from(&second).form([("recovery_code", "abcde-12345")]).await;
 
     reused.assert_invalid(&["code"]).assert_guest();
-    support::assert_logged("mfa.recovery_code_used").await;
+    support::assert_logged(action::MFA_RECOVERY_CODE_USED).await;
 }

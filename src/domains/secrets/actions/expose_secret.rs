@@ -1,6 +1,6 @@
 use serde::Serialize;
 
-use crate::domains::audit::{Event, record_event};
+use crate::domains::audit::{Event, action, record_event, target_kind};
 use crate::domains::identity::User;
 use crate::domains::secrets::{Secret, SecretVersion};
 
@@ -20,12 +20,12 @@ pub async fn execute(actor: &User, secret: &Secret, exposure: Exposure) -> larav
         .first_or_fail()
         .await?;
     let action = match exposure {
-        Exposure::Reveal => "secret.revealed",
-        Exposure::Copy => "secret.copied",
+        Exposure::Reveal => action::SECRET_REVEALED,
+        Exposure::Copy => action::SECRET_COPIED,
     };
     let event = Event::new(action)
         .by(actor.id, &actor.email)
-        .on("secret", secret.id, &secret.name)
+        .on(target_kind::SECRET, secret.id, &secret.name)
         .with(serde_json::json!({ "version": current.version }));
     record_event::execute(&event).await?;
 

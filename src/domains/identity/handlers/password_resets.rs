@@ -6,6 +6,7 @@ use laravel::prelude::*;
 use super::sessions;
 use crate::domains::identity::User;
 use crate::domains::identity::actions::reset_password::{self, PasswordReset};
+use crate::shared::flash::FLASH_STATUS;
 
 #[laravel::query]
 pub struct ResetLink {
@@ -42,7 +43,7 @@ pub async fn create(
 pub async fn store(passwords: Passwords<User>, Valid(form): Valid<ResetPasswordForm>) -> laravel::Result<Redirect> {
     let reset = PasswordReset { email: form.email, token: form.token, password: form.password };
     reset_password::execute(&passwords, &reset).await?;
-    inertia::flash("status", "Your password has been reset. Please sign in.")?;
+    inertia::flash(FLASH_STATUS, "Your password has been reset. Please sign in.")?;
 
     Ok(redirect!(sessions::create))
 }

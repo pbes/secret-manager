@@ -26,7 +26,7 @@ pub async fn store(
     group: Group,
     Valid(form): Valid<NewMemberForm>,
 ) -> laravel::Result<Redirect> {
-    laravel::abort_if(group.is_deleted(), 404)?;
+    laravel::abort_if(group.is_deleted(), StatusCode::NOT_FOUND)?;
     let member = User::find_or_fail(form.user_id).await?;
     add_member::execute(&admin, &group, &member, form.role).await?;
     inertia::flash("toast", "Member added.")?;
@@ -40,7 +40,7 @@ pub async fn update(
     membership: Membership,
     Valid(form): Valid<MemberRoleForm>,
 ) -> laravel::Result<Redirect> {
-    laravel::abort_unless(membership.group_id == group.id, 404)?;
+    laravel::abort_unless(membership.group_id == group.id, StatusCode::NOT_FOUND)?;
     update_member::execute(&admin, &group, membership, form.role).await?;
     inertia::flash("toast", "Role updated.")?;
 
@@ -52,7 +52,7 @@ pub async fn destroy(
     group: Group,
     membership: Membership,
 ) -> laravel::Result<Redirect> {
-    laravel::abort_unless(membership.group_id == group.id, 404)?;
+    laravel::abort_unless(membership.group_id == group.id, StatusCode::NOT_FOUND)?;
     remove_member::execute(&admin, &group, membership).await?;
     inertia::flash("toast", "Member removed.")?;
 

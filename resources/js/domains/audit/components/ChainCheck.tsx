@@ -1,6 +1,7 @@
 import { useT } from '@/shared/i18n/useT';
 import { ActionLink } from '@/shared/ui/ActionLink';
 import { useFlash } from '@/shared/usePageProps';
+import { routes } from '@/shared/routes';
 
 import { ChainResult } from './ChainResult';
 import type { ChainReport } from './types';
@@ -12,7 +13,7 @@ export function ChainCheck() {
     return (
         <span className="flex items-center gap-3">
             {report && <ChainResult report={report} />}
-            <ActionLink href="/admin/business-log/verification" method="post" label={t('audit.verify')} />
+            <ActionLink href={routes.businessLogVerification} method="post" label={t('audit.verify')} />
         </span>
     );
 }

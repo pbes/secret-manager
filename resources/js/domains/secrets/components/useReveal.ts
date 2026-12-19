@@ -1,7 +1,6 @@
 import { useCallback, useState } from 'react';
 
 import { useEscape } from '@/shared/useEscape';
-
 import { SECRET_TTL_SECONDS } from '@/shared/clipboard';
 import { postJson } from '@/shared/http';
 import { useCountdown } from '@/shared/useCountdown';
