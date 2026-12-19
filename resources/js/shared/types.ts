@@ -10,6 +10,8 @@ export interface AuthUser {
 export interface SharedProps {
     [key: string]: unknown;
     app_name: string;
+    /** The backend's Cargo package version. */
+    app_version: string;
     auth: { user: AuthUser | null; impersonator: { name: string } | null };
     locales: string[];
     mfa_required: boolean;

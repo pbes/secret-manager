@@ -2,6 +2,7 @@
 name = "arch-check"
 version = "0.1.0"
 edition = "2024"
+license = "MIT"
 publish = false
 description = "Enforces the project's architecture rules (see AGENTS.md)."
 

@@ -10,6 +10,11 @@ async fn the_login_page_renders(app: Application) {
 }
 
 #[laravel::test]
+async fn pages_share_the_cargo_package_version(app: Application) {
+    app.get("/login").await.assert_inertia().equals("app_version", env!("CARGO_PKG_VERSION"));
+}
+
+#[laravel::test]
 async fn users_without_mfa_sign_in_with_email_and_password(app: Application) {
     let user = support::user().await;
 

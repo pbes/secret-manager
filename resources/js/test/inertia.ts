@@ -4,6 +4,7 @@ import type { SharedProps } from '@/shared/types';
 export function sharedProps(overrides: Partial<SharedProps> = {}): SharedProps {
     return {
         app_name: 'Secret Manager',
+        app_version: '0.1.0',
         auth: { user: null, impersonator: null },
         locales: ['en'],
         mfa_required: false,

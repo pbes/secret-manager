@@ -196,3 +196,9 @@ Do not change `APP_CIPHER` on an existing installation, because existing data th
 | `secret-manager schedule:run` | Run due scheduled tasks (the `scheduler` service does this) |
 
 Run them with `docker compose -f docker-compose.prod.yml exec app …`.
+
+---
+
+## License
+
+Secret Manager is open source under the [MIT License](LICENSE.md). Copyright (c) 2026 Peter Bessenyei.

@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 
 import { useLocaleSync } from '../i18n/useLocaleSync';
 import { useSharedProps } from '../usePageProps';
+import { AppFooter } from './AppFooter';
 import type { BreadcrumbItem } from './breadcrumb';
 import { FlashToast } from './FlashToast';
 import { ImpersonationBanner } from './ImpersonationBanner';
@@ -34,6 +35,7 @@ export function AppLayout({ title, breadcrumbs, wide, children }: AppLayoutProps
             <PageColumn breadcrumbs={breadcrumbs} wide={wide}>
                 {children}
             </PageColumn>
+            <AppFooter />
             <FlashToast />
         </div>
     );

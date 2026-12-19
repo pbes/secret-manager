@@ -8,6 +8,9 @@ use crate::shared::flash::FLASH_STATUS;
 use crate::shared::i18n;
 use crate::shared::request_context::IMPERSONATOR_KEY;
 
+/// The running build's version, shown in the page footer.
+const APP_VERSION: &str = env!("CARGO_PKG_VERSION");
+
 pub struct HandleInertiaRequests;
 
 #[derive(Serialize)]
@@ -36,6 +39,7 @@ impl inertia::Middleware for HandleInertiaRequests {
 
         Ok(props! {
             app_name => laravel::config().app.name.clone(),
+            app_version => APP_VERSION,
             auth => props! { user, impersonator },
             locales => i18n::available_locales(),
             mfa_required => laravel::config().section::<Security>().mfa_required,

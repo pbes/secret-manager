@@ -10,6 +10,7 @@
   "action.edit": "Edit",
   "action.remove": "Remove",
   "action.save": "Save",
+  "app.version": "Version :version",
   "audit.action": "Action",
   "audit.actor": "Actor",
   "audit.any_action": "Any action",
