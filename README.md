@@ -92,7 +92,7 @@ act push -j e2e --artifact-server-path /tmp/act-artifacts   # Playwright; the pa
 
 ## Production
 
-CI publishes the image to Docker Hub as [`pbes/secret-manager`](https://hub.docker.com/r/pbes/secret-manager): `:latest` from `master` (amd64) and `:<tag>` for every `v*` tag (amd64 and arm64). `docker-compose.prod.yml` uses `pbes/secret-manager:latest` unless `IMAGE` is set in `.env`.
+CI publishes the image to Docker Hub as [`pbes/secret-manager`](https://hub.docker.com/r/pbes/secret-manager): `:latest` from `master` (amd64) and `:<tag>` for every version tag such as `0.1.1` or `v0.1.1` (amd64 and arm64, each built on a native runner). `docker-compose.prod.yml` uses `pbes/secret-manager:latest` unless `IMAGE` is set in `.env`.
 
 ### Docker Hub credentials for CI
 

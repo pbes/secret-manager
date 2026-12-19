@@ -11,15 +11,27 @@ COPY lang ./lang
 COPY public ./public
 RUN npm run build
 
-FROM rust:1.100.1-bookworm AS binary
+FROM rust:1.100.1-bookworm AS chef
+RUN cargo install cargo-chef --version 0.1.78 --locked
 WORKDIR /app
+
+FROM chef AS planner
 COPY rust-toolchain.toml Cargo.toml Cargo.lock build.rs ./
 COPY tools ./tools
 COPY src ./src
 COPY database ./database
-RUN --mount=type=cache,target=/usr/local/cargo/registry \
-    --mount=type=cache,target=/app/target \
-    cargo build --release --locked --bin secret-manager \
+RUN cargo chef prepare --recipe-path recipe.json
+
+# Dependencies build in their own layer, which the CI layer cache keeps until Cargo.lock changes.
+FROM chef AS binary
+COPY rust-toolchain.toml ./
+COPY --from=planner /app/recipe.json ./
+RUN cargo chef cook --release --locked --bin secret-manager --recipe-path recipe.json
+COPY Cargo.toml Cargo.lock build.rs ./
+COPY tools ./tools
+COPY src ./src
+COPY database ./database
+RUN cargo build --release --locked --bin secret-manager \
     && cp target/release/secret-manager /usr/local/bin/secret-manager
 
 FROM debian:bookworm-slim AS runtime
