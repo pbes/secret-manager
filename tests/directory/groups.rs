@@ -16,7 +16,7 @@ async fn the_home_page_lists_visible_root_groups(app: Application) {
 }
 
 #[laravel::test]
-async fn the_home_page_shows_each_root_with_its_visible_subgroups(app: Application) {
+async fn every_page_shares_the_visible_group_tree_depth_first(app: Application) {
     let user = support::user().await;
     let root = support::group(None, false).await;
     let child = support::group(Some(&root), false).await;
@@ -24,7 +24,10 @@ async fn the_home_page_shows_each_root_with_its_visible_subgroups(app: Applicati
 
     let page = app.get("/").acting_as(&user).await.assert_inertia();
 
-    page.has_count("roots.0.children", 1).equals("roots.0.children.0.id", child.id.to_string());
+    page.has_count("nav_groups", 2)
+        .equals("nav_groups.0.id", root.id.to_string())
+        .equals("nav_groups.1.id", child.id.to_string())
+        .equals("nav_groups.1.depth", 1);
 }
 
 #[laravel::test]

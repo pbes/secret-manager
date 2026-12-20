@@ -6,7 +6,7 @@ import { closeMenu } from '@/shared/ui/closeMenu';
 export interface MenuActionProps {
     href: string;
     label: string;
-    method?: 'post' | 'delete';
+    method?: 'get' | 'post' | 'delete';
     danger?: boolean;
 }
 
@@ -15,8 +15,8 @@ export function MenuAction({ href, label, method = 'post', danger }: MenuActionP
         <Link
             href={href}
             method={method}
-            as="button"
-            preserveScroll
+            as={method === 'get' ? 'a' : 'button'}
+            preserveScroll={method !== 'get'}
             onClick={closeMenu}
             className={cn('rounded-control px-2 py-1.5 text-left hover:bg-zone', danger ? 'text-danger' : 'text-ink')}
         >

@@ -1,8 +1,5 @@
-//! Everything the directory home shows: recently used secrets, then each root group as a zone.
+//! Everything the directory home shows: recently used secrets, then the root groups.
 
-use std::collections::HashMap;
-
-use laravel::str::Uuid;
 use serde::Serialize;
 
 use super::access::{Access, AccessMap};
@@ -16,7 +13,7 @@ const RECENT_LIMIT: usize = 4;
 #[derive(Serialize)]
 pub struct HomePage {
     pub recent: Vec<RecentSecret>,
-    pub roots: Vec<RootZone>,
+    pub roots: Vec<GroupCard>,
     pub can_create_root: bool,
 }
 
@@ -26,12 +23,6 @@ pub struct RecentSecret {
     pub group_path: String,
 }
 
-#[derive(Serialize)]
-pub struct RootZone {
-    pub group: GroupCard,
-    pub children: Vec<GroupCard>,
-}
-
 impl HomePage {
     pub async fn load(user: &User) -> laravel::Result<Self> {
         let access = AccessMap::for_user(user).await?;
@@ -39,7 +30,11 @@ impl HomePage {
 
         Ok(Self {
             recent: recent(&access, user.id).await?,
-            roots: root_zones(&access, &counts),
+            roots: access
+                .visible_children(None)
+                .into_iter()
+                .map(|root| presenters::card(&access, root, &counts))
+                .collect(),
             can_create_root: user.is_admin(),
         })
     }
@@ -54,16 +49,4 @@ async fn recent(access: &AccessMap, user_id: u64) -> laravel::Result<Vec<RecentS
         .take(RECENT_LIMIT)
         .map(|secret| RecentSecret { group_path: path_label(access, secret.group_id), secret })
         .collect())
-}
-
-fn root_zones(access: &AccessMap, counts: &HashMap<Uuid, u64>) -> Vec<RootZone> {
-    let cards = |parent| {
-        access.visible_children(parent).into_iter().map(|group| presenters::card(access, group, counts)).collect()
-    };
-
-    access
-        .visible_children(None)
-        .into_iter()
-        .map(|root| RootZone { group: presenters::card(access, root, counts), children: cards(Some(root.id)) })
-        .collect()
 }

@@ -1,78 +1,95 @@
 ---
 name: Secret Manager
-description: An on-prem secret manager whose group tree reads as a calm slate canvas of zones and cards.
+description: An on-prem secret manager in the category standard - a dark group-tree sidebar beside dense secrets tables, one blue for Copy.
 colors:
-  canvas: "#f9f9fb"
-  panel: "#fcfcfd"
+  canvas: "#ffffff"
+  panel: "#f8fafc"
   card: "#ffffff"
-  zone: "rgb(0 24 96 / 0.04)"
-  zone-line: "transparent"
-  line: "#ebebef"
-  line-strong: "#d9d9e0"
-  ink: "#1c2024"
-  ink-2: "#60646c"
-  ink-3: "#6b6e77"
-  primary: "#005cec"
+  zone: "#f1f5f9"
+  line: "#e2e8f0"
+  line-strong: "#cbd5e1"
+  ink: "#0f172a"
+  ink-2: "#475569"
+  ink-3: "#64748b"
+  primary: "#2563eb"
   primary-ink: "#ffffff"
-  solid: "#1c2024"
+  solid: "#0f172a"
   solid-ink: "#ffffff"
-  success: "#208368"
-  warning: "#ab6400"
-  danger: "#ce2c31"
-  danger-soft: "#feebec"
-  focus: "#005cec"
-  selection: "rgb(0 92 236 / 0.18)"
-  canvas-dark: "#111113"
-  panel-dark: "#151618"
-  card-dark: "#1c1d20"
-  zone-dark: "rgb(255 255 255 / 0.035)"
-  zone-line-dark: "transparent"
-  line-dark: "#2e3135"
-  line-strong-dark: "#363a3f"
-  ink-dark: "#edeef0"
-  ink-2-dark: "#b0b4ba"
-  ink-3-dark: "#8b8e98"
-  primary-dark: "#3b8bff"
-  solid-dark: "#edeef0"
-  solid-ink-dark: "#111113"
-  success-dark: "#3dd68c"
-  warning-dark: "#ffca16"
-  danger-dark: "#ff9592"
+  success: "#15803d"
+  warning: "#b45309"
+  danger: "#dc2626"
+  danger-soft: "#fef2f2"
+  focus: "#2563eb"
+  selection: "rgb(37 99 235 / 0.18)"
+  rail: "#0f172a"
+  rail-raised: "#1e293b"
+  rail-line: "#1e293b"
+  rail-ink: "#cbd5e1"
+  rail-ink-strong: "#ffffff"
+  rail-ink-3: "#94a3b8"
+  canvas-dark: "#0b1120"
+  panel-dark: "#0f172a"
+  card-dark: "#0f172a"
+  zone-dark: "rgb(148 163 184 / 0.1)"
+  line-dark: "#1e293b"
+  line-strong-dark: "#334155"
+  ink-dark: "#e2e8f0"
+  ink-2-dark: "#a3b1c6"
+  ink-3-dark: "#8b9ab0"
+  primary-dark: "#3b82f6"
+  solid-dark: "#e2e8f0"
+  solid-ink-dark: "#0f172a"
+  success-dark: "#4ade80"
+  warning-dark: "#fbbf24"
+  danger-dark: "#f87171"
   danger-soft-dark: "#3b1219"
-  focus-dark: "#70b8ff"
-  selection-dark: "rgb(112 184 255 / 0.25)"
+  focus-dark: "#60a5fa"
+  selection-dark: "rgb(96 165 250 / 0.25)"
+  rail-dark: "#020617"
 typography:
   headline:
     fontFamily: "Inter Variable, ui-sans-serif, system-ui, sans-serif"
     fontSize: "22px"
-    fontWeight: 500
+    fontWeight: 600
     lineHeight: "28px"
     letterSpacing: "-0.01em"
-    fontFeature: "'cv11', 'ss01'"
-  title:
+    fontFeature: "'cv11'"
+  auth-title:
+    fontFamily: "Inter Variable, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "20px"
+    fontWeight: 500
+    lineHeight: "28px"
+    fontFeature: "'cv11'"
+  section-title:
+    fontFamily: "Inter Variable, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "16px"
+    fontWeight: 600
+    lineHeight: "24px"
+    fontFeature: "'cv11'"
+  panel-title:
     fontFamily: "Inter Variable, ui-sans-serif, system-ui, sans-serif"
     fontSize: "16px"
     fontWeight: 500
     lineHeight: "24px"
-    fontFeature: "'cv11', 'ss01'"
+    fontFeature: "'cv11'"
   body:
     fontFamily: "Inter Variable, ui-sans-serif, system-ui, sans-serif"
     fontSize: "14px"
     fontWeight: 400
     lineHeight: "20px"
-    fontFeature: "'cv11', 'ss01'"
+    fontFeature: "'cv11'"
   label:
     fontFamily: "Inter Variable, ui-sans-serif, system-ui, sans-serif"
     fontSize: "13px"
     fontWeight: 400
     lineHeight: "18px"
-    fontFeature: "'cv11', 'ss01'"
+    fontFeature: "'cv11'"
   caption:
     fontFamily: "Inter Variable, ui-sans-serif, system-ui, sans-serif"
     fontSize: "12px"
     fontWeight: 500
     lineHeight: "16px"
-    fontFeature: "'cv11', 'ss01'"
+    fontFeature: "'cv11'"
   mono:
     fontFamily: "ui-monospace, SFMono-Regular, JetBrains Mono, Menlo, monospace"
     fontSize: "13px"
@@ -80,47 +97,50 @@ typography:
     lineHeight: "18px"
 rounded:
   tag: "5px"
-  control: "8px"
-  tile: "8px"
-  card: "12px"
-  zone: "16px"
+  control: "7px"
+  tile: "7px"
+  card: "10px"
+  zone: "12px"
   full: "9999px"
 spacing:
-  unit: "3.5px"
-  xs: "7px"
-  sm: "10.5px"
-  md: "14px"
-  lg: "17.5px"
-  xl: "21px"
-  card: "12.25px"
-  page-top: "35px"
+  unit: "4px"
+  row-gap: "2px"
+  cell-y: "10px"
+  cell-x: "16px"
+  section: "12px"
+  page-gap: "24px"
+  page-x: "28px"
+  page-top: "28px"
   page-bottom: "56px"
+  rail-width: "256px"
+  topbar-height: "56px"
 components:
   button-primary:
     backgroundColor: "{colors.primary}"
     textColor: "{colors.primary-ink}"
     rounded: "{rounded.control}"
-    padding: "0 10.5px"
+    padding: "0 10px"
     height: "28px"
-    typography: "{typography.body}"
+    typography: "{typography.label}"
   button-solid:
     backgroundColor: "{colors.solid}"
     textColor: "{colors.solid-ink}"
     rounded: "{rounded.control}"
-    padding: "0 10.5px"
-    height: "28px"
+    padding: "0 12px"
+    height: "32px"
+    typography: "{typography.body}"
   button-secondary:
     backgroundColor: "{colors.card}"
     textColor: "{colors.ink}"
     rounded: "{rounded.control}"
-    padding: "0 10.5px"
-    height: "28px"
+    padding: "0 12px"
+    height: "32px"
   button-secondary-hover:
     backgroundColor: "{colors.zone}"
   button-ghost:
     textColor: "{colors.ink-2}"
     rounded: "{rounded.control}"
-    padding: "0 10.5px"
+    padding: "0 10px"
     height: "28px"
   button-ghost-hover:
     backgroundColor: "{colors.zone}"
@@ -129,235 +149,218 @@ components:
     backgroundColor: "{colors.card}"
     textColor: "{colors.danger}"
     rounded: "{rounded.control}"
-    height: "28px"
+    height: "32px"
   button-danger-hover:
     backgroundColor: "{colors.danger-soft}"
-  button-small:
-    rounded: "{rounded.control}"
-    padding: "0 8.75px"
-    height: "24.5px"
-    typography: "{typography.label}"
   input:
     backgroundColor: "{colors.card}"
     textColor: "{colors.ink}"
     rounded: "{rounded.control}"
-    padding: "0 8.75px"
-    height: "28px"
-  card:
+    padding: "0 10px"
+    height: "32px"
+  rail:
+    backgroundColor: "{colors.rail}"
+    textColor: "{colors.rail-ink}"
+    width: "{spacing.rail-width}"
+    padding: "16px 12px"
+  rail-row:
+    textColor: "{colors.rail-ink}"
+    rounded: "{rounded.control}"
+    padding: "0 8px"
+    height: "32px"
+    typography: "{typography.label}"
+  rail-row-active:
+    backgroundColor: "{colors.rail-raised}"
+    textColor: "{colors.rail-ink-strong}"
+  topbar:
+    backgroundColor: "{colors.canvas}"
+    height: "{spacing.topbar-height}"
+    padding: "0 28px"
+  table-frame:
     backgroundColor: "{colors.card}"
     rounded: "{rounded.card}"
-    padding: "12.25px"
-  zone:
-    backgroundColor: "{colors.zone}"
-    rounded: "{rounded.zone}"
-    padding: "8.75px"
-  key-tile:
-    textColor: "{colors.ink-2}"
-    rounded: "{rounded.tile}"
-    size: "24.5px"
-  key-hint:
-    textColor: "{colors.ink-3}"
-    rounded: "{rounded.tag}"
-    padding: "0 5.25px"
-    typography: "{typography.caption}"
-  value-well:
+  table-head:
     backgroundColor: "{colors.panel}"
-    rounded: "{rounded.control}"
-    padding: "3.5px 3.5px 3.5px 7px"
+    textColor: "{colors.ink-3}"
+    padding: "8px 16px"
+    typography: "{typography.label}"
+  table-cell:
+    padding: "10px 16px"
   badge:
     backgroundColor: "{colors.zone}"
     textColor: "{colors.ink-2}"
     rounded: "{rounded.full}"
-    padding: "0 7px"
-    height: "17.5px"
+    padding: "0 8px"
+    height: "20px"
     typography: "{typography.caption}"
-  badge-primary:
+  badge-editor:
     textColor: "{colors.primary}"
-    rounded: "{rounded.full}"
-    height: "17.5px"
-  tab:
-    textColor: "{colors.ink-2}"
-    padding: "8.75px 0"
-    typography: "{typography.body}"
-  tab-active:
-    textColor: "{colors.ink}"
-  popover-menu:
+  card:
     backgroundColor: "{colors.card}"
-    textColor: "{colors.ink}"
     rounded: "{rounded.card}"
-    padding: "5.25px"
 ---
 
 # Design System: Secret Manager
 
 ## Overview
 
-**Creative North Star: "The Walkable Slate"**
+**Creative North Star: "The Two-Glance Vault"**
 
-The group tree is a canvas you walk, not a file browser. A flat slate canvas sits under a pale header band; child groups appear on it as softly tinted, borderless zones, and each zone holds white cards, one per secret or subgroup. Structure and permission read at a glance: the nesting is visible as zone-holds-card, and a small pill-shaped role badge on every zone and card says what the visitor may do. The look is taken from Laravel Cloud's slate world as observed (Inter, thin cool-grey borders, soft card shadows, one saturated blue), with no Laravel branding.
+A credential is two glances and one click away. The first glance goes to the dark sidebar on the left, where every group the visitor may open sits in a foldable tree with its secret count; the second goes to the white work area, where the group's secrets stand as rows in a dense bordered table. The click is Copy, the one filled blue button on each row. Nothing between the visitor and the value is decorative: no canvases, no zones, no cards-as-tiles on the working screens. This is the category standard for secret managers played straight, held to the craft bar of 1Password and Bitwarden vaults and HashiCorp Vault and Doppler secret tables.
 
-Density is operational. The type ramp tops out at 22 px for the page title, controls are 28 px tall, and the gutter between cards is 7 px, so a full group of credentials fits in one desktop viewport. Colour is almost absent: neutrals carry the whole interface, and the single blue appears on the one action that matters per value (Copy), on links, on focus, and on the editor badge. Exposure is designed to be deliberate. A secret value is a fixed six-dot mask until the visitor asks, and asking swaps the mask for the value in the same spot, with a visible countdown to when it hides again.
+This world replaced the earlier Laravel Cloud-inspired "Walkable Slate" canvas (zones holding cards, underline tabs, breadcrumbs under the header) on 2026-12-20. There was no seeded world; the user picked this direction on a decision page.
 
-The finish is "Soft", the user's choice on 2026-12-18 from three small refinement options, taken a little further at their request: rounder corners in nested steps, pill badges, zones that are a cool tint with no edge, lighter hairlines, and a gentle two-layer shadow on cards, with a deeper one for anything that floats or is hovered. The user rejected a dotted or gridded background: the canvas is flat.
+The palette is Tailwind's slate run as neutrals with one blue. The sidebar is the only dark surface in light mode; in dark mode it sinks to near-black beneath a navy work area. Density is operational: 13 px table text, 32 px rail rows, 28 px row buttons, so a group of a dozen credentials fits one desktop viewport. Exposure stays deliberate: the value is six dots of fixed width until Reveal swaps it for the real value in the same cell, with a countdown on the Hide button, and it hides itself after 30 s. Rejected by the user: generic SaaS template feel, hacker costume (terminal greens, monospace everywhere, glitch), and anything that puts a step in front of Copy.
 
 **Key Characteristics:**
-- Flat slate canvas, pale header band, borderless tinted zones, white cards.
-- Inter at 14 px body on a 14 px root; weights 400 and 500 only.
-- One accent (blue) reserved for Copy, links, focus and the editor role.
-- Hairline borders on cards and controls; soft two-layer shadows on cards and raised layers.
-- Rounded in nested steps (5 / 8 / 12 / 16 px), badges as pills.
-- Inline working panels above the canvas instead of modals.
-- Full light and dark parity from the dark slate scale.
+- Dark slate sidebar with brand, Ctrl+K search, Directory link, group tree with counts, admin links at the foot.
+- Sticky 56 px top bar with breadcrumbs on the left and the avatar menu on the right.
+- Secrets and groups as rows in bordered tables with a slate-50 header row; no tile grids.
+- Six-dot mask that reveals in place and hides after 30 s; Copy works without revealing.
+- One blue, filled only on Copy; creation and submit buttons are solid slate.
+- Inter at 400, 500 and 600; flat surfaces, with depth only on things that float.
 
 ## Colors
 
-A cool neutral slate scale with one saturated blue; status colours appear only as small dots, text or the impersonation band.
+Slate neutrals carry the whole interface; one saturated blue marks Copy, links, focus and the editor role, and the dark rail frames the work area.
 
 ### Primary
-- **Operator Blue** (`primary`; dark `primary-dark`): the Copy button on every secret value, text links (group path, link variant), the focus ring, text selection tint, and the editor role badge (blue text on 10 % blue). Nothing else is blue.
+- **Copy Blue** (#2563eb light, #3b82f6 dark): the filled Copy button on every secret row and value well, the editor badge tint, inline text links (group link on the secret page, error-page links), the logo mark in the rail, and the focus ring (#2563eb light, #60a5fa dark).
 
 ### Neutral
-- **Slate Canvas** (`canvas`): the page background below the header. Flat, never patterned.
-- **Header Band** (`panel`): the top bar and tab row, table header rows, and the inside of the value well, one step lighter than the canvas.
-- **Card White** (`card`): cards, panels, inputs, secondary buttons, popover menus, toasts.
-- **Zone Tint** (`zone`): a cool, faintly blue translucent tint (rgb(0 24 96 / 0.04) light, white at 3.5 % dark) for the regions that group cards. Its edge token `zone-line` is transparent in both themes, so zones are defined by tint alone. The same tint is the hover fill for ghost and secondary buttons, menu items and breadcrumb links, and the fill of neutral badges.
-- **Hairline** (`line`): every border and divider, lightened to #ebebef in light mode so card edges stay quiet. **Hairline Strong** (`line-strong`): card hover border, dashed empty-state border, scrollbar thumb.
-- **Ink** (`ink`): headings, body text, active tab underline. **Ink 2** (`ink-2`): secondary text, descriptions, inactive tabs. **Ink 3** (`ink-3`): muted labels, table headers, icons, countdowns, placeholders. Light Ink 3 was darkened to #6b6e77 so 12-13 px muted text clears WCAG AA on the canvas.
-- **Solid** (`solid` / `solid-ink`): the black main-action button (create, invite, form submit, Edit on the secret page); inverts to near-white in dark mode.
+- **Work White** (#ffffff; #0b1120 dark): the work area canvas and the top bar (at 95% with a small backdrop blur).
+- **Header Slate** (#f8fafc; #0f172a dark): table header rows, row hover, the value well's background.
+- **Wash** (#f1f5f9; slate at 10% in dark): hover fill for ghost and secondary buttons, neutral badges, the key-icon tile, the revealed value's code background.
+- **Hairline** (#e2e8f0; #1e293b dark) and **Strong Hairline** (#cbd5e1; #334155 dark): table frames, row dividers, input borders; the strong one for muted chip rings, dashed empty states and scrollbars.
+- **Ink** (#0f172a), **Ink 2** (#475569), **Ink 3** (#64748b): titles and names; dates, descriptions and secondary copy; column headers, counts and the mask dots (at 60%).
+- **Solid Slate** (#0f172a on #ffffff; inverted to #e2e8f0 on #0f172a in dark): creation and submit buttons (New secret, New group, Invite, Save, Sign in, Edit).
+
+### Rail
+- **Rail Slate** (#0f172a; #020617 dark) with **Rail Raised** (#1e293b) for the active row, hover (at 60%) and the search field, **Rail Ink** (#cbd5e1) for rows, **Rail Ink Strong** (#ffffff) for the brand and active row, **Rail Ink 3** (#94a3b8) for icons, counts, section labels and locked ancestors.
 
 ### Status
-- **Success** (`success`): the dot beside "Active" and the toast check. **Warning** (`warning`): the impersonation band (black text on it). **Danger** (`danger`, fill `danger-soft`): the destructive button text and hover, invalid input border, field errors.
+- **Success** (#15803d; #4ade80 dark), **Warning** (#b45309; #fbbf24 dark), **Danger** (#dc2626; #f87171 dark) with **Danger Soft** (#fef2f2; #3b1219 dark): status chips at 10 to 12% tint with a 25% inset ring, the danger button's text and hover, invalid input borders, the impersonation banner (warning fill, black text).
 
 ### Named Rules
-**The One Blue Rule.** Blue marks the one primary act on a value (Copy), links, focus and the editor role. A second blue filled button on the same screen is a mistake; creation and submits use Solid, not Primary.
+**The One Filled Blue Rule.** Copy is the only filled blue button in the product. Creation, saving and signing in use Solid Slate; Reveal is a ghost button beside Copy. A second filled blue on a screen is a mistake.
 
-**The Never By Colour Alone Rule.** Every status dot is paired with its word, and every role badge carries its label.
+**The Rail Stays In The Rail Rule.** The `rail-*` tokens are used only inside the sidebar, and the work area never borrows them; the work area's own neutrals never appear in the sidebar.
+
+**The Never By Colour Alone Rule.** Every status chip carries its word next to its dot, every role badge carries its label, and a locked ancestor carries a lock icon with an accessible name.
 
 ## Typography
 
-**Body Font:** Inter Variable (with ui-sans-serif, system-ui), feature settings `cv11`, `ss01`.
-**Mono Font:** the system monospace stack (ui-monospace, SFMono-Regular, JetBrains Mono, Menlo), used for revealed secret values, permalinks and business-log action codes.
+**Sans:** Inter Variable (fallback ui-sans-serif, system-ui) with the `cv11` single-storey a, for everything but values. **Mono:** ui-monospace, SFMono-Regular, JetBrains Mono, Menlo, used only for revealed secret values and version values.
 
-**Character:** one neutral grotesk at two weights, set small and tight; hierarchy comes from size steps of 12/13/14/16/22 px and from ink tone, not from weight contrast.
+The ramp is compressed for density: every role sits between 12 and 22 px.
 
 ### Hierarchy
-- **Headline** (500, 22 px, 28 px, -0.01em tracking): the page title (group name, secret name, "Users"). One per page. The guest pages (login) keep a 20 px title inside their card.
-- **Title** (500, 16 px, 24 px): panel and section headings, empty-state titles, the search palette input.
-- **Body** (400, 14 px, 20 px): the default for everything, including button labels at medium size, card names (500), tab labels.
-- **Label** (400, 13 px, 18 px): secondary lines on cards, breadcrumbs, zone headers, table headers, detail-row labels, small button labels; form labels use 500.
-- **Caption** (500, 12 px, 16 px): badges, the Ctrl K key hint, counts.
-- **Mono** (400, 13 px): a revealed value, wrapped with its line breaks kept, selectable in one click.
+- **Headline** (600, 22/28 px, -0.01em): the page title in PageHeader, one per page.
+- **Auth Title** (500, 20/28 px): the title inside the centred sign-in and recovery card.
+- **Section Title** (600, 16/24 px): SectionHeading above a table ("Secrets here", "Recently used").
+- **Panel Title** (500, 16/24 px): heads of inline panels, settings sections and empty states.
+- **Body** (400, 14/20 px): page copy, descriptions, inputs, md buttons.
+- **Label** (400 or 500, 13/18 px): table cells and column headers, rail rows, breadcrumbs, sm buttons, field labels (500).
+- **Caption** (500, 12/16 px): badges, status chips, rail counts, the Ctrl K key cap and the rail section labels.
+- **Mono** (400, 13/18 px): a revealed value, pre-wrapped and select-all.
 
 ### Named Rules
-**The Two Weights Rule.** Only 400 and 500 appear. Emphasis is ink tone or the next size step, never bold.
+**The Three Weights Rule.** Only 400, 500 and 600 appear. 600 is reserved for the page headline, section titles over tables and the brand name in the rail; names, labels and buttons take 500; nothing is bold.
 
-**The Tabular Count Rule.** Countdowns, counts and dates use tabular figures so a ticking "29 s" never shifts its neighbours.
+**The Tabular Count Rule.** Counts, dates and the reveal countdown use tabular figures so a ticking "29 s" never shifts its neighbours.
 
 ## Layout
 
-The root font size is 14 px, so every rem-based length in the build is 14 px based: one spacing unit is 3.5 px, and the content column of 72 rem is 1008 px. Media-query breakpoints stay at the browser default (sm 640 px, md 768 px, lg 1024 px).
+A two-column shell: a 256 px sidebar (sticky, full height from 1024 px up) and a fluid work area. Below 1024 px the sidebar becomes a drawer that slides in from the left over a 40% slate-950 backdrop, opened by a menu button at the start of the top bar.
 
-- **Shell:** a pale header band holds the 56 px top bar (logo and name at left, the search field centred, avatar menu at right) and the underline tab row (Directory; Users, Trash and Business log for admins). Horizontal padding is 14 px on phones, 21 px from sm.
-- **Content column:** centred, 1008 px max for the directory canvas, secret detail and profile; 1120 px max (80 rem) for admin tables (users, trash, business log), which need the width. Top padding 28 px (35 px from sm), bottom 56 px, and 21 px between stacked blocks.
-- **Breadcrumbs** lead the content column above the page title once there is a parent to link back to (Directory › groups › current); they never sit in the header. Ancestors are links, the current page is plain ink, a group the visitor cannot open shows a lock and no link.
-- **Page header:** title at left (with its role badge), actions at right, wrapping below on narrow screens. On phones secondary group actions fold into a "…" menu so the create button keeps its row.
-- **Directory home:** a "Recently used" zone first (up to four secret cards the visitor last copied or revealed, each with its group path), then one zone per root group holding its subgroups as group cards, so the first level of the tree is walkable without a click.
-- **Canvas:** zones stack with a 10.5 px gap. A zone pads its cards by 8.75 px; its header row sits above them with 5.25 px side inset.
-- **Card grid:** a 7 px gutter, one column on phones, two from sm, three from lg for group cards. Secret cards stay at two per row so the value well and its controls have room. Cards pad their content by 12.25 px. Cards in a row stretch to one height, and the value well is pushed to the card's bottom edge so the wells align.
-- **Detail rows:** a 140 px (10 rem) label column and a fluid value column from sm, stacked on phones.
+The top bar is 56 px, sticky, with a hairline beneath. The work area is padded 28 px on the sides from 640 px up (16 px below), 28 px at the top and 56 px at the bottom. Content is capped at 1280 px for the directory, group and secret pages and at 1440 px for admin tables (Users, Trash, Business log), left-aligned beside the rail. Page blocks stack with a 24 px gap; a section title and its table sit 12 px apart.
 
-**The Equal Row Rule.** Every card in a grid row is the same height; footers (counts, the value well) sit on the bottom edge.
+Spacing runs on Tailwind's 4 px unit. Table cells are 16 px by 10 px, header cells 16 px by 8 px. Rail rows are 32 px tall and 2 px apart; the rail itself is padded 16 px by 12 px with 16 px between its blocks. Each tree level indents by 20 px, the width of the fold toggle, so child names line up under their parent's name.
+
+**The Table Not Tiles Rule.** Secrets and groups are always rows in a DataTable, never a grid of cards. A table scrolls sideways inside its frame (secrets from 52 rem, groups from 36 rem) rather than wrapping its cells.
 
 ## Elevation & Depth
 
-Mostly flat, with tonal layering doing the structural work (canvas, zone tint, white card) and soft shadows reserved for things that hold content, float above it, or can be pressed.
+Flat with hairlines. Tables, sections and cards sit on the work area with a 1 px border and a shadow so faint it reads as none; real depth is kept for things that float above the page.
 
 ### Shadow Vocabulary
-- **Card** (light `0 1px 2px rgb(16 24 40 / 0.04), 0 4px 12px -3px rgb(16 24 40 / 0.07)`; dark `0 1px 2px rgb(0 0 0 / 0.3), 0 4px 12px -3px rgb(0 0 0 / 0.35)`): every card at rest, always with its hairline border; also the empty-state icon tile.
-- **Raised** (light `0 2px 6px rgb(16 24 40 / 0.05), 0 14px 28px -8px rgb(16 24 40 / 0.14)`; dark `0 2px 6px rgb(0 0 0 / 0.35), 0 14px 28px -8px rgb(0 0 0 / 0.6)`): inline working panels, popover menus, toasts, the login card, and a group card on hover.
-- **Control** (light `0 1px 2px rgb(16 24 40 / 0.05)`; dark `0 1px 2px rgb(0 0 0 / 0.25)`): secondary and danger buttons, so bordered buttons read as pressable against a white card.
-- **Overlay** (`0 24px 64px -16px rgb(0 0 0 / 0.35)` over a 30 % black backdrop): the Ctrl+K search palette only.
+- **card** (`0 1px 2px rgb(15 23 42 / 0.04)`; dark `0 1px 2px rgb(0 0 0 / 0.3)`): table frames, settings sections, the empty-state icon tile.
+- **control** (`0 1px 2px rgb(15 23 42 / 0.05)`; dark `0 1px 2px rgb(0 0 0 / 0.25)`): secondary and danger buttons.
+- **raised** (`0 2px 6px rgb(15 23 42 / 0.06), 0 16px 32px -12px rgb(15 23 42 / 0.22)`; dark at 0.35 and 0.6 black): inline working panels, the avatar popover, the toast, the sign-in card.
+- **palette** (`0 24px 64px -16px rgb(0 0 0 / 0.35)` with a 30% black backdrop): the Ctrl+K search dialog only.
 
 ### Named Rules
-**The Border Plus Shadow Rule.** A card always carries both its hairline and its soft shadow; neither alone. Zones carry neither: no shadow and no edge, only the tint.
+**The Float Earns Shadow Rule.** Only something that floats or interrupts (panel, popover, toast, auth card, search palette) takes a visible shadow. Rows never lift on hover; they take the Header Slate fill.
 
-**The Lift On Hover Rule.** Only a group card, the one card that is a whole link, responds to hover with depth: it rises 1 px, its border strengthens and it takes the raised shadow over 200 ms ease-out. Under reduced motion it does not move; the border and shadow still change.
-
-**The No Modal Rule.** Create, edit and members open as a raised panel inline above the canvas; the page stays in view. The Ctrl+K search palette is the one overlay.
+**The Inline Panel Rule.** Create, edit and members open as a raised panel inline at the top of the page; the page stays in view. The Ctrl+K palette is the one modal.
 
 ## Shapes
 
-Softly rounded rectangles in four nested steps: 5 px tags (the Ctrl K key hint, business-log action codes, the theme switch buttons), 8 px controls and tiles (buttons, inputs, menu items, the value well, the secret-card key tile, letter avatars), 12 px cards (cards, panels, popovers, toasts, the empty-state icon tile), and 16 px zones (zones, the empty-state well, the search palette). The outer shape is always the rounder one, so a card sits visibly inside a zone and a control inside a card. Role badges are full pills, as are status dots and the six mask dots. Empty states use a dashed strong hairline; every other border is solid, and zones have none.
+Gently rounded and nested: 5 px for tags and the tree toggle, 7 px for buttons, inputs, rail rows and icon tiles, 10 px for table frames, cards, panels and popovers, 12 px for the search palette and dashed empty states. Badges and status chips are full pills; the mask dots are 5 px circles. The logo is a rounded square with a keyhole. Hairlines are 1 px everywhere; empty states use a dashed strong hairline.
 
 ## Components
 
 ### Buttons
-Restrained and compact; all share one base: 8 px radius, 500 weight, a 16 px leading icon when present, no wrap, a 150 ms state transition.
-- **Sizes:** medium 28 px tall with 10.5 px side padding and 14 px text; small 24.5 px tall with 8.75 px side padding and 13 px text, used inside value wells and cards.
-- **Primary (blue):** Copy only. Hover brightens by 10 %.
-- **Solid (black, near-white in dark):** the page's main act: creation ("New group", "New secret", "Invite user"), form submits, filters, and Edit on the secret page. One per toolbar. Hover drops to 90 % opacity.
-- **Secondary:** white with a hairline and the control shadow; hover fills with zone tint. The default for toolbar actions (Members, Edit, New subgroup, Move).
-- **Ghost:** ink-2 text, no border; hover fills with zone tint and darkens the text. Reveal and Hide use it.
-- **Danger:** white with a hairline, the control shadow and danger text; hover fills with danger-soft.
-- **Link:** blue text, underline on hover.
-- **Disabled:** 50 % opacity, not-allowed cursor.
-- **Focus:** a 2 px focus-colour outline, offset 2 px, on every focusable element.
+Quiet until it matters. Two sizes: sm (28 px, 10 px sides, 13 px text) for row actions, md (32 px, 12 px sides, 14 px text) for page and form actions; 500 weight, 7 px radius, icons at 16 px (14 px in sm).
+- **Primary** (Copy Blue, white text; hover brightness 110%): Copy only. After a copy it flips to Secondary with a check icon.
+- **Solid** (Solid Slate; hover 90% opacity): New secret, New group, Invite, Edit, form submits, Sign in.
+- **Secondary** (white, hairline, control shadow; hover Wash): the default button, Cancel, Members.
+- **Ghost** (Ink 2, no fill; hover Wash and Ink): Reveal and Hide in rows, menu and close buttons.
+- **Danger** (white, hairline, Danger text; hover Danger Soft): delete and move-away actions, enabled only once the exact name is typed.
+- **Disabled:** 50% opacity, not-allowed cursor.
 
-### Badges (role chips)
-- **Style:** full pills, 17.5 px tall, 7 px side padding, 12 px medium text. Neutral is zone tint with ink-2 text (viewer, hidden, no access with a lock or eye-off icon); primary is 10 % blue with blue text (editor).
+### Sidebar (signature)
+The dark rail. Brand row (logo in Copy Blue, name in 600), the search field (32 px, Rail Raised at 60%, a Ctrl K key cap), the Directory link, a "Groups" section label over the tree, then for admins a hairline and the Admin section with Users, Trash and Business log. Every row shares one class: 32 px, 7 px radius, 13 px, 16 px icon in Rail Ink 3; active rows take Rail Raised, 500 weight and white, hover rows Rail Raised at 60%. Tree rows add a 20 px chevron toggle (rotates 90 degrees when open), a folder icon that opens on the current group, and a right-aligned tabular count. An ancestor the visitor may not open shows a lock and is not a link. Section labels (12 px, 500, uppercase, wide tracking, Rail Ink 3) exist only in the rail.
 
-### Cards / Containers
-- **Card:** white, 12 px radius, hairline, card shadow, 12.25 px padding on the canvas. A group card is one link (the name's hit area stretches across the card) with a pastel letter avatar, name, one-line description and a bottom row of counts and role badge; it lifts on hover (see The Lift On Hover Rule). A secret card leads with an 8 px key tile (24.5 px, hairline, ink-2 key icon) and has no hover state.
-- **Zone:** zone tint, no border, 16 px radius, 8.75 px padding, a 13 px header row with a folder (or lock) icon, the linked group name, the role badge, and a child count at right.
-- **Section:** a titled card for settings pages, header and footer split by hairlines, 17.5 px side padding.
-- **Data table:** a card holding the table, header row on the panel tone in 13 px ink-3, 14 px cell padding; scrolls sideways inside the card rather than breaking the page.
-- **Empty state:** a dashed zone-tint well with a 12 px card-style icon tile, a title and one muted line.
+### Top Bar and Breadcrumbs
+Sticky, 56 px, canvas at 95% with backdrop blur and a bottom hairline. Breadcrumbs (13 px, chevron separators) link every ancestor in Ink 2 with a Wash hover; the current page is Ink and unlinked; a locked ancestor shows a lock and no link. The avatar (28 px rounded-square letter tile) opens a popover with profile, appearance, language and sign out.
 
-### Inputs / Fields
-- **Style:** white, hairline border, 8 px radius, 28 px tall, 14 px text, ink-3 placeholder.
-- **Focus:** a 2 px outline in the focus colour.
-- **Error:** the border turns danger and a danger message sits below.
+### Data Table (signature)
+A card-radius frame with a hairline and card shadow, overflow scrolling sideways. Header row in Header Slate with 13 px Ink 3 labels at 400; rows divided by hairlines and filled Header Slate on hover. An empty column name makes an unlabeled actions column.
+- **Secret row:** a 28 px Wash key tile, the name in 500 Ink linking to the secret, the public value or description beneath in Ink 3; the value cell (288 px); Expires; Updated in tabular Ink 2; then Reveal (ghost, fixed 108 px) and Copy (primary, fixed 132 px) right-aligned. A visitor who may only see the secret exists gets "members only" and no actions.
+- **Group row:** a letter avatar, name and description; secret and subgroup counts; the access badge.
 
-### Navigation
-- **Tabs:** 14 px labels with 17.5 px gaps; inactive ink-2 with a transparent 2 px bottom border, hover to ink; active is ink, weight 500, with a 2 px ink underline that sits on the header's bottom hairline.
-- **Search trigger:** a full field from md (icon, "Search…", a 5 px-radius Ctrl K key hint) and a 28 px icon button on phones; Ctrl+K opens the palette (16 px radius, overlay shadow) with focus already in its input.
-- **Popover menu:** a native top-layer popover, white, 12 px radius, raised shadow, 5.25 px padding; items are 8 px radius rows with a muted icon and zone-tint hover filling the whole row. It opens below its trigger aligned right, and closes on Escape, on any outside click, and after choosing an item.
-- **Breadcrumbs:** 13 px, chevron separators in ink-3, ancestor links with a zone-tint hover fill on an 8 px radius.
+### Secret Value (signature)
+- **Mask:** six 5 px dots in Ink 3 at 60%, always the same width so it never hints at length, with a screen-reader label.
+- **In a row:** Reveal swaps the dots for the value in a Wash code chip (mono 13 px, pre-wrapped, select-all, scrolling inside a 96 px max height). The Reveal button becomes Hide with a tabular countdown; both share one width so Copy never moves.
+- **On the secret page:** a value well (7 px radius, hairline, Header Slate fill) holds the mask or the revealed value (up to 192 px tall) with the actions on the right; a revealed value claims at least 256 px so on a phone the actions wrap below it.
 
-### Secret Value Well (signature component)
-The heart of the product: where a credential is fetched without being leaked.
-- **Well:** panel tone inside a hairline, 8 px radius, 3.5 px padding (7 px on the left), value at left and actions at right.
-- **Masked:** always six 5 px dots in muted ink, the same width for every secret so the mask never hints at length. Every value starts masked, including old versions in the history.
-- **Revealed:** the value replaces the mask in place, in 13 px mono, line breaks kept, wrapping and scrolling past 168 px of height. It never adds a row. It claims at least 224 px so on a phone the actions drop beneath it instead of squeezing it.
-- **Reveal / Hide:** a small ghost button. While shown it reads "Hide" with a tabular "29 s" countdown in ink-3; the value hides by itself at zero, and Escape hides it at once.
-- **Copy:** a small primary button with the overlapping-squares copy icon (⧉) and a fixed minimum width of 115.5 px, so "Copied 29 s" (secondary style, check icon) never pushes the card wider. The clipboard clears after 30 s. Screen readers hear one announcement instead of every tick.
-- **Non-secret copy:** public values and permalinks get a 24.5 px icon-only button with the same ⧉ icon in ink-3, turning to a check for 1.5 s.
+### Badges and Status Chips
+20 px full pills, 12 px 500. Role badges: Editor in Copy Blue on a 10% blue tint, Viewer and markers (hidden, crumb) in Ink 2 on Wash, with icons for the markers. Status chips (expiry, user status) pair a 6 px dot with the word on a tinted fill with an inset ring; expiry shows a chip only when expired or within the warning window, otherwise the plain date, or a dash.
+
+### Inputs
+32 px, 7 px radius, hairline border, white fill, 10 px sides, 14 px text, Ink 3 placeholder; focus draws the 2 px focus outline; invalid inputs take a Danger border with the message below. Labels are 13 px 500 Ink above the field. The group filter appears beside the section title only at six or more secrets; below that the title shows the count.
+
+### Panels, Sections and Empty States
+- **Panel:** a raised card with a hairline-ruled header (panel title, close icon) and a 16 px body; Cancel and a Solid submit at the foot.
+- **Section:** a card for settings pages with a ruled header, 20 px by 16 px body and an optional right-aligned footer.
+- **Empty state:** a dashed 12 px-radius well on Wash, a 40 px icon tile, a panel title and one muted line.
 
 ### Avatars
-Rounded-square (8 px tile) letter avatars on one of six pastel tints chosen stably from the name, with matching deep tints in dark mode; used for people and as the group mark on group cards.
+Rounded-square letter tiles (7 px radius; 20, 28 or 36 px) in one of six pastel tints picked from the name, stable per name, with matching dark-mode tints. They mark people and groups; they never stand in for a role.
+
+### Feedback
+A toast at bottom centre (card radius, raised shadow, success check, dismiss) announces flashes politely. The impersonation banner is a full-width warning strip above the top bar with a one-click stop.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** keep the canvas flat slate (#f9f9fb light, #111113 dark).
-- **Do** nest shapes by radius: tag 5 px inside control 8 px inside card 12 px inside zone 16 px, with role badges as full pills.
-- **Do** give every card both its hairline and the card shadow; give floating layers the raised shadow and bordered buttons the control shadow.
-- **Do** let zones be tint only, with no border and no shadow.
-- **Do** keep hover lift to the group card (1 px, 200 ms ease-out) and drop the movement under reduced motion.
-- **Do** show a secret value in place of its mask, start every value masked, show the hide countdown, and hide on Escape.
-- **Do** use the overlapping-squares copy icon (⧉) on every copy button, secret or public.
-- **Do** give buttons whose label changes (Copy / Copied 29 s) a fixed footprint.
-- **Do** make every card in a grid row the same height, with footers on the bottom edge.
-- **Do** put breadcrumbs at the top of the content column, above the page title.
-- **Do** use the 1008 px column for the directory and detail pages and the 1120 px column for admin tables.
-- **Do** close menus on outside click, Escape and item choice, and let a menu item's hover fill its whole row.
-- **Do** pair every status dot and role colour with its word.
+- **Do** keep Copy the only filled blue button (#2563eb light, #3b82f6 dark) and keep its width fixed (132 px) so the copied state never shifts the row.
+- **Do** put secrets and groups in a DataTable with the Header Slate (#f8fafc) header row and 16 by 10 px cells.
+- **Do** mask values with exactly six dots and reveal them in place, with the countdown on Hide and the 30 s auto-hide.
+- **Do** use Solid Slate for creation and submit (New secret, Save, Invite, Sign in).
+- **Do** keep every sidebar entry on the shared 32 px rail row, with the active row on Rail Raised (#1e293b).
+- **Do** open create, edit and members as an inline raised panel at the top of the page.
+- **Do** pair every status colour with a word and every locked group with a lock icon.
+- **Do** use tabular figures for counts, dates and countdowns.
 
 ### Don't:
-- **Don't** put a dotted, grid or textured pattern on the canvas.
-- **Don't** add a row, drawer or modal to show a revealed value.
-- **Don't** put breadcrumbs in the header.
-- **Don't** use a second blue filled button on a screen; creation and submits are Solid black.
-- **Don't** use weights other than 400 and 500, or type larger than the 22 px page title inside the app.
-- **Don't** open a modal for create, edit or members; use the inline raised panel.
-- **Don't** set muted small text lighter than Ink 3 (#6b6e77 light).
+- **Don't** bring back zones, group cards, card grids or underline tabs on the working screens; that canvas world is retired.
+- **Don't** add a second filled blue button, or make New secret blue.
+- **Don't** use weights other than 400, 500 and 600, or 600 below the section-title level.
+- **Don't** use rail tokens in the work area or work-area neutrals in the rail.
+- **Don't** add uppercase tracked labels outside the sidebar; the rail's section labels are navigation, not a page style.
+- **Don't** put a modal, confirmation or extra step in front of Copy.
+- **Don't** give table rows a shadow or lift on hover.
+- **Don't** reach for terminal greens, monospace UI text or other hacker costume; mono is for values only.
+- **Don't** let a revealed value grow the row; it scrolls inside its cell.

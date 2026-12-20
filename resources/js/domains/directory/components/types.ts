@@ -13,11 +13,6 @@ export interface GroupCardData {
     secret_count: number;
 }
 
-export interface RootZoneData {
-    group: GroupCardData;
-    children: GroupCardData[];
-}
-
 export interface RecentSecret {
     secret: Secret;
     group_path: string;
@@ -25,7 +20,7 @@ export interface RecentSecret {
 
 export interface HomeProps {
     recent: RecentSecret[];
-    roots: RootZoneData[];
+    roots: GroupCardData[];
     can_create_root: boolean;
 }
 
@@ -62,7 +57,7 @@ export interface GroupPageProps {
     grant: { access: Access; granted_by: string | null } | null;
     granted_by: Crumb | null;
     breadcrumbs: Crumb[];
-    children: { group: GroupCardData; secrets: Secret[] }[];
+    children: GroupCardData[];
     secrets: Secret[];
     can: { edit: boolean; manage_members: boolean; create_root: boolean };
     move_targets: GroupOption[];
@@ -75,4 +70,21 @@ export const canReveal = (access: Access | null | undefined): boolean => access 
 export interface GroupEditProps {
     group: Group;
     breadcrumbs: Crumb[];
+}
+
+export interface RoleRow {
+    membership_id: string;
+    group_id: string;
+    group_path: string;
+    hidden: boolean;
+    role: MembershipRole;
+}
+
+export interface UserRolesProps {
+    member: { id: number; name: string; email: string };
+    memberships: RoleRow[];
+    /** Groups left to assign; only admins receive it. */
+    group_options: GroupOption[] | null;
+    can_manage: boolean;
+    is_self: boolean;
 }

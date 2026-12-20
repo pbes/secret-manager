@@ -47,8 +47,9 @@ deliberate sessions (onboarding, audits).
 ## Brand Commitments
 
 - Default name "Secret Manager" with a plain lock/key mark; the name is configurable per installation via `APP_NAME`.
-- Look and feel inspired by the Laravel Cloud app (neutral slate palette, Inter, thin borders, zones-and-cards canvas,
-  breadcrumb switchers, underline tabs) — without any Laravel branding, logos or names.
+- Look and feel: the category standard for secret managers, executed at the craft level of 1Password / Bitwarden and
+  HashiCorp Vault / Doppler: a dark sidebar group tree, a dense secrets table, one blue accent (chosen 2026-12-20,
+  replacing the earlier Laravel Cloud–inspired canvas). No third-party branding, logos or names.
 
 ## Evidence on Hand
 

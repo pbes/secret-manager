@@ -5,37 +5,39 @@ import { useLocaleSync } from '../i18n/useLocaleSync';
 import { useSharedProps } from '../usePageProps';
 import { AppFooter } from './AppFooter';
 import type { BreadcrumbItem } from './breadcrumb';
+import { DrawerBackdrop } from './DrawerBackdrop';
 import { FlashToast } from './FlashToast';
 import { ImpersonationBanner } from './ImpersonationBanner';
 import { PageColumn } from './PageColumn';
-import { TabNav } from './TabNav';
+import { Sidebar } from './Sidebar';
 import { TopBar } from './TopBar';
+import { useMenuDrawer } from './useMenuDrawer';
 
 export interface AppLayoutProps {
     title: string;
-    /** Shown above the page content once there is a parent to link back to. */
+    /** The trail in the top bar; defaults to the page title alone. */
     breadcrumbs?: BreadcrumbItem[];
-    /** Admin tables get a wider column than the directory canvas. */
+    /** Admin tables get a wider column than the directory. */
     wide?: boolean;
     children: ReactNode;
 }
 
-/** Signed-in shell: top bar and tabs on a light band, then a centred column on the slate canvas. */
+/** Signed-in shell: the dark group sidebar, then a top bar and the work area. */
 export function AppLayout({ title, breadcrumbs, wide, children }: AppLayoutProps) {
-    const { auth } = useSharedProps();
-    useLocaleSync(auth.user);
+    const menu = useMenuDrawer();
+    useLocaleSync(useSharedProps().auth.user);
+    const top = { breadcrumbs: breadcrumbs ?? [{ label: title }], menuOpen: menu.open, onToggleMenu: menu.toggle };
     return (
-        <div className="flex min-h-screen flex-col">
+        <div className="flex min-h-screen bg-canvas">
             <Head title={title} />
-            <ImpersonationBanner />
-            <header className="border-b border-line bg-panel">
-                <TopBar />
-                <TabNav />
-            </header>
-            <PageColumn breadcrumbs={breadcrumbs} wide={wide}>
-                {children}
-            </PageColumn>
-            <AppFooter />
+            <Sidebar open={menu.open} />
+            {menu.open && <DrawerBackdrop onClose={menu.close} />}
+            <div className="flex min-w-0 flex-1 flex-col">
+                <ImpersonationBanner />
+                <TopBar {...top} />
+                <PageColumn wide={wide}>{children}</PageColumn>
+                <AppFooter />
+            </div>
             <FlashToast />
         </div>
     );

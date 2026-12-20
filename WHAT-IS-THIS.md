@@ -8,27 +8,28 @@ Every picture below is a capture of the real app. GitHub shows the light or dark
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/directory-dark.jpg">
-  <img src="docs/screenshots/directory-light.jpg" alt="A group page with two secrets, one expiring in 9 days and one expired">
+  <img src="docs/screenshots/directory-light.jpg" alt="A group page: the group tree in the sidebar and a secrets table with one secret expiring in 9 days and one expired">
 </picture>
 
 ---
 
 ## Organised the way your company is
 
-Groups nest as deep as you need. Give someone viewer or editor on a group and it applies to everything below it. Hidden groups stay out of sight for everyone who isn't a member.
+Groups nest as deep as you need, and the sidebar shows the whole tree you're allowed to see. Give someone viewer or editor on a group and it applies to everything below it. Hidden groups stay out of sight for everyone who isn't a member.
 
 - Viewer and editor roles, inherited down the tree
+- Recently used secrets on the home page, ready to copy again
 - Hidden groups for sensitive teams
 - Permalinks that keep working after a move
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/home-dark.jpg">
-  <img src="docs/screenshots/home-light.jpg" alt="A group with its Production and Staging subgroups">
+  <img src="docs/screenshots/home-light.jpg" alt="The directory home with recently used secrets and the top-level groups">
 </picture>
 
 ## Values that don't linger on screen
 
-Secrets stay masked until someone asks. A revealed value hides itself after 30 seconds, and Copy clears the clipboard 30 seconds later where the browser allows.
+Secrets stay masked until someone asks. Copy and Reveal sit on every row of the table, so there's no page to open first. A revealed value shows in place and hides itself after 30 seconds, and Copy clears the clipboard 30 seconds later where the browser allows.
 
 - AES-256-GCM encryption at rest
 - Every reveal and copy is logged
@@ -36,7 +37,7 @@ Secrets stay masked until someone asks. A revealed value hides itself after 30 s
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/reveal-dark.jpg">
-  <img src="docs/screenshots/reveal-light.jpg" alt="A secret revealed in place, hiding itself in 29 seconds">
+  <img src="docs/screenshots/reveal-light.jpg" alt="A secret revealed in its table row, hiding itself in 29 seconds">
 </picture>
 
 ## Know before a credential goes stale
@@ -49,7 +50,7 @@ Give a secret an expiry date and its creator gets an email ahead of time, then a
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/history-dark.jpg">
-  <img src="docs/screenshots/history-light.jpg" alt="An expired secret with its version history">
+  <img src="docs/screenshots/history-light.jpg" alt="An expired secret with three versions in its history">
 </picture>
 
 ## Access you can explain
@@ -62,7 +63,7 @@ Admins grant membership per group, and the members panel shows who has what. Whe
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/members-dark.jpg">
-  <img src="docs/screenshots/members-light.jpg" alt="The members panel of a group with a viewer and an editor">
+  <img src="docs/screenshots/members-light.jpg" alt="The members panel of a group with two viewers">
 </picture>
 
 ## A business log that proves itself
@@ -75,7 +76,7 @@ Sign-ins, changes, reveals and copies go into an append-only log. Each entry is 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/log-dark.jpg">
-  <img src="docs/screenshots/log-light.jpg" alt="The business log with a verified chain">
+  <img src="docs/screenshots/log-light.jpg" alt="The business log after verifying the chain">
 </picture>
 
 ## Onboarding without shared passwords
@@ -95,7 +96,7 @@ Invite people by email with an expiring link. Require two-factor for everyone, r
 
 ## And the everyday details
 
-**Search from anywhere.** Press Ctrl K to find groups and secrets by name, description or public value. Results only show what you're allowed to see.
+**Search from anywhere.** Press Ctrl K, or use the search field at the top of the sidebar, to find groups and secrets by name, description or public value. Results only show what you're allowed to see.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/search-dark.jpg">
@@ -106,7 +107,7 @@ Invite people by email with an expiring link. Require two-factor for everyone, r
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/trash-dark.jpg">
-  <img src="docs/screenshots/trash-light.jpg" alt="The trash with deleted secrets ready to restore">
+  <img src="docs/screenshots/trash-light.jpg" alt="The trash with a deleted secret ready to restore">
 </picture>
 
 ## More capabilities

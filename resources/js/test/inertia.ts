@@ -6,6 +6,7 @@ export function sharedProps(overrides: Partial<SharedProps> = {}): SharedProps {
         app_name: 'Secret Manager',
         app_version: '0.1.0',
         auth: { user: null, impersonator: null },
+        nav_groups: [],
         locales: ['en'],
         mfa_required: false,
         expiry_notice_days: 14,

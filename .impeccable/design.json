@@ -1,867 +1,930 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-18T19:52:29+00:00",
+  "generatedAt": "2026-12-20T00:00:00Z",
   "title": "Design System: Secret Manager",
   "extensions": {
     "colorMeta": {
-      "canvas": {
-        "role": "neutral",
-        "displayName": "Slate Canvas",
-        "canonical": "oklch(98.3% 0.003 286)",
-        "tonalRamp": [
-          "#0b0b0b",
-          "#242425",
-          "#404041",
-          "#5d5d5f",
-          "#7d7d7f",
-          "#9e9e9f",
-          "#c4c4c5",
-          "#eeeeef"
-        ]
-      },
-      "panel": {
-        "role": "neutral",
-        "displayName": "Header Band",
-        "canonical": "oklch(99.1% 0.001 286)",
-        "tonalRamp": [
-          "#0b0b0b",
-          "#242424",
-          "#404040",
-          "#5d5d5e",
-          "#7d7d7e",
-          "#9e9e9f",
-          "#c4c4c4",
-          "#eeeeef"
-        ]
-      },
-      "card": {
-        "role": "neutral",
-        "displayName": "Card White",
-        "canonical": "oklch(100.0% 0.000 90)",
-        "tonalRamp": [
-          "#0b0b0b",
-          "#242424",
-          "#404040",
-          "#5d5d5d",
-          "#7d7d7d",
-          "#9e9e9e",
-          "#c4c4c4",
-          "#eeeeee"
-        ]
-      },
-      "line": {
-        "role": "neutral",
-        "displayName": "Hairline",
-        "canonical": "oklch(94.1% 0.005 286)",
-        "tonalRamp": [
-          "#0b0b0c",
-          "#242426",
-          "#3f3f42",
-          "#5d5d61",
-          "#7d7d81",
-          "#9e9ea2",
-          "#c4c4c7",
-          "#eeeef1"
-        ]
-      },
-      "line-strong": {
-        "role": "neutral",
-        "displayName": "Hairline Strong",
-        "canonical": "oklch(88.7% 0.010 286)",
-        "tonalRamp": [
-          "#0b0b0c",
-          "#242426",
-          "#3f3f43",
-          "#5d5d62",
-          "#7d7d82",
-          "#9e9ea3",
-          "#c4c4c7",
-          "#eeeef0"
-        ]
-      },
-      "ink": {
-        "role": "neutral",
-        "displayName": "Ink",
-        "canonical": "oklch(24.1% 0.010 248)",
-        "tonalRamp": [
-          "#0a0b0c",
-          "#222426",
-          "#3d4043",
-          "#5a5e62",
-          "#797e82",
-          "#9b9fa3",
-          "#c2c4c7",
-          "#edeff0"
-        ]
-      },
-      "ink-2": {
-        "role": "neutral",
-        "displayName": "Ink 2",
-        "canonical": "oklch(50.2% 0.014 264)",
-        "tonalRamp": [
-          "#0a0b0d",
-          "#222427",
-          "#3d4045",
-          "#5a5e65",
-          "#797d85",
-          "#9b9ea5",
-          "#c2c4c9",
-          "#edeef1"
-        ]
-      },
-      "ink-3": {
-        "role": "neutral",
-        "displayName": "Ink 3",
-        "canonical": "oklch(53.9% 0.014 271)",
-        "tonalRamp": [
-          "#0a0b0d",
-          "#232427",
-          "#3e4045",
-          "#5b5d65",
-          "#7a7d86",
-          "#9c9ea5",
-          "#c2c4c9",
-          "#edeef1"
-        ]
-      },
       "primary": {
         "role": "primary",
-        "displayName": "Operator Blue",
-        "canonical": "oklch(52.8% 0.229 261)",
+        "displayName": "Copy Blue",
+        "canonical": "#2563eb",
         "tonalRamp": [
-          "#000825",
-          "#011e57",
-          "#04378f",
-          "#0852cb",
-          "#2973f9",
-          "#609cff",
-          "#99c5ff",
-          "#d7f0ff"
+          "#172554",
+          "#1e3a8a",
+          "#1e40af",
+          "#1d4ed8",
+          "#2563eb",
+          "#60a5fa",
+          "#bfdbfe",
+          "#eff6ff"
         ]
       },
       "focus": {
         "role": "primary",
         "displayName": "Focus Blue",
-        "canonical": "oklch(52.8% 0.229 261)",
+        "canonical": "#2563eb",
         "tonalRamp": [
-          "#000825",
-          "#011e57",
-          "#04378f",
-          "#0852cb",
-          "#2973f9",
-          "#609cff",
-          "#99c5ff",
-          "#d7f0ff"
-        ]
-      },
-      "solid": {
-        "role": "neutral",
-        "displayName": "Solid",
-        "canonical": "oklch(24.1% 0.010 248)",
-        "tonalRamp": [
-          "#0a0b0c",
-          "#222426",
-          "#3d4043",
-          "#5a5e62",
-          "#797e82",
-          "#9b9fa3",
-          "#c2c4c7",
-          "#edeff0"
-        ]
-      },
-      "primary-ink": {
-        "role": "neutral",
-        "displayName": "Primary Ink",
-        "canonical": "oklch(100.0% 0.000 90)",
-        "tonalRamp": [
-          "#0b0b0b",
-          "#242424",
-          "#404040",
-          "#5d5d5d",
-          "#7d7d7d",
-          "#9e9e9e",
-          "#c4c4c4",
-          "#eeeeee"
-        ]
-      },
-      "solid-ink": {
-        "role": "neutral",
-        "displayName": "Solid Ink",
-        "canonical": "oklch(100.0% 0.000 90)",
-        "tonalRamp": [
-          "#0b0b0b",
-          "#242424",
-          "#404040",
-          "#5d5d5d",
-          "#7d7d7d",
-          "#9e9e9e",
-          "#c4c4c4",
-          "#eeeeee"
-        ]
-      },
-      "success": {
-        "role": "status",
-        "displayName": "Success Green",
-        "canonical": "oklch(54.7% 0.098 170)",
-        "tonalRamp": [
-          "#010f09",
-          "#052b21",
-          "#0f4b3a",
-          "#1a6d56",
-          "#3b8f75",
-          "#70ad98",
-          "#a5cfbf",
-          "#def5ec"
-        ]
-      },
-      "warning": {
-        "role": "status",
-        "displayName": "Warning Amber",
-        "canonical": "oklch(57.1% 0.129 64)",
-        "tonalRamp": [
-          "#150700",
-          "#381c00",
-          "#5f3400",
-          "#884d00",
-          "#ae6c21",
-          "#c8925e",
-          "#e3bc98",
-          "#ffead7"
-        ]
-      },
-      "danger": {
-        "role": "status",
-        "displayName": "Danger Red",
-        "canonical": "oklch(55.7% 0.197 25)",
-        "tonalRamp": [
-          "#1d0102",
-          "#47080a",
-          "#761317",
-          "#a92025",
-          "#d44241",
-          "#ea7770",
-          "#ffaba3",
-          "#ffe1dc"
-        ]
-      },
-      "danger-soft": {
-        "role": "status",
-        "displayName": "Danger Soft",
-        "canonical": "oklch(95.5% 0.021 14)",
-        "tonalRamp": [
-          "#0d0a0a",
-          "#292223",
-          "#473d3d",
-          "#675a5a",
-          "#88797a",
-          "#a89b9b",
-          "#cbc1c2",
-          "#f2eded"
-        ]
-      },
-      "canvas-dark": {
-        "role": "neutral",
-        "displayName": "Slate Canvas (dark)",
-        "canonical": "oklch(17.9% 0.004 286)",
-        "tonalRamp": [
-          "#0b0b0c",
-          "#242425",
-          "#3f3f41",
-          "#5d5d5f",
-          "#7d7d7f",
-          "#9e9ea0",
-          "#c4c4c5",
-          "#eeeeef"
-        ]
-      },
-      "panel-dark": {
-        "role": "neutral",
-        "displayName": "Header Band (dark)",
-        "canonical": "oklch(20.0% 0.004 264)",
-        "tonalRamp": [
-          "#0b0b0c",
-          "#232425",
-          "#3f4041",
-          "#5c5e60",
-          "#7c7d80",
-          "#9d9ea0",
-          "#c3c4c5",
-          "#eeeeef"
-        ]
-      },
-      "card-dark": {
-        "role": "neutral",
-        "displayName": "Card (dark)",
-        "canonical": "oklch(23.1% 0.006 271)",
-        "tonalRamp": [
-          "#0b0b0c",
-          "#232425",
-          "#3f4042",
-          "#5c5d61",
-          "#7c7d81",
-          "#9d9ea1",
-          "#c3c4c6",
-          "#eeeeef"
-        ]
-      },
-      "line-dark": {
-        "role": "neutral",
-        "displayName": "Hairline (dark)",
-        "canonical": "oklch(31.2% 0.008 256)",
-        "tonalRamp": [
-          "#0a0b0c",
-          "#232426",
-          "#3e4043",
-          "#5b5e62",
-          "#7a7d82",
-          "#9c9fa2",
-          "#c2c4c7",
-          "#edeef0"
-        ]
-      },
-      "line-strong-dark": {
-        "role": "neutral",
-        "displayName": "Hairline Strong (dark)",
-        "canonical": "oklch(34.7% 0.010 254)",
-        "tonalRamp": [
-          "#0a0b0c",
-          "#222426",
-          "#3d4043",
-          "#5a5e63",
-          "#797e83",
-          "#9b9fa3",
-          "#c2c4c7",
-          "#edeef0"
-        ]
-      },
-      "ink-dark": {
-        "role": "neutral",
-        "displayName": "Ink (dark)",
-        "canonical": "oklch(94.9% 0.003 265)",
-        "tonalRamp": [
-          "#0b0b0b",
-          "#242425",
-          "#3f4041",
-          "#5d5e5f",
-          "#7c7d7f",
-          "#9e9ea0",
-          "#c3c4c5",
-          "#eeeeef"
-        ]
-      },
-      "ink-2-dark": {
-        "role": "neutral",
-        "displayName": "Ink 2 (dark)",
-        "canonical": "oklch(76.9% 0.010 258)",
-        "tonalRamp": [
-          "#0a0b0c",
-          "#232426",
-          "#3e4043",
-          "#5b5e62",
-          "#7a7d83",
-          "#9c9fa3",
-          "#c2c4c7",
-          "#edeef0"
-        ]
-      },
-      "ink-3-dark": {
-        "role": "neutral",
-        "displayName": "Ink 3 (dark)",
-        "canonical": "oklch(64.7% 0.015 273)",
-        "tonalRamp": [
-          "#0a0b0d",
-          "#232428",
-          "#3e3f45",
-          "#5b5d65",
-          "#7a7d86",
-          "#9c9ea6",
-          "#c2c4c9",
-          "#edeef1"
-        ]
-      },
-      "primary-dark": {
-        "role": "primary",
-        "displayName": "Operator Blue (dark)",
-        "canonical": "oklch(64.8% 0.189 258)",
-        "tonalRamp": [
-          "#010a20",
-          "#03224e",
-          "#093c81",
-          "#1259b8",
-          "#317ae3",
-          "#679ff3",
-          "#9ec6ff",
-          "#daf0ff"
-        ]
-      },
-      "solid-dark": {
-        "role": "neutral",
-        "displayName": "Solid (dark)",
-        "canonical": "oklch(94.9% 0.003 265)",
-        "tonalRamp": [
-          "#0b0b0b",
-          "#242425",
-          "#3f4041",
-          "#5d5e5f",
-          "#7c7d7f",
-          "#9e9ea0",
-          "#c3c4c5",
-          "#eeeeef"
-        ]
-      },
-      "solid-ink-dark": {
-        "role": "neutral",
-        "displayName": "Solid Ink (dark)",
-        "canonical": "oklch(17.9% 0.004 286)",
-        "tonalRamp": [
-          "#0b0b0c",
-          "#242425",
-          "#3f3f41",
-          "#5d5d5f",
-          "#7d7d7f",
-          "#9e9ea0",
-          "#c4c4c5",
-          "#eeeeef"
-        ]
-      },
-      "success-dark": {
-        "role": "status",
-        "displayName": "Success (dark)",
-        "canonical": "oklch(77.9% 0.165 157)",
-        "tonalRamp": [
-          "#001004",
-          "#002e14",
-          "#005026",
-          "#00743b",
-          "#009757",
-          "#55b580",
-          "#96d5af",
-          "#d7f8e3"
-        ]
-      },
-      "warning-dark": {
-        "role": "status",
-        "displayName": "Warning (dark)",
-        "canonical": "oklch(86.2% 0.173 89)",
-        "tonalRamp": [
-          "#130900",
-          "#342000",
-          "#583a00",
-          "#7f5500",
-          "#a37500",
-          "#be9a31",
-          "#dbc281",
-          "#fbeecb"
-        ]
-      },
-      "danger-dark": {
-        "role": "status",
-        "displayName": "Danger (dark)",
-        "canonical": "oklch(78.0% 0.128 22)",
-        "tonalRamp": [
-          "#170505",
-          "#3c1616",
-          "#662a2a",
-          "#924040",
-          "#b95e5c",
-          "#d28784",
-          "#ecb4b1",
-          "#ffe6e4"
-        ]
-      },
-      "danger-soft-dark": {
-        "role": "status",
-        "displayName": "Danger Soft (dark)",
-        "canonical": "oklch(25.1% 0.065 13)",
-        "tonalRamp": [
-          "#120809",
-          "#311e20",
-          "#543639",
-          "#7a5055",
-          "#9e6f73",
-          "#ba9396",
-          "#d9bcbe",
-          "#faeaeb"
-        ]
-      },
-      "focus-dark": {
-        "role": "primary",
-        "displayName": "Focus (dark)",
-        "canonical": "oklch(76.4% 0.126 249)",
-        "tonalRamp": [
-          "#020c19",
-          "#09253f",
-          "#15426a",
-          "#236198",
-          "#4081bf",
-          "#71a3d5",
-          "#a5c8ed",
-          "#def1ff"
-        ]
-      },
-      "zone": {
-        "role": "neutral",
-        "displayName": "Zone Tint",
-        "canonical": "translucent overlay (see frontmatter)",
-        "tonalRamp": [
-          "#0a0b0c",
-          "#222426",
-          "#3d4043",
-          "#5a5e62",
-          "#797e82",
-          "#9b9fa3",
-          "#c2c4c7",
-          "#edeff0"
-        ]
-      },
-      "zone-line": {
-        "role": "neutral",
-        "displayName": "Zone Edge",
-        "canonical": "transparent (zones are borderless)",
-        "tonalRamp": [
-          "#0a0b0c",
-          "#222426",
-          "#3d4043",
-          "#5a5e62",
-          "#797e82",
-          "#9b9fa3",
-          "#c2c4c7",
-          "#edeff0"
+          "#172554",
+          "#1e3a8a",
+          "#1e40af",
+          "#1d4ed8",
+          "#2563eb",
+          "#60a5fa",
+          "#bfdbfe",
+          "#eff6ff"
         ]
       },
       "selection": {
         "role": "primary",
         "displayName": "Selection Tint",
-        "canonical": "translucent overlay (see frontmatter)",
+        "canonical": "rgb(37 99 235 / 0.18)",
         "tonalRamp": [
-          "#000825",
-          "#011e57",
-          "#04378f",
-          "#0852cb",
-          "#2973f9",
-          "#609cff",
-          "#99c5ff",
-          "#d7f0ff"
+          "#172554",
+          "#1e3a8a",
+          "#1e40af",
+          "#1d4ed8",
+          "#2563eb",
+          "#60a5fa",
+          "#bfdbfe",
+          "#eff6ff"
         ]
       },
-      "zone-dark": {
+      "primary-ink": {
         "role": "neutral",
-        "displayName": "Zone Tint (dark)",
-        "canonical": "translucent overlay (see frontmatter)",
+        "displayName": "On Blue",
+        "canonical": "#ffffff",
         "tonalRamp": [
-          "#0b0b0b",
-          "#242425",
-          "#3f4041",
-          "#5d5e5f",
-          "#7c7d7f",
-          "#9e9ea0",
-          "#c3c4c5",
-          "#eeeeef"
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#94a3b8",
+          "#cbd5e1",
+          "#f1f5f9"
         ]
       },
-      "zone-line-dark": {
+      "canvas": {
         "role": "neutral",
-        "displayName": "Zone Edge (dark)",
-        "canonical": "transparent (zones are borderless)",
+        "displayName": "Work White",
+        "canonical": "#ffffff",
         "tonalRamp": [
-          "#0b0b0b",
-          "#242425",
-          "#3f4041",
-          "#5d5e5f",
-          "#7c7d7f",
-          "#9e9ea0",
-          "#c3c4c5",
-          "#eeeeef"
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#94a3b8",
+          "#cbd5e1",
+          "#f1f5f9"
+        ]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Header Slate",
+        "canonical": "#f8fafc",
+        "tonalRamp": [
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#94a3b8",
+          "#cbd5e1",
+          "#f1f5f9"
+        ]
+      },
+      "card": {
+        "role": "neutral",
+        "displayName": "Card White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#94a3b8",
+          "#cbd5e1",
+          "#f1f5f9"
+        ]
+      },
+      "zone": {
+        "role": "neutral",
+        "displayName": "Wash",
+        "canonical": "#f1f5f9",
+        "tonalRamp": [
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#94a3b8",
+          "#cbd5e1",
+          "#f1f5f9"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#e2e8f0",
+        "tonalRamp": [
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#94a3b8",
+          "#cbd5e1",
+          "#f1f5f9"
+        ]
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Strong Hairline",
+        "canonical": "#cbd5e1",
+        "tonalRamp": [
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#94a3b8",
+          "#cbd5e1",
+          "#f1f5f9"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#0f172a",
+        "tonalRamp": [
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#94a3b8",
+          "#cbd5e1",
+          "#f1f5f9"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink 2",
+        "canonical": "#475569",
+        "tonalRamp": [
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#94a3b8",
+          "#cbd5e1",
+          "#f1f5f9"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Ink 3",
+        "canonical": "#64748b",
+        "tonalRamp": [
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#94a3b8",
+          "#cbd5e1",
+          "#f1f5f9"
+        ]
+      },
+      "solid": {
+        "role": "neutral",
+        "displayName": "Solid Slate",
+        "canonical": "#0f172a",
+        "tonalRamp": [
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#94a3b8",
+          "#cbd5e1",
+          "#f1f5f9"
+        ]
+      },
+      "solid-ink": {
+        "role": "neutral",
+        "displayName": "On Solid",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#94a3b8",
+          "#cbd5e1",
+          "#f1f5f9"
+        ]
+      },
+      "rail": {
+        "role": "neutral",
+        "displayName": "Rail Slate",
+        "canonical": "#0f172a",
+        "tonalRamp": [
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#94a3b8",
+          "#cbd5e1",
+          "#f1f5f9"
+        ]
+      },
+      "rail-raised": {
+        "role": "neutral",
+        "displayName": "Rail Raised",
+        "canonical": "#1e293b",
+        "tonalRamp": [
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#94a3b8",
+          "#cbd5e1",
+          "#f1f5f9"
+        ]
+      },
+      "rail-line": {
+        "role": "neutral",
+        "displayName": "Rail Line",
+        "canonical": "#1e293b",
+        "tonalRamp": [
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#94a3b8",
+          "#cbd5e1",
+          "#f1f5f9"
+        ]
+      },
+      "rail-ink": {
+        "role": "neutral",
+        "displayName": "Rail Ink",
+        "canonical": "#cbd5e1",
+        "tonalRamp": [
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#94a3b8",
+          "#cbd5e1",
+          "#f1f5f9"
+        ]
+      },
+      "rail-ink-strong": {
+        "role": "neutral",
+        "displayName": "Rail Ink Strong",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#94a3b8",
+          "#cbd5e1",
+          "#f1f5f9"
+        ]
+      },
+      "rail-ink-3": {
+        "role": "neutral",
+        "displayName": "Rail Ink 3",
+        "canonical": "#94a3b8",
+        "tonalRamp": [
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#94a3b8",
+          "#cbd5e1",
+          "#f1f5f9"
+        ]
+      },
+      "success": {
+        "role": "status",
+        "displayName": "Success",
+        "canonical": "#15803d",
+        "tonalRamp": [
+          "#052e16",
+          "#14532d",
+          "#166534",
+          "#15803d",
+          "#16a34a",
+          "#4ade80",
+          "#bbf7d0",
+          "#f0fdf4"
+        ]
+      },
+      "warning": {
+        "role": "status",
+        "displayName": "Warning",
+        "canonical": "#b45309",
+        "tonalRamp": [
+          "#451a03",
+          "#78350f",
+          "#92400e",
+          "#b45309",
+          "#d97706",
+          "#fbbf24",
+          "#fde68a",
+          "#fffbeb"
+        ]
+      },
+      "danger": {
+        "role": "status",
+        "displayName": "Danger",
+        "canonical": "#dc2626",
+        "tonalRamp": [
+          "#450a0a",
+          "#7f1d1d",
+          "#991b1b",
+          "#b91c1c",
+          "#dc2626",
+          "#f87171",
+          "#fecaca",
+          "#fef2f2"
+        ]
+      },
+      "danger-soft": {
+        "role": "status",
+        "displayName": "Danger Soft",
+        "canonical": "#fef2f2",
+        "tonalRamp": [
+          "#450a0a",
+          "#7f1d1d",
+          "#991b1b",
+          "#b91c1c",
+          "#dc2626",
+          "#f87171",
+          "#fecaca",
+          "#fef2f2"
+        ]
+      },
+      "primary-dark": {
+        "role": "primary",
+        "displayName": "Copy Blue (dark)",
+        "canonical": "#3b82f6",
+        "tonalRamp": [
+          "#172554",
+          "#1e3a8a",
+          "#1e40af",
+          "#1d4ed8",
+          "#2563eb",
+          "#60a5fa",
+          "#bfdbfe",
+          "#eff6ff"
+        ]
+      },
+      "focus-dark": {
+        "role": "primary",
+        "displayName": "Focus Blue (dark)",
+        "canonical": "#60a5fa",
+        "tonalRamp": [
+          "#172554",
+          "#1e3a8a",
+          "#1e40af",
+          "#1d4ed8",
+          "#2563eb",
+          "#60a5fa",
+          "#bfdbfe",
+          "#eff6ff"
         ]
       },
       "selection-dark": {
         "role": "primary",
         "displayName": "Selection Tint (dark)",
-        "canonical": "translucent overlay (see frontmatter)",
+        "canonical": "rgb(96 165 250 / 0.25)",
         "tonalRamp": [
-          "#020c19",
-          "#09253f",
-          "#15426a",
-          "#236198",
-          "#4081bf",
-          "#71a3d5",
-          "#a5c8ed",
-          "#def1ff"
+          "#172554",
+          "#1e3a8a",
+          "#1e40af",
+          "#1d4ed8",
+          "#2563eb",
+          "#60a5fa",
+          "#bfdbfe",
+          "#eff6ff"
+        ]
+      },
+      "canvas-dark": {
+        "role": "neutral",
+        "displayName": "Work White (dark)",
+        "canonical": "#0b1120",
+        "tonalRamp": [
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#94a3b8",
+          "#cbd5e1",
+          "#f1f5f9"
+        ]
+      },
+      "panel-dark": {
+        "role": "neutral",
+        "displayName": "Header Slate (dark)",
+        "canonical": "#0f172a",
+        "tonalRamp": [
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#94a3b8",
+          "#cbd5e1",
+          "#f1f5f9"
+        ]
+      },
+      "card-dark": {
+        "role": "neutral",
+        "displayName": "Card White (dark)",
+        "canonical": "#0f172a",
+        "tonalRamp": [
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#94a3b8",
+          "#cbd5e1",
+          "#f1f5f9"
+        ]
+      },
+      "zone-dark": {
+        "role": "neutral",
+        "displayName": "Wash (dark)",
+        "canonical": "rgb(148 163 184 / 0.1)",
+        "tonalRamp": [
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#94a3b8",
+          "#cbd5e1",
+          "#f1f5f9"
+        ]
+      },
+      "line-dark": {
+        "role": "neutral",
+        "displayName": "Hairline (dark)",
+        "canonical": "#1e293b",
+        "tonalRamp": [
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#94a3b8",
+          "#cbd5e1",
+          "#f1f5f9"
+        ]
+      },
+      "line-strong-dark": {
+        "role": "neutral",
+        "displayName": "Strong Hairline (dark)",
+        "canonical": "#334155",
+        "tonalRamp": [
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#94a3b8",
+          "#cbd5e1",
+          "#f1f5f9"
+        ]
+      },
+      "ink-dark": {
+        "role": "neutral",
+        "displayName": "Ink (dark)",
+        "canonical": "#e2e8f0",
+        "tonalRamp": [
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#94a3b8",
+          "#cbd5e1",
+          "#f1f5f9"
+        ]
+      },
+      "ink-2-dark": {
+        "role": "neutral",
+        "displayName": "Ink 2 (dark)",
+        "canonical": "#a3b1c6",
+        "tonalRamp": [
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#94a3b8",
+          "#cbd5e1",
+          "#f1f5f9"
+        ]
+      },
+      "ink-3-dark": {
+        "role": "neutral",
+        "displayName": "Ink 3 (dark)",
+        "canonical": "#8b9ab0",
+        "tonalRamp": [
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#94a3b8",
+          "#cbd5e1",
+          "#f1f5f9"
+        ]
+      },
+      "solid-dark": {
+        "role": "neutral",
+        "displayName": "Solid Slate (dark)",
+        "canonical": "#e2e8f0",
+        "tonalRamp": [
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#94a3b8",
+          "#cbd5e1",
+          "#f1f5f9"
+        ]
+      },
+      "solid-ink-dark": {
+        "role": "neutral",
+        "displayName": "On Solid (dark)",
+        "canonical": "#0f172a",
+        "tonalRamp": [
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#94a3b8",
+          "#cbd5e1",
+          "#f1f5f9"
+        ]
+      },
+      "rail-dark": {
+        "role": "neutral",
+        "displayName": "Rail Slate (dark)",
+        "canonical": "#020617",
+        "tonalRamp": [
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#94a3b8",
+          "#cbd5e1",
+          "#f1f5f9"
+        ]
+      },
+      "success-dark": {
+        "role": "status",
+        "displayName": "Success (dark)",
+        "canonical": "#4ade80",
+        "tonalRamp": [
+          "#052e16",
+          "#14532d",
+          "#166534",
+          "#15803d",
+          "#16a34a",
+          "#4ade80",
+          "#bbf7d0",
+          "#f0fdf4"
+        ]
+      },
+      "warning-dark": {
+        "role": "status",
+        "displayName": "Warning (dark)",
+        "canonical": "#fbbf24",
+        "tonalRamp": [
+          "#451a03",
+          "#78350f",
+          "#92400e",
+          "#b45309",
+          "#d97706",
+          "#fbbf24",
+          "#fde68a",
+          "#fffbeb"
+        ]
+      },
+      "danger-dark": {
+        "role": "status",
+        "displayName": "Danger (dark)",
+        "canonical": "#f87171",
+        "tonalRamp": [
+          "#450a0a",
+          "#7f1d1d",
+          "#991b1b",
+          "#b91c1c",
+          "#dc2626",
+          "#f87171",
+          "#fecaca",
+          "#fef2f2"
+        ]
+      },
+      "danger-soft-dark": {
+        "role": "status",
+        "displayName": "Danger Soft (dark)",
+        "canonical": "#3b1219",
+        "tonalRamp": [
+          "#450a0a",
+          "#7f1d1d",
+          "#991b1b",
+          "#b91c1c",
+          "#dc2626",
+          "#f87171",
+          "#fecaca",
+          "#fef2f2"
         ]
       }
     },
     "typographyMeta": {
       "headline": {
         "displayName": "Headline",
-        "purpose": "Page title, one per page; 22 px with -0.01em tracking."
+        "purpose": "Page title in PageHeader, one per page."
       },
-      "title": {
-        "displayName": "Title",
-        "purpose": "Panel and section headings, empty-state titles, the search palette input."
+      "auth-title": {
+        "displayName": "Auth Title",
+        "purpose": "Title inside the sign-in and recovery card."
+      },
+      "section-title": {
+        "displayName": "Section Title",
+        "purpose": "SectionHeading above a table."
+      },
+      "panel-title": {
+        "displayName": "Panel Title",
+        "purpose": "Heads of inline panels, settings sections and empty states."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Default text, medium button labels, card names at 500."
+        "purpose": "Page copy, descriptions, inputs, md buttons."
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Secondary card lines, breadcrumbs, zone headers, table headers, small buttons; form labels at 500."
+        "purpose": "Table cells and headers, rail rows, breadcrumbs, sm buttons, field labels."
       },
       "caption": {
         "displayName": "Caption",
-        "purpose": "Badges, key hint, counts."
+        "purpose": "Badges, status chips, rail counts and section labels, key caps."
       },
       "mono": {
         "displayName": "Mono",
-        "purpose": "Revealed secret values, permalinks and business-log action codes."
+        "purpose": "Revealed secret values only."
       }
     },
     "shadows": [
       {
         "name": "card",
-        "value": "0 1px 2px rgb(16 24 40 / 0.04), 0 4px 12px -3px rgb(16 24 40 / 0.07)",
-        "dark": "0 1px 2px rgb(0 0 0 / 0.3), 0 4px 12px -3px rgb(0 0 0 / 0.35)",
-        "purpose": "Every card at rest, always with its hairline; the empty-state icon tile."
-      },
-      {
-        "name": "raised",
-        "value": "0 2px 6px rgb(16 24 40 / 0.05), 0 14px 28px -8px rgb(16 24 40 / 0.14)",
-        "dark": "0 2px 6px rgb(0 0 0 / 0.35), 0 14px 28px -8px rgb(0 0 0 / 0.6)",
-        "purpose": "Inline panels, popover menus, toasts, the login card, group card hover."
+        "value": "0 1px 2px rgb(15 23 42 / 0.04)",
+        "dark": "0 1px 2px rgb(0 0 0 / 0.3)",
+        "purpose": "Table frames, settings sections, empty-state icon tile."
       },
       {
         "name": "control",
-        "value": "0 1px 2px rgb(16 24 40 / 0.05)",
+        "value": "0 1px 2px rgb(15 23 42 / 0.05)",
         "dark": "0 1px 2px rgb(0 0 0 / 0.25)",
         "purpose": "Secondary and danger buttons."
       },
       {
-        "name": "overlay",
+        "name": "raised",
+        "value": "0 2px 6px rgb(15 23 42 / 0.06), 0 16px 32px -12px rgb(15 23 42 / 0.22)",
+        "dark": "0 2px 6px rgb(0 0 0 / 0.35), 0 16px 32px -12px rgb(0 0 0 / 0.6)",
+        "purpose": "Inline panels, popover menu, toast, sign-in card."
+      },
+      {
+        "name": "palette",
         "value": "0 24px 64px -16px rgb(0 0 0 / 0.35)",
-        "purpose": "The Ctrl+K search palette only, over a 30 % black backdrop."
+        "purpose": "Ctrl+K search dialog only, over a 30% black backdrop."
       }
     ],
     "motion": [
       {
-        "name": "state-transition",
-        "value": "150ms cubic-bezier(0.4, 0, 0.2, 1)",
-        "purpose": "Hover fills on buttons, menu rows and tabs. No entrance animation."
+        "name": "drawer",
+        "value": "transform 200ms ease-out",
+        "purpose": "Sidebar drawer below 1024 px; disabled under reduced motion."
       },
       {
-        "name": "card-lift",
-        "value": "200ms cubic-bezier(0, 0, 0.2, 1); translateY(-1px)",
-        "purpose": "Group card hover: rises 1 px, border to line-strong, raised shadow. No movement under prefers-reduced-motion."
+        "name": "hover",
+        "value": "Tailwind default transition (150ms cubic-bezier(0.4, 0, 0.2, 1))",
+        "purpose": "Colour changes on rows, buttons, tree toggles; chevron rotates 90 degrees when a branch opens."
       },
       {
         "name": "reveal-timeout",
         "value": "30s",
-        "purpose": "A revealed value hides by itself; countdown shown on the Hide button."
-      },
-      {
-        "name": "clipboard-clear",
-        "value": "30s",
-        "purpose": "Copied secret is cleared from the clipboard; countdown shown on the Copy button."
-      },
-      {
-        "name": "copy-text-confirm",
-        "value": "1.5s",
-        "purpose": "Check icon after copying a non-secret value."
+        "purpose": "A revealed value hides itself; the Hide button counts down in tabular figures."
       }
     ],
     "breakpoints": [
       {
         "name": "sm",
-        "value": "640px"
-      },
-      {
-        "name": "md",
-        "value": "768px"
+        "value": "640px",
+        "purpose": "Work-area side padding grows from 16 to 28 px."
       },
       {
         "name": "lg",
-        "value": "1024px"
-      },
-      {
-        "name": "column",
-        "value": "1008px"
-      },
-      {
-        "name": "column-wide",
-        "value": "1120px"
+        "value": "1024px",
+        "purpose": "Sidebar becomes sticky and permanent; below it is a drawer."
       }
     ],
     "focus": {
-      "value": "outline: 2px solid var(--focus); outline-offset: 2px",
-      "purpose": "Every focusable element; inputs use the outline without offset."
-    }
+      "value": "2px solid var(--focus), offset 2px",
+      "light": "#2563eb",
+      "dark": "#60a5fa"
+    },
+    "containers": [
+      {
+        "name": "page",
+        "value": "1280px"
+      },
+      {
+        "name": "page-wide",
+        "value": "1440px",
+        "purpose": "Admin tables."
+      }
+    ]
   },
   "components": [
     {
-      "name": "Primary Button (Copy)",
+      "name": "Copy Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "The one blue act on a secret value: Copy, with the overlapping-squares icon and a fixed footprint.",
-      "html": "<button class=\"ds-btn-primary\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/></svg>Copy</button>",
-      "css": ".ds-btn-primary{font-family:'Inter Variable',ui-sans-serif,system-ui,sans-serif;font-feature-settings:'cv11','ss01';display:inline-flex;align-items:center;justify-content:center;gap:7px;height:28px;padding:0 10.5px;border-radius:8px;font-size:14px;line-height:20px;font-weight:500;white-space:nowrap;cursor:pointer;transition:all .15s;border:1px solid transparent;height:24.5px;padding:0 8.75px;font-size:13px;min-width:115.5px;background:var(--primary,#005cec);color:var(--primary-ink,#fff)}.ds-btn-primary:hover{filter:brightness(1.1)}.ds-btn-primary:focus-visible{outline:2px solid var(--focus,#005cec);outline-offset:2px;}"
+      "description": "The one filled blue button: Copy on every secret row and value well.",
+      "html": "<button class=\"ds-btn-copy\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"8\" y=\"8\" width=\"14\" height=\"14\" rx=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/></svg>Copy</button>",
+      "css": ".ds-btn-copy{font-family:'Inter Variable',ui-sans-serif,system-ui,sans-serif;font-feature-settings:'cv11';display:inline-flex;align-items:center;justify-content:center;gap:6px;height:28px;padding:0 10px;font-size:13px;line-height:18px;font-weight:500;border-radius:7px;cursor:pointer;transition:background-color .15s,filter .15s,opacity .15s;min-width:132px;border:none;background:#2563eb;color:#fff}.ds-btn-copy:hover{filter:brightness(1.1)}.ds-btn-copy:active{filter:brightness(.95)}.ds-btn-copy:focus-visible{outline:2px solid #2563eb;outline-offset:2px}"
     },
     {
       "name": "Solid Button",
       "kind": "button",
       "refersTo": "button-solid",
-      "description": "The page main act: create, invite, submit. Black in light, near-white in dark.",
+      "description": "Creation and submit: New secret, Save, Invite, Sign in.",
       "html": "<button class=\"ds-btn-solid\">New secret</button>",
-      "css": ".ds-btn-solid{font-family:'Inter Variable',ui-sans-serif,system-ui,sans-serif;font-feature-settings:'cv11','ss01';display:inline-flex;align-items:center;justify-content:center;gap:7px;height:28px;padding:0 10.5px;border-radius:8px;font-size:14px;line-height:20px;font-weight:500;white-space:nowrap;cursor:pointer;transition:all .15s;border:1px solid transparent;background:var(--solid,#1c2024);color:var(--solid-ink,#fff)}.ds-btn-solid:hover{opacity:.9}.ds-btn-solid:focus-visible{outline:2px solid var(--focus,#005cec);outline-offset:2px;}"
+      "css": ".ds-btn-solid{font-family:'Inter Variable',ui-sans-serif,system-ui,sans-serif;font-feature-settings:'cv11';display:inline-flex;align-items:center;justify-content:center;gap:6px;height:32px;padding:0 12px;font-size:14px;line-height:20px;font-weight:500;border-radius:7px;cursor:pointer;transition:background-color .15s,filter .15s,opacity .15s;border:none;background:#0f172a;color:#fff}.ds-btn-solid:hover{opacity:.9}.ds-btn-solid:active{opacity:.85}.ds-btn-solid:focus-visible{outline:2px solid #2563eb;outline-offset:2px}"
     },
     {
       "name": "Secondary Button",
       "kind": "button",
       "refersTo": "button-secondary",
-      "description": "Default toolbar action: white with a hairline, zone-tint hover.",
+      "description": "Default button: Cancel, Members.",
       "html": "<button class=\"ds-btn-secondary\">Members</button>",
-      "css": ".ds-btn-secondary{font-family:'Inter Variable',ui-sans-serif,system-ui,sans-serif;font-feature-settings:'cv11','ss01';display:inline-flex;align-items:center;justify-content:center;gap:7px;height:28px;padding:0 10.5px;border-radius:8px;font-size:14px;line-height:20px;font-weight:500;white-space:nowrap;cursor:pointer;transition:all .15s;border:1px solid transparent;background:var(--card,#fff);color:var(--ink,#1c2024);border-color:var(--line,#ebebef);box-shadow:var(--control-shadow,0 1px 2px rgb(16 24 40/.05))}.ds-btn-secondary:hover{background:var(--zone,rgb(0 24 96/.04))}.ds-btn-secondary:focus-visible{outline:2px solid var(--focus,#005cec);outline-offset:2px;}"
+      "css": ".ds-btn-secondary{font-family:'Inter Variable',ui-sans-serif,system-ui,sans-serif;font-feature-settings:'cv11';display:inline-flex;align-items:center;justify-content:center;gap:6px;height:32px;padding:0 12px;font-size:14px;line-height:20px;font-weight:500;border-radius:7px;cursor:pointer;transition:background-color .15s,filter .15s,opacity .15s;border:1px solid #e2e8f0;background:#fff;color:#0f172a;box-shadow:0 1px 2px rgb(15 23 42 / .05)}.ds-btn-secondary:hover{background:#f1f5f9}.ds-btn-secondary:active{background:#e2e8f0}.ds-btn-secondary:focus-visible{outline:2px solid #2563eb;outline-offset:2px}"
     },
     {
-      "name": "Ghost Button (Reveal)",
+      "name": "Reveal Button",
       "kind": "button",
       "refersTo": "button-ghost",
-      "description": "Reveal and Hide inside the value well.",
-      "html": "<button class=\"ds-btn-ghost\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg>Reveal</button>",
-      "css": ".ds-btn-ghost{font-family:'Inter Variable',ui-sans-serif,system-ui,sans-serif;font-feature-settings:'cv11','ss01';display:inline-flex;align-items:center;justify-content:center;gap:7px;height:28px;padding:0 10.5px;border-radius:8px;font-size:14px;line-height:20px;font-weight:500;white-space:nowrap;cursor:pointer;transition:all .15s;border:1px solid transparent;height:24.5px;padding:0 8.75px;font-size:13px;background:transparent;color:var(--ink-2,#60646c)}.ds-btn-ghost:hover{background:var(--zone,rgb(0 24 96/.04));color:var(--ink,#1c2024)}.ds-btn-ghost:focus-visible{outline:2px solid var(--focus,#005cec);outline-offset:2px;}"
+      "description": "Ghost Reveal beside Copy; same width as its Hide countdown state.",
+      "html": "<button class=\"ds-btn-ghost\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg>Reveal</button>",
+      "css": ".ds-btn-ghost{font-family:'Inter Variable',ui-sans-serif,system-ui,sans-serif;font-feature-settings:'cv11';display:inline-flex;align-items:center;justify-content:center;gap:6px;height:28px;padding:0 10px;font-size:13px;line-height:18px;font-weight:500;border-radius:7px;cursor:pointer;transition:background-color .15s,filter .15s,opacity .15s;min-width:108px;border:none;background:transparent;color:#475569}.ds-btn-ghost:hover{background:#f1f5f9;color:#0f172a}.ds-btn-ghost:active{background:#e2e8f0}.ds-btn-ghost:focus-visible{outline:2px solid #2563eb;outline-offset:2px}"
     },
     {
       "name": "Danger Button",
       "kind": "button",
       "refersTo": "button-danger",
-      "description": "Destructive action: danger text on white, danger-soft hover.",
-      "html": "<button class=\"ds-btn-danger\">Delete</button>",
-      "css": ".ds-btn-danger{font-family:'Inter Variable',ui-sans-serif,system-ui,sans-serif;font-feature-settings:'cv11','ss01';display:inline-flex;align-items:center;justify-content:center;gap:7px;height:28px;padding:0 10.5px;border-radius:8px;font-size:14px;line-height:20px;font-weight:500;white-space:nowrap;cursor:pointer;transition:all .15s;border:1px solid transparent;background:var(--card,#fff);color:var(--danger,#ce2c31);border-color:var(--line,#ebebef);box-shadow:var(--control-shadow,0 1px 2px rgb(16 24 40/.05))}.ds-btn-danger:hover{background:var(--danger-soft,#feebec)}.ds-btn-danger:focus-visible{outline:2px solid var(--focus,#005cec);outline-offset:2px;}"
+      "description": "Delete and move-away; enabled only once the exact name is typed.",
+      "html": "<button class=\"ds-btn-danger\">Delete group</button>",
+      "css": ".ds-btn-danger{font-family:'Inter Variable',ui-sans-serif,system-ui,sans-serif;font-feature-settings:'cv11';display:inline-flex;align-items:center;justify-content:center;gap:6px;height:32px;padding:0 12px;font-size:14px;line-height:20px;font-weight:500;border-radius:7px;cursor:pointer;transition:background-color .15s,filter .15s,opacity .15s;border:1px solid #e2e8f0;background:#fff;color:#dc2626;box-shadow:0 1px 2px rgb(15 23 42 / .05)}.ds-btn-danger:hover{background:#fef2f2}.ds-btn-danger:disabled{opacity:.5;cursor:not-allowed}.ds-btn-danger:focus-visible{outline:2px solid #2563eb;outline-offset:2px}"
     },
     {
       "name": "Text Input",
       "kind": "input",
       "refersTo": "input",
-      "description": "28 px field, hairline, 8 px radius, focus outline.",
-      "html": "<input class=\"ds-input\" placeholder=\"Name\">",
-      "css": ".ds-input{font-family:'Inter Variable',ui-sans-serif,system-ui,sans-serif;font-feature-settings:'cv11','ss01';height:28px;width:240px;padding:0 8.75px;border:1px solid var(--line,#ebebef);border-radius:8px;background:var(--card,#fff);color:var(--ink,#1c2024);font-size:14px}.ds-input::placeholder{color:var(--ink-3,#6b6e77)}.ds-input:focus{outline:2px solid var(--focus,#005cec)}"
+      "description": "32 px field with hairline border; focus draws the 2 px outline.",
+      "html": "<label class=\"ds-field\"><span>Name</span><input class=\"ds-input\" placeholder=\"DATABASE_URL\"></label>",
+      "css": ".ds-field{display:flex;flex-direction:column;gap:4px;font-family:'Inter Variable',ui-sans-serif,system-ui,sans-serif;font-feature-settings:'cv11';}.ds-field span{font-size:13px;line-height:18px;font-weight:500;color:#0f172a}.ds-input{font-family:'Inter Variable',ui-sans-serif,system-ui,sans-serif;font-feature-settings:'cv11';height:32px;width:240px;padding:0 10px;border:1px solid #e2e8f0;border-radius:7px;background:#fff;color:#0f172a;font-size:14px}.ds-input::placeholder{color:#64748b}.ds-input:hover{border-color:#cbd5e1}.ds-input:focus-visible{outline:2px solid #2563eb;outline-offset:0}"
     },
     {
-      "name": "Underline Tabs",
+      "name": "Sidebar Rail",
       "kind": "nav",
-      "refersTo": "tab",
-      "description": "Header tab row; active tab carries a 2 px ink underline.",
-      "html": "<nav class=\"ds-tabs\"><a class=\"ds-tab ds-tab-active\" href=\"#\">Directory</a><a class=\"ds-tab\" href=\"#\">Users</a><a class=\"ds-tab\" href=\"#\">Trash</a></nav>",
-      "css": ".ds-tabs{display:flex;gap:17.5px;padding:0 21px;background:var(--panel,#fcfcfd);border-bottom:1px solid var(--line,#ebebef);font-family:'Inter Variable',ui-sans-serif,system-ui,sans-serif;font-feature-settings:'cv11','ss01';}.ds-tab{padding:8.75px 0;font-size:14px;color:var(--ink-2,#60646c);text-decoration:none;border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .15s}.ds-tab:hover{color:var(--ink,#1c2024)}.ds-tab-active{color:var(--ink,#1c2024);font-weight:500;border-bottom-color:var(--ink,#1c2024)}.ds-tab:focus-visible{outline:2px solid var(--focus,#005cec);outline-offset:2px;}"
+      "refersTo": "rail",
+      "description": "Dark rail with search, group tree with counts, active row on Rail Raised.",
+      "html": "<nav class=\"ds-rail\"><button class=\"ds-rail-search\">Search…<kbd>Ctrl K</kbd></button><p class=\"ds-rail-label\">Groups</p><a class=\"ds-rail-row\" href=\"#\"><span class=\"ds-tog\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"/></svg></span><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z\"/></svg><span class=\"ds-name\">Platform</span><span class=\"ds-count\">12</span></a><a class=\"ds-rail-row ds-active\" href=\"#\" aria-current=\"page\"><span class=\"ds-tog\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"/></svg></span><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z\"/></svg><span class=\"ds-name\">Payments</span><span class=\"ds-count\">7</span></a></nav>",
+      "css": ".ds-rail{font-family:'Inter Variable',ui-sans-serif,system-ui,sans-serif;font-feature-settings:'cv11';width:256px;background:#0f172a;padding:16px 12px;display:flex;flex-direction:column;gap:2px;border-radius:10px}.ds-rail-search{font-family:'Inter Variable',ui-sans-serif,system-ui,sans-serif;font-feature-settings:'cv11';display:flex;align-items:center;justify-content:space-between;height:32px;margin-bottom:14px;padding:0 10px;border:1px solid #1e293b;border-radius:7px;background:rgb(30 41 59 / .6);color:#94a3b8;font-size:13px;cursor:pointer}.ds-rail-search:hover{color:#cbd5e1}.ds-rail-search kbd{font:500 12px/16px inherit;border:1px solid #1e293b;border-radius:5px;padding:0 6px}.ds-rail-label{margin:0;padding:0 8px 4px;font-size:12px;font-weight:500;letter-spacing:.025em;text-transform:uppercase;color:#94a3b8}.ds-rail-row{display:flex;align-items:center;gap:8px;height:32px;padding:0 8px;border-radius:7px;color:#cbd5e1;font-size:13px;text-decoration:none;transition:background-color .15s}.ds-rail-row svg{color:#94a3b8;flex-shrink:0}.ds-rail-row:hover{background:rgb(30 41 59 / .6);color:#fff}.ds-rail-row:active{background:#1e293b}.ds-rail-row:focus-visible{outline:2px solid #2563eb;outline-offset:2px}.ds-active{background:#1e293b;color:#fff;font-weight:500}.ds-tog{display:inline-flex;width:20px;justify-content:center}.ds-name{flex:1}.ds-count{font-size:12px;color:#94a3b8;font-variant-numeric:tabular-nums}"
+    },
+    {
+      "name": "Secrets Table",
+      "kind": "custom",
+      "refersTo": "table-frame",
+      "description": "Bordered table, slate-50 header, masked value, Reveal and Copy at the row end.",
+      "html": "<div class=\"ds-table\"><table><thead><tr><th>Name</th><th>Value</th><th>Expires</th><th></th></tr></thead><tbody><tr><td><strong>DATABASE_URL</strong><small>postgres primary</small></td><td><span class=\"ds-mask\" aria-label=\"Hidden value\"><i></i><i></i><i></i><i></i><i></i><i></i></span></td><td><span class=\"ds-chip\"><i></i>Expires in 5 days</span></td><td class=\"ds-acts\"><button class=\"ds-g\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg>Reveal</button><button class=\"ds-c\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"8\" y=\"8\" width=\"14\" height=\"14\" rx=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/></svg>Copy</button></td></tr></tbody></table></div>",
+      "css": ".ds-table{font-family:'Inter Variable',ui-sans-serif,system-ui,sans-serif;font-feature-settings:'cv11';border:1px solid #e2e8f0;border-radius:10px;background:#fff;box-shadow:0 1px 2px rgb(15 23 42 / .04);overflow:hidden}.ds-table table{border-collapse:collapse;width:100%;font-size:13px;line-height:18px}.ds-table thead{background:#f8fafc}.ds-table th{padding:8px 16px;text-align:left;font-weight:400;color:#64748b}.ds-table td{padding:10px 16px;border-top:1px solid #e2e8f0;color:#475569}.ds-table tbody tr:hover{background:#f8fafc}.ds-table strong{display:block;font-weight:500;color:#0f172a;font-size:14px}.ds-table small{color:#64748b;font-size:13px}.ds-mask{display:inline-flex;gap:3px;padding:0 4px}.ds-mask i{width:5px;height:5px;border-radius:9999px;background:rgb(100 116 139 / .6)}.ds-chip{display:inline-flex;align-items:center;gap:6px;height:20px;padding:0 8px;border-radius:9999px;font-size:12px;font-weight:500;color:#0f172a;background:rgb(180 83 9 / .12);box-shadow:inset 0 0 0 1px rgb(180 83 9 / .25)}.ds-chip i{width:6px;height:6px;border-radius:9999px;background:#b45309}.ds-acts{text-align:right;white-space:nowrap}.ds-g,.ds-c{font-family:'Inter Variable',ui-sans-serif,system-ui,sans-serif;font-feature-settings:'cv11';display:inline-flex;align-items:center;justify-content:center;gap:6px;height:28px;padding:0 10px;font-size:13px;line-height:18px;font-weight:500;border-radius:7px;cursor:pointer;transition:background-color .15s,filter .15s,opacity .15s;border:none}.ds-g{min-width:108px;background:transparent;color:#475569}.ds-g:hover{background:#f1f5f9;color:#0f172a}.ds-c{min-width:132px;background:#2563eb;color:#fff;margin-left:4px}.ds-c:hover{filter:brightness(1.1)}.ds-g:focus-visible,.ds-c:focus-visible{outline:2px solid #2563eb;outline-offset:2px}"
     },
     {
       "name": "Role Badges",
       "kind": "chip",
       "refersTo": "badge",
-      "description": "Viewer (neutral) and editor (primary) role chips, as full pills.",
-      "html": "<span class=\"ds-badge\">Viewer</span> <span class=\"ds-badge ds-badge-primary\">Editor</span>",
-      "css": ".ds-badge{font-family:'Inter Variable',ui-sans-serif,system-ui,sans-serif;font-feature-settings:'cv11','ss01';display:inline-flex;align-items:center;height:17.5px;padding:0 7px;border-radius:9999px;font-size:12px;line-height:16px;font-weight:500;background:var(--zone,rgb(0 24 96/.04));color:var(--ink-2,#60646c)}.ds-badge-primary{background:rgb(0 92 236/.1);color:var(--primary,#005cec)}"
+      "description": "Pill role badges: Editor in blue tint, Viewer neutral.",
+      "html": "<span class=\"ds-badge ds-editor\">Editor</span> <span class=\"ds-badge\">Viewer</span>",
+      "css": ".ds-badge{font-family:'Inter Variable',ui-sans-serif,system-ui,sans-serif;font-feature-settings:'cv11';display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:9999px;font-size:12px;line-height:16px;font-weight:500;background:#f1f5f9;color:#475569}.ds-editor{background:rgb(37 99 235 / .1);color:#2563eb}"
     },
     {
-      "name": "Group Card",
-      "kind": "card",
-      "refersTo": "card",
-      "description": "A whole-link group card: letter avatar, name, description, counts and role pill; lifts 1 px on hover.",
-      "html": "<a class=\"ds-gcard\" href=\"#\"><span class=\"ds-gcard-head\"><span class=\"ds-avatar\">P</span><span><span class=\"ds-gcard-name\">Payments</span><span class=\"ds-gcard-sub\">Stripe and bank credentials</span></span></span><span class=\"ds-gcard-foot\"><span>4 secrets · 2 groups</span><span class=\"ds-pill\">Viewer</span></span></a>",
-      "css": ".ds-gcard{font-family:'Inter Variable',ui-sans-serif,system-ui,sans-serif;font-feature-settings:'cv11','ss01';display:flex;flex-direction:column;gap:10.5px;width:280px;padding:12.25px;border-radius:12px;border:1px solid var(--line,#ebebef);background:var(--card,#fff);box-shadow:var(--card-shadow,0 1px 2px rgb(16 24 40/.04),0 4px 12px -3px rgb(16 24 40/.07));text-decoration:none;color:var(--ink,#1c2024);transition:border-color .2s cubic-bezier(0,0,.2,1),box-shadow .2s cubic-bezier(0,0,.2,1),translate .2s cubic-bezier(0,0,.2,1)}.ds-gcard:hover{translate:0 -1px;border-color:var(--line-strong,#d9d9e0);box-shadow:var(--card-shadow-raised,0 2px 6px rgb(16 24 40/.05),0 14px 28px -8px rgb(16 24 40/.14))}.ds-gcard:focus-visible{outline:2px solid var(--focus,#005cec);outline-offset:2px}@media (prefers-reduced-motion:reduce){.ds-gcard:hover{translate:none}}.ds-gcard-head{display:flex;align-items:flex-start;gap:8.75px}.ds-avatar{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:24.5px;height:24.5px;border-radius:8px;background:#e6f4fe;color:#0d74ce;font-size:13px;font-weight:500}.ds-gcard-name{display:block;font-size:14px;font-weight:500}.ds-gcard-sub{display:block;font-size:13px;color:var(--ink-3,#6b6e77)}.ds-gcard-foot{display:flex;align-items:center;justify-content:space-between;gap:7px;font-size:13px;color:var(--ink-2,#60646c);font-variant-numeric:tabular-nums}.ds-pill{display:inline-flex;align-items:center;height:17.5px;padding:0 7px;border-radius:9999px;font-size:12px;font-weight:500;background:var(--zone,rgb(0 24 96/.04));color:var(--ink-2,#60646c)}"
-    },
-    {
-      "name": "Zone with Secret Card",
-      "kind": "card",
-      "refersTo": "zone",
-      "description": "A child group as a borderless tinted zone holding a white secret card with its key tile and masked value well.",
-      "html": "<section class=\"ds-zone\"><header class=\"ds-zone-head\"><b>Production</b><span class=\"ds-badge ds-badge-primary\">Editor</span></header><div class=\"ds-card\"><div class=\"ds-card-title\"><span class=\"ds-tile\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z\"/><circle cx=\"16.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/></svg></span><div><div class=\"ds-card-name\">Database</div><div class=\"ds-card-sub\">postgres://db.internal:5432/app</div></div></div><div class=\"ds-well\"><span class=\"ds-mask\"><i></i><i></i><i></i><i></i><i></i><i></i></span><button class=\"ds-btn-ghost\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg>Reveal</button><button class=\"ds-btn-primary\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/></svg>Copy</button></div></div></section>",
-      "css": ".ds-zone{font-family:'Inter Variable',ui-sans-serif,system-ui,sans-serif;font-feature-settings:'cv11','ss01';padding:8.75px;border-radius:16px;border:1px solid var(--zone-line,transparent);background:var(--zone,rgb(0 24 96/.04));max-width:480px}.ds-zone-head{display:flex;align-items:center;gap:7px;padding:0 5.25px 7px;font-size:13px;color:var(--ink-2,#60646c)}.ds-zone-head b{font-weight:500;color:var(--ink,#1c2024)}.ds-card{display:flex;flex-direction:column;gap:10.5px;padding:12.25px;border-radius:12px;border:1px solid var(--line,#ebebef);background:var(--card,#fff);box-shadow:var(--card-shadow,0 1px 2px rgb(16 24 40/.04),0 4px 12px -3px rgb(16 24 40/.07))}.ds-card-title{display:flex;align-items:flex-start;gap:8.75px}.ds-tile{display:flex;align-items:center;justify-content:center;flex-shrink:0;width:24.5px;height:24.5px;border:1px solid var(--line,#ebebef);border-radius:8px;color:var(--ink-2,#60646c)}.ds-card-name{font-size:14px;font-weight:500;color:var(--ink,#1c2024)}.ds-card-sub{font-size:13px;color:var(--ink-3,#6b6e77);}.ds-well{display:flex;align-items:center;gap:7px;padding:3.5px 3.5px 3.5px 7px;border:1px solid var(--line,#ebebef);border-radius:8px;background:var(--panel,#fcfcfd)}.ds-mask{flex:1;display:flex;gap:3px;padding:0 3.5px}.ds-mask i{width:5px;height:5px;border-radius:9999px;background:rgb(107 110 119/.6)}.ds-btn-ghost{font-family:'Inter Variable',ui-sans-serif,system-ui,sans-serif;font-feature-settings:'cv11','ss01';display:inline-flex;align-items:center;justify-content:center;gap:7px;height:28px;padding:0 10.5px;border-radius:8px;font-size:14px;line-height:20px;font-weight:500;white-space:nowrap;cursor:pointer;transition:all .15s;border:1px solid transparent;height:24.5px;padding:0 8.75px;font-size:13px;background:transparent;color:var(--ink-2,#60646c)}.ds-btn-ghost:hover{background:var(--zone,rgb(0 24 96/.04));color:var(--ink,#1c2024)}.ds-btn-primary{font-family:'Inter Variable',ui-sans-serif,system-ui,sans-serif;font-feature-settings:'cv11','ss01';display:inline-flex;align-items:center;justify-content:center;gap:7px;height:28px;padding:0 10.5px;border-radius:8px;font-size:14px;line-height:20px;font-weight:500;white-space:nowrap;cursor:pointer;transition:all .15s;border:1px solid transparent;height:24.5px;padding:0 8.75px;font-size:13px;min-width:115.5px;background:var(--primary,#005cec);color:#fff}.ds-btn-primary:hover{filter:brightness(1.1)}.ds-badge{display:inline-flex;align-items:center;height:17.5px;padding:0 7px;border-radius:9999px;font-size:12px;font-weight:500;background:rgb(0 92 236/.1);color:var(--primary,#005cec)}"
-    },
-    {
-      "name": "Popover Menu",
-      "kind": "custom",
-      "refersTo": "popover-menu",
-      "description": "Top-layer menu; rows fill fully with zone tint on hover; closes on Escape and outside click.",
-      "html": "<div class=\"ds-menu\"><button class=\"ds-menu-item\">Edit group</button><button class=\"ds-menu-item\">Move group</button><button class=\"ds-menu-item\">Members</button></div>",
-      "css": ".ds-menu{font-family:'Inter Variable',ui-sans-serif,system-ui,sans-serif;font-feature-settings:'cv11','ss01';display:flex;flex-direction:column;width:168px;padding:5.25px;border-radius:12px;border:1px solid var(--line,#ebebef);background:var(--card,#fff);box-shadow:var(--card-shadow-raised,0 2px 6px rgb(16 24 40/.05),0 14px 28px -8px rgb(16 24 40/.14))}.ds-menu-item{font-family:'Inter Variable',ui-sans-serif,system-ui,sans-serif;font-feature-settings:'cv11','ss01';text-align:left;padding:5.25px 7px;border:0;border-radius:8px;background:transparent;font-size:14px;color:var(--ink,#1c2024);cursor:pointer}.ds-menu-item:hover{background:var(--zone,rgb(0 24 96/.04))}.ds-menu-item:focus-visible{outline:2px solid var(--focus,#005cec);outline-offset:2px;}"
+      "name": "Breadcrumb Top Bar",
+      "kind": "nav",
+      "refersTo": "topbar",
+      "description": "56 px sticky bar: breadcrumbs left, avatar right.",
+      "html": "<header class=\"ds-top\"><nav><a href=\"#\">Directory</a><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"/></svg><a href=\"#\">Platform</a><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"/></svg><span aria-current=\"page\">Payments</span></nav><span class=\"ds-av\">P</span></header>",
+      "css": ".ds-top{font-family:'Inter Variable',ui-sans-serif,system-ui,sans-serif;font-feature-settings:'cv11';display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 28px;background:rgb(255 255 255 / .95);border-bottom:1px solid #e2e8f0}.ds-top nav{display:flex;align-items:center;gap:2px;font-size:13px}.ds-top nav svg{color:#64748b}.ds-top a{color:#475569;text-decoration:none;padding:2px 6px;border-radius:7px}.ds-top a:hover{background:#f1f5f9;color:#0f172a}.ds-top a:active{background:#e2e8f0}.ds-top a:focus-visible{outline:2px solid #2563eb;outline-offset:2px}.ds-top [aria-current]{color:#0f172a;padding:0 6px}.ds-av{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:7px;background:#e6f4fe;color:#0d74ce;font-size:13px;font-weight:500}"
     }
   ],
   "narrative": {
-    "northStar": "The Walkable Slate",
-    "overview": "The group tree is a canvas you walk, not a file browser. A flat slate canvas sits under a pale header band; child groups appear on it as softly tinted, borderless zones, and each zone holds white cards, one per secret or subgroup. Structure and permission read at a glance: the nesting is visible as zone-holds-card, and a small pill-shaped role badge on every zone and card says what the visitor may do. The look is taken from Laravel Cloud's slate world as observed (Inter, thin cool-grey borders, soft card shadows, one saturated blue), with no Laravel branding.\n\nDensity is operational. The type ramp tops out at 22 px for the page title, controls are 28 px tall, and the gutter between cards is 7 px, so a full group of credentials fits in one desktop viewport. Colour is almost absent: neutrals carry the whole interface, and the single blue appears on the one action that matters per value (Copy), on links, on focus, and on the editor badge. Exposure is designed to be deliberate. A secret value is a fixed six-dot mask until the visitor asks, and asking swaps the mask for the value in the same spot, with a visible countdown to when it hides again.\n\nThe finish is \"Soft\", the user's choice on 2026-12-18 from three small refinement options, taken a little further at their request: rounder corners in nested steps, pill badges, zones that are a cool tint with no edge, lighter hairlines, and a gentle two-layer shadow on cards, with a deeper one for anything that floats or is hovered. The user rejected a dotted or gridded background: the canvas is flat.",
+    "northStar": "The Two-Glance Vault",
+    "overview": "**Creative North Star: \"The Two-Glance Vault\"**\n\nA credential is two glances and one click away. The first glance goes to the dark sidebar on the left, where every group the visitor may open sits in a foldable tree with its secret count; the second goes to the white work area, where the group's secrets stand as rows in a dense bordered table. The click is Copy, the one filled blue button on each row. Nothing between the visitor and the value is decorative: no canvases, no zones, no cards-as-tiles on the working screens. This is the category standard for secret managers played straight, held to the craft bar of 1Password and Bitwarden vaults and HashiCorp Vault and Doppler secret tables.\n\nThis world replaced the earlier Laravel Cloud-inspired \"Walkable Slate\" canvas (zones holding cards, underline tabs, breadcrumbs under the header) on 2026-12-20. There was no seeded world; the user picked this direction on a decision page.\n\nThe palette is Tailwind's slate run as neutrals with one blue. The sidebar is the only dark surface in light mode; in dark mode it sinks to near-black beneath a navy work area. Density is operational: 13 px table text, 32 px rail rows, 28 px row buttons, so a group of a dozen credentials fits one desktop viewport. Exposure stays deliberate: the value is six dots of fixed width until Reveal swaps it for the real value in the same cell, with a countdown on the Hide button, and it hides itself after 30 s. Rejected by the user: generic SaaS template feel, hacker costume (terminal greens, monospace everywhere, glitch), and anything that puts a step in front of Copy.",
     "keyCharacteristics": [
-      "Flat slate canvas, pale header band, borderless tinted zones, white cards.",
-      "Inter at 14 px body on a 14 px root; weights 400 and 500 only.",
-      "One accent (blue) reserved for Copy, links, focus and the editor role.",
-      "Hairline borders on cards and controls; soft two-layer shadows on cards and raised layers.",
-      "Rounded in nested steps (5 / 8 / 12 / 16 px), badges as pills.",
-      "Inline working panels above the canvas instead of modals.",
-      "Full light and dark parity from the dark slate scale."
+      "Dark slate sidebar with brand, Ctrl+K search, Directory link, group tree with counts, admin links at the foot.",
+      "Sticky 56 px top bar with breadcrumbs on the left and the avatar menu on the right.",
+      "Secrets and groups as rows in bordered tables with a slate-50 header row; no tile grids.",
+      "Six-dot mask that reveals in place and hides after 30 s; Copy works without revealing.",
+      "One blue, filled only on Copy; creation and submit buttons are solid slate.",
+      "Inter at 400, 500 and 600; flat surfaces, with depth only on things that float."
     ],
     "rules": [
       {
-        "name": "The One Blue Rule",
-        "body": "Blue marks the one primary act on a value (Copy), links, focus and the editor role. A second blue filled button on the same screen is a mistake; creation and submits use Solid, not Primary.",
+        "name": "The One Filled Blue Rule",
+        "body": "Copy is the only filled blue button in the product. Creation, saving and signing in use Solid Slate; Reveal is a ghost button beside Copy. A second filled blue on a screen is a mistake.",
+        "section": "colors"
+      },
+      {
+        "name": "The Rail Stays In The Rail Rule",
+        "body": "The `rail-*` tokens are used only inside the sidebar, and the work area never borrows them; the work area's own neutrals never appear in the sidebar.",
         "section": "colors"
       },
       {
         "name": "The Never By Colour Alone Rule",
-        "body": "Every status dot is paired with its word, and every role badge carries its label.",
+        "body": "Every status chip carries its word next to its dot, every role badge carries its label, and a locked ancestor carries a lock icon with an accessible name.",
         "section": "colors"
       },
       {
-        "name": "The Two Weights Rule",
-        "body": "Only 400 and 500 appear. Emphasis is ink tone or the next size step, never bold.",
+        "name": "The Three Weights Rule",
+        "body": "Only 400, 500 and 600 appear. 600 is reserved for the page headline, section titles over tables and the brand name in the rail; names, labels and buttons take 500; nothing is bold.",
         "section": "typography"
       },
       {
         "name": "The Tabular Count Rule",
-        "body": "Countdowns, counts and dates use tabular figures so a ticking \"29 s\" never shifts its neighbours.",
+        "body": "Counts, dates and the reveal countdown use tabular figures so a ticking \"29 s\" never shifts its neighbours.",
         "section": "typography"
       },
       {
-        "name": "The Equal Row Rule",
-        "body": "Every card in a grid row is the same height; footers (counts, the value well) sit on the bottom edge.",
+        "name": "The Table Not Tiles Rule",
+        "body": "Secrets and groups are always rows in a DataTable, never a grid of cards. A table scrolls sideways inside its frame (secrets from 52 rem, groups from 36 rem) rather than wrapping its cells.",
         "section": "layout"
       },
       {
-        "name": "The Border Plus Shadow Rule",
-        "body": "A card always carries both its hairline and its soft shadow; neither alone. Zones carry neither: no shadow and no edge, only the tint.",
+        "name": "The Float Earns Shadow Rule",
+        "body": "Only something that floats or interrupts (panel, popover, toast, auth card, search palette) takes a visible shadow. Rows never lift on hover; they take the Header Slate fill.",
         "section": "elevation"
       },
       {
-        "name": "The Lift On Hover Rule",
-        "body": "Only a group card, the one card that is a whole link, responds to hover with depth: it rises 1 px, its border strengthens and it takes the raised shadow over 200 ms ease-out. Under reduced motion it does not move; the border and shadow still change.",
-        "section": "elevation"
-      },
-      {
-        "name": "The No Modal Rule",
-        "body": "Create, edit and members open as a raised panel inline above the canvas; the page stays in view. The Ctrl+K search palette is the one overlay.",
+        "name": "The Inline Panel Rule",
+        "body": "Create, edit and members open as a raised panel inline at the top of the page; the page stays in view. The Ctrl+K palette is the one modal.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "**Do** keep the canvas flat slate (#f9f9fb light, #111113 dark).",
-      "**Do** nest shapes by radius: tag 5 px inside control 8 px inside card 12 px inside zone 16 px, with role badges as full pills.",
-      "**Do** give every card both its hairline and the card shadow; give floating layers the raised shadow and bordered buttons the control shadow.",
-      "**Do** let zones be tint only, with no border and no shadow.",
-      "**Do** keep hover lift to the group card (1 px, 200 ms ease-out) and drop the movement under reduced motion.",
-      "**Do** show a secret value in place of its mask, start every value masked, show the hide countdown, and hide on Escape.",
-      "**Do** use the overlapping-squares copy icon (⧉) on every copy button, secret or public.",
-      "**Do** give buttons whose label changes (Copy / Copied 29 s) a fixed footprint.",
-      "**Do** make every card in a grid row the same height, with footers on the bottom edge.",
-      "**Do** put breadcrumbs at the top of the content column, above the page title.",
-      "**Do** use the 1008 px column for the directory and detail pages and the 1120 px column for admin tables.",
-      "**Do** close menus on outside click, Escape and item choice, and let a menu item's hover fill its whole row.",
-      "**Do** pair every status dot and role colour with its word."
+      "Do keep Copy the only filled blue button (#2563eb light, #3b82f6 dark) and keep its width fixed (132 px) so the copied state never shifts the row.",
+      "Do put secrets and groups in a DataTable with the Header Slate (#f8fafc) header row and 16 by 10 px cells.",
+      "Do mask values with exactly six dots and reveal them in place, with the countdown on Hide and the 30 s auto-hide.",
+      "Do use Solid Slate for creation and submit (New secret, Save, Invite, Sign in).",
+      "Do keep every sidebar entry on the shared 32 px rail row, with the active row on Rail Raised (#1e293b).",
+      "Do open create, edit and members as an inline raised panel at the top of the page.",
+      "Do pair every status colour with a word and every locked group with a lock icon.",
+      "Do use tabular figures for counts, dates and countdowns."
     ],
     "donts": [
-      "**Don't** put a dotted, grid or textured pattern on the canvas.",
-      "**Don't** add a row, drawer or modal to show a revealed value.",
-      "**Don't** put breadcrumbs in the header.",
-      "**Don't** use a second blue filled button on a screen; creation and submits are Solid black.",
-      "**Don't** use weights other than 400 and 500, or type larger than the 22 px page title inside the app.",
-      "**Don't** open a modal for create, edit or members; use the inline raised panel.",
-      "**Don't** set muted small text lighter than Ink 3 (#6b6e77 light)."
+      "Don't bring back zones, group cards, card grids or underline tabs on the working screens; that canvas world is retired.",
+      "Don't add a second filled blue button, or make New secret blue.",
+      "Don't use weights other than 400, 500 and 600, or 600 below the section-title level.",
+      "Don't use rail tokens in the work area or work-area neutrals in the rail.",
+      "Don't add uppercase tracked labels outside the sidebar; the rail's section labels are navigation, not a page style.",
+      "Don't put a modal, confirmation or extra step in front of Copy.",
+      "Don't give table rows a shadow or lift on hover.",
+      "Don't reach for terminal greens, monospace UI text or other hacker costume; mono is for values only.",
+      "Don't let a revealed value grow the row; it scrolls inside its cell."
     ]
   }
 }
