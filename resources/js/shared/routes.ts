@@ -6,6 +6,7 @@ const secretPath = (id: Id) => `/secrets/${id}`;
 const versionPath = (secretId: Id, versionId: Id) => `${secretPath(secretId)}/versions/${versionId}`;
 const userPath = (id: Id) => `/admin/users/${id}`;
 const membersPath = (groupId: Id) => `/admin/groups/${groupId}/members`;
+const assignmentsPath = (userId: Id) => `${userPath(userId)}/memberships`;
 const mfaDevicesPath = '/profile/mfa-devices';
 const businessLogPath = '/admin/business-log';
 
@@ -45,6 +46,9 @@ export const routes = {
     userMfaReset: (id: Id) => `${userPath(id)}/mfa-reset`,
     userImpersonation: (id: Id) => `${userPath(id)}/impersonation`,
     userDeactivation: (id: Id) => `${userPath(id)}/deactivation`,
+    userRoles: (id: Id) => `/users/${id}/memberships`,
+    userRoleAssignments: assignmentsPath,
+    userRoleAssignment: (userId: Id, membershipId: Id) => `${assignmentsPath(userId)}/${membershipId}`,
     groupMembers: membersPath,
     groupMember: (groupId: Id, membershipId: Id) => `${membersPath(groupId)}/${membershipId}`,
     trash: '/admin/trash',

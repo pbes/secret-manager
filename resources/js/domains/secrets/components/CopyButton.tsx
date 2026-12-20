@@ -6,7 +6,7 @@ import { Button } from '@/shared/ui/Button';
 import { CopyLabel } from './CopyLabel';
 import type { Copying } from './useCopy';
 
-/** Fixed width so the copied state never pushes the card wider. */
+/** Fixed width so the copied state never shifts the row or well around it. */
 export function CopyButton({ copying }: { copying: Copying }) {
     const t = useT();
     const Icon = copying.copied ? Check : Copy;

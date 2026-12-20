@@ -1,13 +1,23 @@
 export { EditGroupForm } from './components/EditGroupForm';
 export { AccessBadge } from './components/AccessBadge';
-export { CardGrid } from './components/CardGrid';
-export { GroupCanvas } from './components/GroupCanvas';
-export { GroupCard } from './components/GroupCard';
+export { GroupContents } from './components/GroupContents';
 export { GroupHeader } from './components/GroupHeader';
 export { GroupPanels } from './components/GroupPanels';
 export type { GroupPanelName } from './components/GroupToolbar';
 export { GroupDangerZone } from './components/GroupDangerZone';
 export { type GroupCrumb, groupBreadcrumbs } from './components/groupBreadcrumbs';
 export { NewGroupForm } from './components/NewGroupForm';
+export { RecentSecrets } from './components/RecentSecrets';
+export { AssignRoleSection } from './components/AssignRoleSection';
+export { RolesTable } from './components/RolesTable';
 export { RootGroups } from './components/RootGroups';
-export type { Access, Crumb, GroupCardData, GroupEditProps, GroupPageProps } from './components/types';
+export { userRolesCrumbs } from './components/userRolesCrumbs';
+export type {
+    Access,
+    Crumb,
+    GroupCardData,
+    GroupEditProps,
+    GroupPageProps,
+    HomeProps,
+    UserRolesProps,
+} from './components/types';

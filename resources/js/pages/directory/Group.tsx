@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
 import {
-    GroupCanvas,
+    GroupContents,
     GroupDangerZone,
     GroupHeader,
     type GroupPageProps,
@@ -20,7 +20,7 @@ export default function Group(page: GroupPageProps) {
         <AppLayout title={page.group.name} breadcrumbs={crumbs}>
             <GroupHeader page={page} onOpen={setPanel} />
             <GroupPanels key={page.group.id} page={page} panel={panel} onClose={() => setPanel(null)} />
-            <GroupCanvas page={page} />
+            <GroupContents page={page} />
             {page.can.edit && <GroupDangerZone page={page} />}
         </AppLayout>
     );

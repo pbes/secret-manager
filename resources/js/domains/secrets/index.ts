@@ -2,7 +2,8 @@ export { EditSecretForm } from './components/EditSecretForm';
 export type { GroupOption } from './components/groupOption';
 export { SecretDangerZone } from './components/SecretDangerZone';
 export { NewSecretForm } from './components/NewSecretForm';
-export { SecretCard } from './components/SecretCard';
+export { SecretTable } from './components/SecretTable';
+export type { SecretTableRow } from './components/secretTable';
 export { SecretValue } from './components/SecretValue';
 export {
     type Secret,

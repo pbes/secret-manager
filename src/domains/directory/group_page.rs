@@ -15,18 +15,12 @@ pub struct GroupPage {
     pub grant: Option<Grant>,
     pub granted_by: Option<Crumb>,
     pub breadcrumbs: Vec<Crumb>,
-    pub children: Vec<ChildZone>,
+    pub children: Vec<GroupCard>,
     pub secrets: Vec<SecretSummary>,
     pub can: Abilities,
     pub move_targets: Vec<GroupOption>,
     pub members: Option<Vec<MemberRow>>,
     pub users: Option<Vec<UserOption>>,
-}
-
-#[derive(Serialize)]
-pub struct ChildZone {
-    pub group: GroupCard,
-    pub secrets: Vec<SecretSummary>,
 }
 
 #[derive(Serialize)]
@@ -61,7 +55,7 @@ impl GroupPage {
         Ok(Self {
             granted_by: grant.and_then(|grant| grant.granted_by).and_then(|id| crumb(access, id)),
             breadcrumbs: presenters::breadcrumbs(access, group.id),
-            children: child_zones(access, group.id).await?,
+            children: subgroups(access, group.id).await?,
             secrets: own_secrets(access, group.id).await?,
             can: Abilities { edit, manage_members: access.is_admin, create_root: access.is_admin },
             move_targets: if edit { presenters::editable_groups(access, Some(group.id)) } else { Vec::new() },
@@ -85,20 +79,13 @@ fn crumb(access: &AccessMap, id: Uuid) -> Option<Crumb> {
     access.group(id).map(|group| Crumb { id, name: group.name.clone(), access: access.access(id) })
 }
 
-async fn child_zones(access: &AccessMap, parent: Uuid) -> laravel::Result<Vec<ChildZone>> {
+async fn subgroups(access: &AccessMap, parent: Uuid) -> laravel::Result<Vec<GroupCard>> {
     let children = access.visible_children(Some(parent));
     let ids: Vec<Uuid> =
         children.iter().filter(|child| access.allows(child.id, Access::Browse)).map(|child| child.id).collect();
     let counts = secret_counts(&ids).await?;
-    let mut previews = secret_summaries(&ids).await?;
 
-    Ok(children
-        .into_iter()
-        .map(|child| ChildZone {
-            group: presenters::card(access, child, &counts),
-            secrets: previews.remove(&child.id).unwrap_or_default(),
-        })
-        .collect())
+    Ok(children.into_iter().map(|child| presenters::card(access, child, &counts)).collect())
 }
 
 async fn admin_lists(

@@ -3,6 +3,7 @@ use laravel::prelude::*;
 use serde::Serialize;
 
 use crate::config::{Expiry, Security};
+use crate::domains::directory;
 use crate::domains::identity::User;
 use crate::shared::flash::FLASH_STATUS;
 use crate::shared::i18n;
@@ -31,16 +32,17 @@ struct Impersonator {
 impl inertia::Middleware for HandleInertiaRequests {
     async fn share(&self, request: &Request) -> laravel::Result<Props> {
         let session = request.session().ok();
-        let user = request.user::<User>().await?.map(shared_user);
-        let impersonator = match session.as_ref().and_then(|session| session.get::<u64>(IMPERSONATOR_KEY)) {
-            Some(id) => User::find(id).await?.map(|admin| Impersonator { name: admin.name }),
-            None => None,
-        };
+        let signed_in = request.user::<User>().await?;
+        let nav_groups = nav_groups(signed_in.as_ref()).await?;
+        let user = signed_in.map(shared_user);
+        let impersonator =
+            impersonator(session.as_ref().and_then(|session| session.get::<u64>(IMPERSONATOR_KEY))).await?;
 
         Ok(props! {
             app_name => laravel::config().app.name.clone(),
             app_version => APP_VERSION,
             auth => props! { user, impersonator },
+            nav_groups => nav_groups,
             locales => i18n::available_locales(),
             mfa_required => laravel::config().section::<Security>().mfa_required,
             expiry_notice_days => laravel::config().section::<Expiry>().notice_days,
@@ -51,6 +53,21 @@ impl inertia::Middleware for HandleInertiaRequests {
     fn error_page(&self) -> Option<&str> {
         Some("Error")
     }
+}
+
+async fn nav_groups(user: Option<&User>) -> laravel::Result<Vec<directory::NavGroup>> {
+    match user {
+        Some(user) => directory::navigation(user).await,
+        None => Ok(Vec::new()),
+    }
+}
+
+async fn impersonator(id: Option<u64>) -> laravel::Result<Option<Impersonator>> {
+    let Some(id) = id else {
+        return Ok(None);
+    };
+
+    Ok(User::find(id).await?.map(|admin| Impersonator { name: admin.name }))
 }
 
 fn shared_user(user: User) -> SharedUser {

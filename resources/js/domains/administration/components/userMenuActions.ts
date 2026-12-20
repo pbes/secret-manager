@@ -8,6 +8,7 @@ import type { UserRow } from './types';
 export function userMenuActions(user: UserRow, t: Translate): MenuActionProps[] {
     const active = !user.deactivated_at;
     const actions: (MenuActionProps | false)[] = [
+        { href: routes.userRoles(user.id), label: t('user.group_roles'), method: 'get' },
         user.invitation_pending && { href: routes.userInvitation(user.id), label: t('user.resend_invitation') },
         user.has_mfa && { href: routes.userMfaReset(user.id), label: t('user.reset_mfa') },
         user.role === 'user' && active && { href: routes.userImpersonation(user.id), label: t('user.impersonate') },

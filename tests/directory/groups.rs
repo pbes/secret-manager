@@ -1,4 +1,4 @@
-use app::domains::directory::{Group, MembershipRole};
+use app::domains::directory::{Group, Membership, MembershipRole};
 use laravel::testing::prelude::*;
 
 use crate::support;
@@ -13,6 +13,50 @@ async fn the_home_page_lists_visible_root_groups(app: Application) {
     let page = app.get("/").acting_as(&user).await.assert_inertia();
 
     page.component("directory/Home").has_count("roots", 1);
+}
+
+#[laravel::test]
+async fn every_page_shares_the_visible_group_tree_depth_first(app: Application) {
+    let user = support::user().await;
+    let root = support::group(None, false).await;
+    let child = support::group(Some(&root), false).await;
+    support::group(Some(&root), true).await;
+
+    let page = app.get("/").acting_as(&user).await.assert_inertia();
+
+    page.has_count("nav_groups", 2)
+        .equals("nav_groups.0.id", root.id.to_string())
+        .equals("nav_groups.1.id", child.id.to_string())
+        .equals("nav_groups.1.depth", 1);
+}
+
+#[laravel::test]
+async fn the_home_page_lists_secrets_the_user_recently_copied_or_revealed(app: Application) {
+    let user = support::user().await;
+    let group = support::group(None, false).await;
+    support::member(&group, &user, MembershipRole::Viewer).await;
+    let (first, second) = (support::secret(&group, "first", "a").await, support::secret(&group, "second", "b").await);
+    app.post(format!("/secrets/{}/reveals", first.id)).acting_as(&user).await.assert_ok();
+    app.post(format!("/secrets/{}/copies", second.id)).acting_as(&user).await.assert_ok();
+
+    let page = app.get("/").acting_as(&user).await.assert_inertia();
+
+    page.has_count("recent", 2)
+        .equals("recent.0.secret.id", second.id.to_string())
+        .equals("recent.1.secret.id", first.id.to_string())
+        .missing("recent.0.secret.value");
+}
+
+#[laravel::test]
+async fn recently_used_secrets_drop_out_once_access_is_lost(app: Application) {
+    let user = support::user().await;
+    let group = support::group(None, false).await;
+    support::member(&group, &user, MembershipRole::Viewer).await;
+    let secret = support::secret(&group, "db", "a").await;
+    app.post(format!("/secrets/{}/copies", secret.id)).acting_as(&user).await.assert_ok();
+    Membership::query().filter(Membership::user_id.eq(user.id)).delete().await.unwrap();
+
+    app.get("/").acting_as(&user).await.assert_inertia().has_count("recent", 0);
 }
 
 #[laravel::test]

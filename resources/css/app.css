@@ -9,59 +9,71 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Slate world observed in Laravel Cloud (light), with a dark slate counterpart; soft variant: rounder, gentler depth. */
+/* The category standard: a dark slate sidebar, a white work area with dense tables, one blue for primary acts. */
 :root {
     color-scheme: light;
-    --canvas: #f9f9fb;
-    --panel: #fcfcfd;
+    --canvas: #ffffff;
+    --panel: #f8fafc;
     --card: #ffffff;
-    --zone: rgb(0 24 96 / 0.04);
+    --zone: #f1f5f9;
     --zone-line: transparent;
-    --line: #ebebef;
-    --line-strong: #d9d9e0;
-    --ink: #1c2024;
-    --ink-2: #60646c;
-    --ink-3: #6b6e77;
-    --card-shadow: 0 1px 2px rgb(16 24 40 / 0.04), 0 4px 12px -3px rgb(16 24 40 / 0.07);
-    --card-shadow-raised: 0 2px 6px rgb(16 24 40 / 0.05), 0 14px 28px -8px rgb(16 24 40 / 0.14);
-    --control-shadow: 0 1px 2px rgb(16 24 40 / 0.05);
-    --primary: #005cec;
+    --line: #e2e8f0;
+    --line-strong: #cbd5e1;
+    --ink: #0f172a;
+    --ink-2: #475569;
+    --ink-3: #64748b;
+    --card-shadow: 0 1px 2px rgb(15 23 42 / 0.04);
+    --card-shadow-raised: 0 2px 6px rgb(15 23 42 / 0.06), 0 16px 32px -12px rgb(15 23 42 / 0.22);
+    --control-shadow: 0 1px 2px rgb(15 23 42 / 0.05);
+    --primary: #2563eb;
     --primary-ink: #ffffff;
-    --solid: #1c2024;
+    --solid: #0f172a;
     --solid-ink: #ffffff;
-    --success: #208368;
-    --warning: #ab6400;
-    --danger: #ce2c31;
-    --danger-soft: #feebec;
-    --focus: #005cec;
-    --selection: rgb(0 92 236 / 0.18);
+    --success: #15803d;
+    --warning: #b45309;
+    --danger: #dc2626;
+    --danger-soft: #fef2f2;
+    --focus: #2563eb;
+    --selection: rgb(37 99 235 / 0.18);
+    --rail: #0f172a;
+    --rail-raised: #1e293b;
+    --rail-line: #1e293b;
+    --rail-ink: #cbd5e1;
+    --rail-ink-strong: #ffffff;
+    --rail-ink-3: #94a3b8;
 }
 
 .dark {
     color-scheme: dark;
-    --canvas: #111113;
-    --panel: #151618;
-    --card: #1c1d20;
-    --zone: rgb(255 255 255 / 0.035);
+    --canvas: #0b1120;
+    --panel: #0f172a;
+    --card: #0f172a;
+    --zone: rgb(148 163 184 / 0.1);
     --zone-line: transparent;
-    --line: #2e3135;
-    --line-strong: #363a3f;
-    --ink: #edeef0;
-    --ink-2: #b0b4ba;
-    --ink-3: #8b8e98;
-    --card-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 12px -3px rgb(0 0 0 / 0.35);
-    --card-shadow-raised: 0 2px 6px rgb(0 0 0 / 0.35), 0 14px 28px -8px rgb(0 0 0 / 0.6);
+    --line: #1e293b;
+    --line-strong: #334155;
+    --ink: #e2e8f0;
+    --ink-2: #a3b1c6;
+    --ink-3: #8b9ab0;
+    --card-shadow: 0 1px 2px rgb(0 0 0 / 0.3);
+    --card-shadow-raised: 0 2px 6px rgb(0 0 0 / 0.35), 0 16px 32px -12px rgb(0 0 0 / 0.6);
     --control-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
-    --primary: #3b8bff;
+    --primary: #3b82f6;
     --primary-ink: #ffffff;
-    --solid: #edeef0;
-    --solid-ink: #111113;
-    --success: #3dd68c;
-    --warning: #ffca16;
-    --danger: #ff9592;
+    --solid: #e2e8f0;
+    --solid-ink: #0f172a;
+    --success: #4ade80;
+    --warning: #fbbf24;
+    --danger: #f87171;
     --danger-soft: #3b1219;
-    --focus: #70b8ff;
-    --selection: rgb(112 184 255 / 0.25);
+    --focus: #60a5fa;
+    --selection: rgb(96 165 250 / 0.25);
+    --rail: #020617;
+    --rail-raised: #1e293b;
+    --rail-line: #1e293b;
+    --rail-ink: #cbd5e1;
+    --rail-ink-strong: #ffffff;
+    --rail-ink-3: #94a3b8;
 }
 
 @theme inline {
@@ -98,11 +110,17 @@
     --color-danger: var(--danger);
     --color-danger-soft: var(--danger-soft);
     --color-focus: var(--focus);
+    --color-rail: var(--rail);
+    --color-rail-raised: var(--rail-raised);
+    --color-rail-line: var(--rail-line);
+    --color-rail-ink: var(--rail-ink);
+    --color-rail-ink-strong: var(--rail-ink-strong);
+    --color-rail-ink-3: var(--rail-ink-3);
     --radius-tag: 5px;
-    --radius-control: 8px;
-    --radius-tile: 8px;
-    --radius-card: 12px;
-    --radius-zone: 16px;
+    --radius-control: 7px;
+    --radius-tile: 7px;
+    --radius-card: 10px;
+    --radius-zone: 12px;
     --shadow-card: var(--card-shadow);
     --shadow-raised: var(--card-shadow-raised);
     --shadow-control: var(--control-shadow);
@@ -111,7 +129,7 @@
 @layer base {
     html {
         @apply bg-canvas font-sans text-base text-ink antialiased;
-        font-feature-settings: 'cv11', 'ss01';
+        font-feature-settings: 'cv11';
     }
 
     ::selection {

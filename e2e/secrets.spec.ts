@@ -17,6 +17,7 @@ test('a member browses to a secret and reveals its value', async ({ page }) => {
 test('hidden groups stay out of sight for non-members', async ({ page }) => {
     await signInToDirectory(page, VIEWER);
 
-    await expect(page.getByRole('link', { name: 'Infrastructure' })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Finance' })).toBeHidden();
+    await expect(page.getByRole('main').getByRole('link', { name: 'Infrastructure' })).toBeVisible();
+    // Neither the directory table nor the sidebar tree may mention it.
+    await expect(page.getByRole('link', { name: 'Finance' })).toHaveCount(0);
 });
