@@ -85,23 +85,23 @@ act push -j e2e --artifact-server-path /tmp/act-artifacts   # Playwright; the pa
 - **Pin the runner image** with `-P ubuntu-latest=catthehacker/ubuntu:act-latest` if you skipped the prompt.
 - **Apple Silicon:** add `--container-architecture linux/amd64`.
 - **Dry run:** `act push -n` shows the plan without running anything.
-- **The `image` job pushes to Docker Hub for real.** Skip it locally. To try it anyway, pass credentials you are allowed to push with: `act push -j image --var DOCKER_HUB_USER=<user> -s DOCKER_HUB_ACCESS_TOKEN=<token>`.
+- **The `image` job runs only on tags and manual runs, and pushes to Docker Hub for real on tags and `master`.** Skip it locally. To try it anyway, pass credentials you are allowed to push with: `act workflow_dispatch -j image --var DOCKER_HUB_USER=<user> -s DOCKER_HUB_ACCESS_TOKEN=<token>`.
 - **Tag builds:** to simulate a tag push (multi-arch image), write an event file such as `{"ref": "refs/tags/v1.0.0"}` and pass it with `-e event.json`.
 
 ---
 
 ## Production
 
-CI publishes the image to Docker Hub as [`pbes/secret-manager`](https://hub.docker.com/r/pbes/secret-manager): `:latest` from `master` (amd64) and `:<tag>` for every version tag such as `0.1.1` or `v0.1.1` (amd64 and arm64, each built on a native runner). `docker-compose.prod.yml` uses `pbes/secret-manager:latest` unless `IMAGE` is set in `.env`.
+CI publishes the image to Docker Hub as [`pbes/secret-manager`](https://hub.docker.com/r/pbes/secret-manager): `:<tag>` automatically for every version tag such as `0.1.1` or `v0.1.1` (amd64 and arm64, each built on a native runner), and `:latest` (amd64) only when you run the CI workflow manually on `master` (**Actions → CI → Run workflow**). A manual run on any other branch builds the image without pushing it. `docker-compose.prod.yml` uses `pbes/secret-manager:latest` unless `IMAGE` is set in `.env`.
 
 ### Docker Hub credentials for CI
 
-The `image` job logs in with two repository settings. Set them once under **Settings → Secrets and variables → Actions**:
+The `image` and `image-manifest` jobs log in with two settings of the **Docker Hub** environment (**Settings → Environments → Docker Hub**). Under *Deployment branches and tags*, allow only the branch `master` and the tags `v*` and `[0-9]*.[0-9]*.[0-9]*`, so no other ref can read the token.
 
-| Name | Tab | Value |
+| Name | Kind | Value |
 | --- | --- | --- |
-| `DOCKER_HUB_USER` | **Variables** → *New repository variable* | The Docker Hub account that owns the repository (`pbes`) |
-| `DOCKER_HUB_ACCESS_TOKEN` | **Secrets** → *New repository secret* | A Docker Hub personal access token with *Read & Write* scope (Docker Hub → Account settings → Personal access tokens) |
+| `DOCKER_HUB_USER` | Environment variable | The Docker Hub account that owns the repository (`pbes`) |
+| `DOCKER_HUB_ACCESS_TOKEN` | Environment secret | A Docker Hub personal access token with *Read & Write* scope (Docker Hub → Account settings → Personal access tokens) |
 
 The token is a secret, so GitHub masks it in logs and never shows it again. The user name is a plain variable, so it stays readable in the logs.
 
