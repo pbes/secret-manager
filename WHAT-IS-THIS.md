@@ -112,7 +112,7 @@ Invite people by email with an expiring link. Require two-factor for everyone, r
 
 ## More capabilities
 
-| | |
+| Capability | What you get |
 | --- | --- |
 | **Light and dark** | Follows the system setting, or pick one per browser. |
 | **Ready to translate** | Every string lives in `lang/*.json`, and each user picks a language. |

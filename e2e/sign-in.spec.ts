@@ -11,6 +11,8 @@ test('a wrong password is rejected', async ({ page }) => {
 test('an admin signs in and sees every root group', async ({ page }) => {
     await signInToDirectory(page, ADMIN);
 
-    await expect(page.getByRole('link', { name: 'Infrastructure' })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Finance' })).toBeVisible();
+    // The sidebar tree links every group too; check the directory's own table.
+    const content = page.getByRole('main');
+    await expect(content.getByRole('link', { name: 'Infrastructure' })).toBeVisible();
+    await expect(content.getByRole('link', { name: 'Finance' })).toBeVisible();
 });
