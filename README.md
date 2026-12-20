@@ -94,6 +94,20 @@ act push -j e2e --artifact-server-path /tmp/act-artifacts   # Playwright; the pa
 
 CI publishes the image to Docker Hub as [`pbes/secret-manager`](https://hub.docker.com/r/pbes/secret-manager): `:<tag>` automatically for every version tag such as `0.1.1` or `v0.1.1` (amd64 and arm64, each built on a native runner), and `:latest` (amd64) only when you run the CI workflow manually on `master` (**Actions → CI → Run workflow**). A manual run on any other branch builds the image without pushing it. `docker-compose.prod.yml` uses `pbes/secret-manager:latest` unless `IMAGE` is set in `.env`.
 
+### Publishing `:latest` from `master`
+
+1. On GitHub, open **Actions** and pick **CI** in the sidebar.
+2. Click **Run workflow** (top right of the run list), leave **Use workflow from** on `master`, and confirm with **Run workflow**.
+
+Or from the terminal:
+
+```shell
+gh workflow run CI --ref master
+gh run watch          # pick the run to follow it live
+```
+
+The run goes through tests, lints and Playwright first, then builds the amd64 image and pushes it as `:latest`. With required reviewers on the **Docker Hub** environment, it waits for your approval twice: once before the image build and once before the manifest job. To build a branch image without pushing it, pick that branch in **Use workflow from**, or run `gh workflow run CI --ref <branch>`.
+
 ### Docker Hub credentials for CI
 
 The `image` and `image-manifest` jobs log in with two settings of the **Docker Hub** environment (**Settings → Environments → Docker Hub**). Under *Deployment branches and tags*, allow only the branch `master` and the tags `v*` and `[0-9]*.[0-9]*.[0-9]*`, so no other ref can read the token.
