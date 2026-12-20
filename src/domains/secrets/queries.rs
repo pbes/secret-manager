@@ -5,6 +5,7 @@ use std::collections::HashMap;
 use laravel::str::Uuid;
 
 use super::models::Secret;
+use crate::domains::audit::{self, action};
 
 pub type SecretSummary = Secret;
 
@@ -40,4 +41,21 @@ pub async fn find_by_key(key: &str) -> laravel::Result<Option<Secret>> {
     }
 
     Secret::first_where(Secret::slug.eq(key.to_lowercase())).await
+}
+
+/// Live secrets `user_id` last revealed or copied, most recent first.
+pub async fn recently_used(user_id: u64) -> laravel::Result<Vec<SecretSummary>> {
+    let ids: Vec<Uuid> = audit::recent_targets(user_id, &[action::SECRET_REVEALED, action::SECRET_COPIED])
+        .await?
+        .iter()
+        .filter_map(|id| id.parse().ok())
+        .collect();
+    if ids.is_empty() {
+        return Ok(Vec::new());
+    }
+    let mut secrets =
+        Secret::query().filter(Secret::id.is_in(ids.clone()) & Secret::deleted_at.is_null()).get().await?;
+    secrets.sort_by_key(|secret| ids.iter().position(|id| *id == secret.id));
+
+    Ok(secrets)
 }

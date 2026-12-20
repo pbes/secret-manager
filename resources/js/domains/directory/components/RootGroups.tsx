@@ -3,11 +3,11 @@ import { FolderTree } from 'lucide-react';
 import { useT } from '@/shared/i18n/useT';
 import { EmptyState } from '@/shared/ui/EmptyState';
 
-import { CardGrid } from './CardGrid';
-import { GroupCard } from './GroupCard';
-import type { GroupCardData } from './types';
+import { RootZone } from './RootZone';
+import type { RootZoneData } from './types';
 
-export function RootGroups({ roots, isAdmin }: { roots: GroupCardData[]; isAdmin: boolean }) {
+/** Each root group as a zone holding its subgroups, so the first level of the tree is walkable from home. */
+export function RootGroups({ roots, isAdmin }: { roots: RootZoneData[]; isAdmin: boolean }) {
     const t = useT();
     if (roots.length === 0) {
         return (
@@ -19,10 +19,10 @@ export function RootGroups({ roots, isAdmin }: { roots: GroupCardData[]; isAdmin
         );
     }
     return (
-        <CardGrid>
-            {roots.map((group) => (
-                <GroupCard key={group.id} group={group} />
+        <div className="flex flex-col gap-3">
+            {roots.map((root) => (
+                <RootZone key={root.group.id} root={root} />
             ))}
-        </CardGrid>
+        </div>
     );
 }

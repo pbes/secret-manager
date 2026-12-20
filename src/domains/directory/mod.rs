@@ -4,6 +4,7 @@ mod access;
 mod actions;
 mod group_page;
 mod handlers;
+mod home_page;
 mod models;
 mod presenters;
 mod routes;

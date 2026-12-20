@@ -9,5 +9,6 @@ export type { GroupPanelName } from './components/GroupToolbar';
 export { GroupDangerZone } from './components/GroupDangerZone';
 export { type GroupCrumb, groupBreadcrumbs } from './components/groupBreadcrumbs';
 export { NewGroupForm } from './components/NewGroupForm';
+export { RecentSecrets } from './components/RecentSecrets';
 export { RootGroups } from './components/RootGroups';
-export type { Access, Crumb, GroupCardData, GroupEditProps, GroupPageProps } from './components/types';
+export type { Access, Crumb, GroupCardData, GroupEditProps, GroupPageProps, HomeProps } from './components/types';

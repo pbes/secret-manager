@@ -13,6 +13,22 @@ export interface GroupCardData {
     secret_count: number;
 }
 
+export interface RootZoneData {
+    group: GroupCardData;
+    children: GroupCardData[];
+}
+
+export interface RecentSecret {
+    secret: Secret;
+    group_path: string;
+}
+
+export interface HomeProps {
+    recent: RecentSecret[];
+    roots: RootZoneData[];
+    can_create_root: boolean;
+}
+
 export interface Crumb {
     id: string;
     name: string;
