@@ -216,3 +216,11 @@ Run them with `docker compose -f docker-compose.prod.yml exec app …`.
 ## License
 
 Secret Manager is open source under the [MIT License](LICENSE.md). Copyright (c) 2026 Peter Bessenyei.
+
+### Terms and conditions
+
+- **Provided as is.** The software is distributed "as is", without warranty of any kind, express or implied.
+- **Use at your own risk.** You are solely responsible for how you install, configure, secure, back up and use it, and for deciding whether it suits your purpose.
+- **No liability.** The authors and copyright holders accept no liability for any damage arising from the software or its use, including data loss, leaked secrets, security incidents and downtime.
+
+These points explain the warranty disclaimer and limitation of liability in the [MIT License](LICENSE.md) in plain language. They add no restrictions to it, and the license text prevails.
